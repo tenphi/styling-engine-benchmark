@@ -22,7 +22,7 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | No look props | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Engine mechanism | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Overrides win cleanly | ✓ | ✓ | ✗ | ✓ | ✓ |
-| Maintainer-reviewed verdicts | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 |
+| Maintainer-reviewed verdicts | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 |
 | **Generated CSS** (the whole component after the task) |  |  |  |  |  |
 | Size, bytes | 13828 | 13084 | 8788 | 6191 | 3441 |
 | Size, gzip bytes | 1935 | 1776 | 1939 | 1289 | 1377 |

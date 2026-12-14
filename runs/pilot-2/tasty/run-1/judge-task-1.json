@@ -50,5 +50,8 @@
     "turns": 2,
     "durationMs": 16620
   },
-  "reviewed": null
+  "reviewed": {
+    "by": "tenphi",
+    "at": "2026-12-14"
+  }
 }

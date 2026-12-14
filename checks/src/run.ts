@@ -21,6 +21,8 @@ import { parseArgs } from 'node:util';
 
 import { chromium } from 'playwright';
 
+import { CssProbe } from './css-probe.ts';
+import { setSampler } from './page.ts';
 import { Recorder } from './record.ts';
 import type { CheckResult } from './record.ts';
 import { runTask1 } from './task1.ts';
@@ -32,6 +34,8 @@ const { values } = parseArgs({
     task: { type: 'string', default: '1' },
     out: { type: 'string' },
     quiet: { type: 'boolean', default: false },
+    /** Also record the CSS the walk uses, for the CSS metrics. */
+    css: { type: 'string' },
   },
 });
 
@@ -96,17 +100,29 @@ await cdp.send('Animation.enable');
 
 const recorder = new Recorder();
 const regressions = new Recorder();
+let probe: CssProbe | null = null;
 const started = Date.now();
 try {
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.waitForSelector('[data-case="flip"] [data-part="field"]', {
     timeout: 10_000,
   });
+  if (values.css) {
+    probe = await CssProbe.start(cdp);
+    const active = probe;
+    setSampler((target) => active.sample(target));
+  }
   if (values.task === '1') {
     await runTask1(page, cdp, recorder);
   } else {
     await runTask2(page, cdp, recorder);
     await runTask1(page, cdp, regressions);
+  }
+  if (probe && values.css) {
+    setSampler(null);
+    const dump = await probe.stop();
+    mkdirSync(dirname(resolve(values.css)), { recursive: true });
+    writeFileSync(values.css, `${JSON.stringify(dump)}\n`);
   }
 } catch (error) {
   recorder.ok(

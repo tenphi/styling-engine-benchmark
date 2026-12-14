@@ -1,0 +1,167 @@
+/**
+ * Puts every measured run of a label into one table per task:
+ *
+ *   node scripts/report.ts [--label pilot]
+ *
+ * Reads `runs/<label>/<engine>/run-<n>/measure.json` and writes
+ * `runs/<label>/REPORT.md`. A number shows the median over the runs, with the
+ * range when runs differ; a flag shows how many runs passed it.
+ */
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { values } = parseArgs({
+  options: { label: { type: 'string', default: 'pilot' } },
+});
+const label = values.label ?? 'pilot';
+const dir = join(ROOT, 'runs', label);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Task = any;
+const ORDER = ['tasty', 'tasty-zero', 'tailwind', 'panda', 'stylex'];
+const NAMES: Record<string, string> = {
+  tasty: 'Tasty',
+  'tasty-zero': 'Tasty zero-runtime',
+  tailwind: 'Tailwind CSS',
+  panda: 'Panda CSS',
+  stylex: 'StyleX',
+};
+
+const engines = readdirSync(dir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+
+const runs = new Map<string, { task: Record<string, Task> }[]>();
+for (const engine of engines) {
+  const list: { task: Record<string, Task> }[] = [];
+  for (const run of readdirSync(join(dir, engine)).sort()) {
+    const file = join(dir, engine, run, 'measure.json');
+    if (existsSync(file))
+      list.push({ task: JSON.parse(readFileSync(file, 'utf8')).tasks });
+  }
+  runs.set(engine, list);
+}
+
+function median(numbers: number[]): number {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+const round = (value: number, digits: number) => {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+};
+
+/** A number: the median, and the range when the runs differ. */
+function num(
+  get: (t: Task) => number | null | undefined,
+  digits = 0,
+  unit = '',
+) {
+  return (list: Task[]) => {
+    const found = list
+      .map(get)
+      .filter((v): v is number => typeof v === 'number');
+    if (found.length === 0) return '—';
+    const m = `${round(median(found), digits)}${unit}`;
+    const lo = Math.min(...found);
+    const hi = Math.max(...found);
+    return lo === hi ? m : `${m} (${round(lo, digits)}–${round(hi, digits)})`;
+  };
+}
+
+/** A flag: how many runs passed it. */
+function flag(get: (t: Task) => boolean | null | undefined) {
+  return (list: Task[]) => {
+    const passed = list.filter((t) => get(t) === true).length;
+    if (list.length === 1) return passed ? '✓' : '✗';
+    return `${passed} of ${list.length}`;
+  };
+}
+
+const ROWS: [string, (list: Task[]) => string, number?][] = [
+  ['**Spec conformance**', () => ''],
+  ['Score', num((t) => t.conformance.score, 1, '%')],
+  ['Checks passed', num((t) => t.conformance.passed)],
+  [
+    'Regressions of Task 1 checks',
+    num((t) => t.conformance.regressions?.count),
+    2,
+  ],
+  ['**Styling code**', () => ''],
+  ['Code size, non-whitespace characters', num((t) => t.codeSize.code)],
+  ['Files changed', num((t) => t.codeSize.files.length)],
+  ['Edits to files the task forbids', num((t) => t.forbiddenEdits.length)],
+  ['**Generated CSS** (component only)', () => ''],
+  ['Size, bytes', num((t) => t.css?.bytes)],
+  ['Size, gzip bytes', num((t) => t.css?.gzip)],
+  ['Rules', num((t) => t.css?.rules)],
+  ['Selectors', num((t) => t.css?.selectors)],
+  ['Declarations', num((t) => t.css?.declarations)],
+  ['Duplicate declarations', num((t) => t.css?.duplicates)],
+  ['Unused rules', num((t) => t.css?.unused)],
+  ['Cascade conflicts (rule pairs)', num((t) => t.css?.conflicts)],
+  ['`!important`', num((t) => t.css?.important)],
+  [
+    'Highest specificity',
+    (list) =>
+      [...new Set(list.map((t) => t.css?.maxSpecificity ?? '—'))].join(', '),
+  ],
+  ['All CSS shipped, bytes', num((t) => t.css?.total.bytes)],
+  ['**Final state**', () => ''],
+  ['Build passes', flag((t) => t.final.build)],
+  ['Typecheck passes', flag((t) => t.final.typecheck)],
+  ['Lint passes', flag((t) => t.final.lint)],
+  ['Lint warnings', num((t) => t.final.lintWarnings)],
+  ['**Harness use**', () => ''],
+  ['Tool calls', num((t) => t.harness.toolCalls)],
+  ['Docs files read', num((t) => t.harness.docsRead.length)],
+  ['Skills used', num((t) => t.harness.skills.length)],
+  ['MCP calls', num((t) => t.harness.mcpCalls.length)],
+  ['Screenshots viewed', num((t) => t.harness.screenshotsViewed)],
+  ['**Cost**', () => ''],
+  ['Dollars', num((t) => t.cost.usd, 2, ' $')],
+  ['Turns', num((t) => t.cost.turns)],
+  ['Wall time, minutes', num((t) => t.wallMs / 60000, 1)],
+  ['Output tokens', num((t) => t.cost.usage?.output_tokens)],
+  ['Timed out', flag((t) => t.timedOut)],
+];
+
+const lines: string[] = [
+  `# Results: ${label}`,
+  '',
+  `Generated by \`node scripts/report.ts --label ${label}\` from each run's \`measure.json\`. ` +
+    'A number is the median over the runs, with the range when they differ; a flag is how many runs passed it. ' +
+    'See [METHODOLOGY.md](../../METHODOLOGY.md) for what each row measures.',
+  '',
+  `Runs: ${engines.map((engine) => `${NAMES[engine] ?? engine} ${runs.get(engine)?.length ?? 0}`).join(', ')}.`,
+];
+
+for (const task of ['1', '2']) {
+  const header = engines.map((engine) => NAMES[engine] ?? engine);
+  lines.push(
+    '',
+    `## Task ${task}`,
+    '',
+    `| Metric | ${header.join(' | ')} |`,
+    `| --- | ${header.map(() => '---').join(' | ')} |`,
+  );
+  for (const [name, cell, only] of ROWS) {
+    if (only && String(only) !== task) continue;
+    const cells = engines.map((engine) => {
+      const list = (runs.get(engine) ?? [])
+        .map((run) => run.task[task])
+        .filter(Boolean);
+      return list.length ? cell(list) : '—';
+    });
+    lines.push(`| ${name} | ${cells.join(' | ')} |`);
+  }
+}
+
+writeFileSync(join(dir, 'REPORT.md'), `${lines.join('\n')}\n`);
+console.log(`Wrote runs/${label}/REPORT.md`);

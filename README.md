@@ -14,12 +14,12 @@ This benchmark gives an agent the same unstyled React Aria ComboBox and the same
 
 ## Status
 
-| Phase | What                                                                                                                  | State |
-| ----- | --------------------------------------------------------------------------------------------------------------------- | ----- |
-| 1     | Spec, task prompts, color tokens, unstyled fixture, plain-CSS reference, hidden checks, [methodology](METHODOLOGY.md) | ✅    |
-| 2     | One fixture per engine with its full harness, and an expert reference port each                                       | ⏳    |
-| 3     | Measuring tools: code size, generated CSS, harness use, cost                                                          | ⏳    |
-| 4     | Pilot, then 5 runs per engine and task, and the report                                                                | ⏳    |
+| Phase | What                                                                                                                  | State                                                                                              |
+| ----- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1     | Spec, task prompts, color tokens, unstyled fixture, plain-CSS reference, hidden checks, [methodology](METHODOLOGY.md) | ✅                                                                                                 |
+| 2     | One fixture per engine with its full harness, and an expert reference port each                                       | ⏳ Tailwind CSS, Panda CSS and StyleX ready; Tasty waits for its MCP server; reference ports to do |
+| 3     | Measuring tools: code size, generated CSS, harness use, cost                                                          | ⏳ All but the customization judge                                                                 |
+| 4     | Pilot, then 5 runs per engine and task, and the report                                                                | ⏳ [Pilot](runs/pilot/REPORT.md) done for Tailwind CSS, Panda CSS and StyleX                       |
 
 ## Where to start
 

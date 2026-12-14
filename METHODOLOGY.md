@@ -44,12 +44,14 @@ Panda 2.7.0 is Panda v2: npm's `latest` tag. Its `beta` tag still points to an o
 
 Every run uses every harness its engine ships. Nothing is turned off to measure its effect.
 
-| Engine       | Rules and docs                                                    | Tools and hooks                                                        | Lint                                      | Companion packages                                                  |
-| ------------ | ----------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------- |
-| Tasty        | harnesspm 0.23.0: Tasty's rules and docs, copied into the project | `tasty:styles`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.22.0      | —                                                                   |
-| Tailwind CSS | The official docs, saved in the project                           | `prettier-plugin-tailwindcss` 0.8.1                                    | `eslint-plugin-better-tailwindcss` 4.12.0 | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
-| Panda CSS    | The official `llms.txt` docs, saved in the project                | `@pandacss/mcp` 2.7.0                                                  | `@pandacss/eslint-plugin` 2.7.0           | —                                                                   |
-| StyleX       | The official LLM docs, saved in the project                       | —                                                                      | `@stylexjs/eslint-plugin` 0.19.2          | —                                                                   |
+| Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                        | Lint                                                                | Companion packages                                                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Tasty        | harnesspm 0.23.0: Tasty's rules and docs, copied into the project                                                                                                | `tasty:styles`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.22.0                                | —                                                                   |
+| Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                    | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
+| Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`               | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
+| StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                      | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
+
+Tailwind and StyleX ship no skills, MCP server or edit hooks of their own: only third-party ones exist, and those don't count as the engine's harness. `scripts/fetch-docs.ts` saves each engine's docs with a manifest of their sources and hashes.
 
 - **Shared parts.** Every project has the same `AGENTS.md` template: how to build, typecheck, lint and screenshot, and where the tokens are. Each engine's own rules come after it, as the engine ships them.
 - **Tokens.** A script writes the tokens into each engine's native form from `tokens/generated/tokens.json`: Tasty tokens, a Tailwind `@theme`, Panda semantic tokens, StyleX `defineVars`. Nobody edits them by hand.
@@ -80,12 +82,12 @@ Every metric is a number or a boolean, so all of them fit one table.
 
 Hidden checks in `checks/` open the built gallery in headless Chromium (1280 × 800, light scheme) and test each state: sizes and positions from the layout, colors and typography from computed styles, transitions from computed transition lists, and the popover's animations held still through the DevTools protocol. Each check passes or fails.
 
-| Task | Checks                                                     | Unstyled base passes |
-| ---- | ---------------------------------------------------------- | -------------------- |
-| 1    | 207                                                        | 50 (24%)             |
-| 2    | 61, plus Task 1's 206 again to catch regressions and leaks | 11 (18%)             |
+| Task | Checks                                                     | Unstyled base passes | Tailwind CSS | Panda CSS | StyleX |
+| ---- | ---------------------------------------------------------- | -------------------- | ------------ | --------- | ------ |
+| 1    | 207                                                        | 50 (24%)             | 61 (29%)     | 61 (29%)  | 50     |
+| 2    | 61, plus Task 1's 206 again to catch regressions and leaks | 11 (18%)             | 12 (20%)     | 12 (20%)  | 11     |
 
-The unstyled base already passes some checks, such as the popover's offset or a weight-400 label: these guard against breaking what is already right.
+The unstyled base already passes some checks, such as the popover's offset or a weight-400 label: these guard against breaking what is already right. Each engine's unstyled project passes a few more or none: Tailwind's and Panda's resets already set some of what the spec asks, such as a border style.
 
 - **Score:** checks passed ÷ checks run.
 - **A build that fails** scores 0.
@@ -93,7 +95,9 @@ The unstyled base already passes some checks, such as the popover's offset or a 
 
 ### 2. Styling code size
 
-Non-whitespace characters the agent added: every new file in full, and for each changed file its count after minus its count before. Lockfiles, generated folders such as Panda's `styled-system/`, and screenshots don't count. Task 1 covers the whole project, Task 2 only its own changes.
+Non-whitespace characters the agent added: every new file in full, and for each changed file its count after minus its count before. Only code counts: scripts and styles (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.css`), config files such as `panda.config.ts` included. Other changed files are listed apart. Lockfiles, generated folders such as Panda's `styled-system/`, the saved docs and screenshots don't count. Task 1 covers the whole project, Task 2 only its own changes.
+
+Each task also reports the files the prompt forbids changing that the agent changed.
 
 ### 3. Generated CSS
 
@@ -103,7 +107,7 @@ Measured in the browser after the checks have walked every state, so a runtime e
 - **Rules, selectors and declarations.**
 - **Duplicate declarations:** the same property and value under the same conditions, more than once.
 - **Unused rules:** rules no element matched during the walk (DevTools CSS coverage).
-- **Cascade conflicts:** for each element in each state, the properties that more than one matched rule sets (DevTools `CSS.getMatchedStylesForNode`). This counts selector intersections: rules that only work because they beat another.
+- **Cascade conflicts:** for each element a check reads, in the state it reads it, the component rules that match it (DevTools `CSS.getMatchedStylesForNode`). Two of them that set the same property are a conflict: one works only because it beats the other. Counted as distinct pairs of rules over the whole walk, so a shorthand doesn't count once per longhand. This counts selector intersections, state overrides included.
 - **Highest specificity**, and the count of `!important`.
 
 ### 4. Customization
@@ -121,7 +125,7 @@ Task 2 tests the customization in practice. Task 1 also gets six flags. An LLM j
 
 - Lint-on-edit catches: hook runs that reported a problem.
 - Tool calls by kind, including the engine's own tools and MCP servers.
-- Docs files the agent read.
+- Docs files the agent read, with the Read tool or a shell command such as `cat` or `sed`.
 - At the end: the engine's linter, the typecheck and the build pass or fail.
 
 ### 6. Cost
@@ -136,4 +140,19 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 
 ## Changes
 
-None yet.
+### 2026-12-14: the pilot for Tailwind CSS, Panda CSS and StyleX
+
+One run per engine and task ([results](runs/pilot/REPORT.md)). Tasty waits for its MCP server, which will join its harness. The pilot fixed these, before any counted run:
+
+- **Tailwind scans only `src/`** (`@import 'tailwindcss' source('../src')`). Its automatic detection read the saved docs and the spec, and generated CSS for every class they name, 118 broken ones included.
+- **A fixture starts clean.** Each project's Prettier ignores the inputs (`AGENTS.md`, `SPEC.md`, `TOKENS.md`, the token file, Panda's skills), and `tsconfig.json` is formatted after assembly, so `pnpm format` changes only what the agent wrote.
+- **Code size counts code files only**, and lists other changed files apart (see [Styling code size](#2-styling-code-size)).
+- **Cascade conflicts count pairs of rules**, not properties (see [Generated CSS](#3-generated-css)).
+- **Task 2 regressions compare only the checks Task 2 ran again.** `page.*` checks run once a walk.
+- **Docs reads include shell reads.** The agents read docs with `cat` and `sed` more often than with the Read tool.
+
+The pilot ran apart from the rules in three ways, to fix before the counted runs:
+
+- All runs shared one container, three at a time, instead of a fresh container each.
+- Only the web tools were off: a shell command could still reach the network. No agent tried: every command that looked like it was local.
+- Claude Code's own bundled skills (such as `code-review`) were available, as they are in any clean install. They are the same for every engine.

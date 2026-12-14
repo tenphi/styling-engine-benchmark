@@ -1,0 +1,59 @@
+{
+  "total": {
+    "bytes": 8134,
+    "gzip": 2395
+  },
+  "component": {
+    "bytes": 5240,
+    "gzip": 1890,
+    "rules": 97,
+    "selectors": 101,
+    "declarations": 177,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,2,0",
+    "unused": 3,
+    "blocks": 4
+  },
+  "conflicts": 3,
+  "details": {
+    "unused": [
+      "@layer priority1 > @media (prefers-color-scheme: dark) and (prefers-contrast: more) > :root, .x1do8puu",
+      "@layer priority1 > @media (prefers-contrast: more) > :root, .x1do8puu",
+      "@layer priority1 > @media (prefers-color-scheme: dark) > :root, .x1do8puu"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority4 > .x1yrepcr",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x15406qy",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x11xpdln",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      }
+    ]
+  }
+}

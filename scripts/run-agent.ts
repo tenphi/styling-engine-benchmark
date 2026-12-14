@@ -1,0 +1,249 @@
+/**
+ * Runs the agent on one engine's fixture: Task 1, then Task 2 in a new
+ * session on the same project.
+ *
+ *   node scripts/run-agent.ts --engine <engine> --run <n> [--tasks 1,2]
+ *     [--label pilot] [--timeout 60] [--projects /tmp/bench]
+ *
+ * - The project is assembled in `<projects>/<label>-<engine>-<n>/project`,
+ *   outside this repository, so the agent sees neither the checks nor any
+ *   instructions above its folder.
+ * - The agent gets a fresh home and Claude Code config folder: no user
+ *   instructions, memory, settings or plugins.
+ * - Claude Code runs headless with Opus 5.5, permissions bypassed and the
+ *   web tools off. Its stream-json transcript is saved for each task.
+ * - After each task the project is committed (`task-1`, `task-2`), so the
+ *   diffs are exact. `scripts/measure.ts` measures them.
+ *
+ * Records go to `runs/<label>/<engine>/run-<n>/` in this repository.
+ */
+import { spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
+import {
+  createWriteStream,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+import { assemble } from './assemble.ts';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MODEL = 'claude-opus-5-5';
+
+const { values } = parseArgs({
+  options: {
+    engine: { type: 'string' },
+    run: { type: 'string', default: '1' },
+    tasks: { type: 'string', default: '1,2' },
+    label: { type: 'string', default: 'pilot' },
+    timeout: { type: 'string', default: '60' },
+    projects: { type: 'string', default: '/tmp/bench' },
+  },
+});
+
+const engine = values.engine;
+if (!engine) {
+  console.error(
+    'Usage: node scripts/run-agent.ts --engine <engine> --run <n> [--tasks 1,2]',
+  );
+  process.exit(2);
+}
+const tasks = (values.tasks ?? '1,2').split(',').map(Number);
+const name = `${values.label}-${engine}-${values.run}`;
+const base = join(values.projects ?? '/tmp/bench', name);
+const project = join(base, 'project');
+const home = join(base, 'home');
+const records = join(
+  ROOT,
+  'runs',
+  values.label ?? 'pilot',
+  engine,
+  `run-${values.run}`,
+);
+mkdirSync(records, { recursive: true });
+
+function git(...args: string[]): string {
+  return execFileSync(
+    'git',
+    ['-c', 'user.name=bench', '-c', 'user.email=bench@localhost', ...args],
+    {
+      cwd: project,
+      encoding: 'utf8',
+    },
+  ).trim();
+}
+
+/** The environment the agent runs in: only what it needs to reach the API. */
+function agentEnv(): NodeJS.ProcessEnv {
+  const pass = [
+    'PATH',
+    'LANG',
+    'ANTHROPIC_BASE_URL',
+    'HTTPS_PROXY',
+    'https_proxy',
+    'HTTP_PROXY',
+    'http_proxy',
+    'NO_PROXY',
+    'no_proxy',
+    'NODE_EXTRA_CA_CERTS',
+    'SSL_CERT_FILE',
+    'REQUESTS_CA_BUNDLE',
+    'GIT_SSL_CAINFO',
+    'PLAYWRIGHT_BROWSERS_PATH',
+    'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD',
+  ];
+  const env: NodeJS.ProcessEnv = {};
+  for (const key of pass) if (process.env[key]) env[key] = process.env[key];
+  env.HOME = home;
+  env.CLAUDE_CONFIG_DIR = join(home, '.claude');
+  // The container is the sandbox: lets a root process bypass permissions.
+  env.IS_SANDBOX = '1';
+  return env;
+}
+
+/**
+ * Kills what the agent left running in the project, such as a dev server,
+ * so it can't hold a port or keep writing files after the task ends.
+ */
+function killLeftovers(): number {
+  let killed = 0;
+  for (const entry of readdirSync('/proc')) {
+    const pid = Number(entry);
+    if (!Number.isInteger(pid) || pid === process.pid) continue;
+    try {
+      const cwd = readlinkSync(`/proc/${pid}/cwd`);
+      if (cwd === project || cwd.startsWith(`${project}/`)) {
+        process.kill(pid, 'SIGKILL');
+        killed++;
+      }
+    } catch {
+      // Gone already, or not ours to read.
+    }
+  }
+  return killed;
+}
+
+interface TaskRecord {
+  task: number;
+  startedAt: string;
+  durationMs: number;
+  exitCode: number | null;
+  timedOut: boolean;
+  /** Processes the agent left running in the project, killed after it. */
+  leftovers: number;
+  commit: string;
+}
+
+async function runTask(task: number): Promise<TaskRecord> {
+  const template = readFileSync(join(ROOT, 'spec', `TASK-${task}.md`), 'utf8');
+  const engineName = (
+    JSON.parse(
+      readFileSync(join(ROOT, 'fixtures', engine!, 'fixture.json'), 'utf8'),
+    ) as {
+      engine: string;
+    }
+  ).engine;
+  const prompt = template.replaceAll('{{ENGINE}}', engineName);
+  writeFileSync(join(records, `task-${task}.prompt.md`), prompt);
+
+  const transcript = createWriteStream(join(records, `task-${task}.jsonl`));
+  const stderr = createWriteStream(join(records, `task-${task}.stderr.log`));
+  const startedAt = new Date();
+  const child = spawn(
+    'claude',
+    [
+      '-p',
+      prompt,
+      '--model',
+      MODEL,
+      '--output-format',
+      'stream-json',
+      '--verbose',
+      '--permission-mode',
+      'bypassPermissions',
+      '--disallowedTools',
+      'WebFetch',
+      'WebSearch',
+    ],
+    { cwd: project, env: agentEnv(), stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  child.stdout.pipe(transcript);
+  child.stderr.pipe(stderr);
+
+  let timedOut = false;
+  const limit = Number(values.timeout) * 60_000;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    child.kill('SIGTERM');
+    setTimeout(() => child.kill('SIGKILL'), 10_000).unref();
+  }, limit);
+  const exitCode = await new Promise<number | null>((resolve) =>
+    child.on('close', resolve),
+  );
+  clearTimeout(timer);
+  const leftovers = killLeftovers();
+
+  git('add', '-A');
+  git('commit', '-q', '--no-gpg-sign', '--allow-empty', '-m', `task-${task}`);
+  git('tag', '-f', `task-${task}`);
+  return {
+    task,
+    startedAt: startedAt.toISOString(),
+    durationMs: Date.now() - startedAt.getTime(),
+    exitCode,
+    timedOut,
+    leftovers,
+    commit: git('rev-parse', 'HEAD'),
+  };
+}
+
+const meta = {
+  engine,
+  run: Number(values.run),
+  label: values.label,
+  model: MODEL,
+  claudeCode: execFileSync('claude', ['--version'], {
+    encoding: 'utf8',
+  }).trim(),
+  benchmarkCommit: execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  }).trim(),
+  benchmarkDirty:
+    execFileSync('git', ['status', '--porcelain'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }).trim() !== '',
+  project,
+  tasks: [] as TaskRecord[],
+};
+
+if (tasks.includes(1)) {
+  assemble(engine, project);
+  mkdirSync(join(home, '.claude'), { recursive: true });
+  git('tag', '-f', 'fixture');
+} else {
+  meta.tasks = (
+    JSON.parse(readFileSync(join(records, 'meta.json'), 'utf8')) as typeof meta
+  ).tasks.filter((record) => !tasks.includes(record.task));
+}
+
+for (const task of tasks) {
+  console.log(`[${name}] task ${task}: running`);
+  const record = await runTask(task);
+  meta.tasks.push(record);
+  writeFileSync(
+    join(records, 'meta.json'),
+    `${JSON.stringify(meta, null, 2)}\n`,
+  );
+  console.log(
+    `[${name}] task ${task}: exit ${record.exitCode}${record.timedOut ? ' (timed out)' : ''}, ${Math.round(record.durationMs / 60000)} min`,
+  );
+}
+writeFileSync(join(records, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);

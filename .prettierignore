@@ -1,2 +1,4 @@
 pnpm-lock.yaml
 tokens/generated/
+# Formatted by its own Prettier, with the Tailwind plugin root does not install
+fixtures/tailwind/

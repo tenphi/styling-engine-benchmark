@@ -1,0 +1,5 @@
+{
+  "engine": "StyleX",
+  "tokens": "src/tokens.stylex.ts",
+  "docs": "docs/stylex"
+}

@@ -35,9 +35,18 @@ const NAMES: Record<string, string> = {
   stylex: 'StyleX',
 };
 
+// An engine is a folder with a measured run. Others, such as `analysis/`,
+// hold work on the runs.
 const engines = readdirSync(dir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
+  .filter((name) =>
+    readdirSync(join(dir, name)).some(
+      (run) =>
+        run.startsWith('run-') &&
+        existsSync(join(dir, name, run, 'measure.json')),
+    ),
+  )
   .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
 
 const runs = new Map<string, { task: Record<string, Task> }[]>();

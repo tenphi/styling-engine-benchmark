@@ -159,6 +159,13 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 
 ## Changes
 
+### 2026-12-14: the customization judge, each task's diff, and docs read in characters
+
+- **Each task's diff is in the run's records.** `task-<n>.diff` holds every file the agent changed, whole, as [Styling code size](#2-styling-code-size) counts them. The five pilot runs got theirs from their projects, and each diff's size equals the code size in their `measure.json`.
+- **The customization judge is built** ([Customization](#4-customization)): its input, the model's answer, the record and the maintainer's review. It hasn't judged a run yet, so the pilot's report shows "—" for the six flags.
+- **Docs read, in characters, is new** ([Harness use](#5-harness-use)). The count of docs files read showed how many pages an agent opened, not how much of them it read. In the pilot's Task 1, the Tasty agent read 166,568 characters, the zero-runtime one 103,186, Panda's 78,056 (27,034 of them the two skills it loaded), StyleX's 37,721 and Tailwind's none.
+- **A known gap in docs files read:** a file read after `cd` into a docs folder, such as `cd .harnesspm/docs/tasty && cat ai-agents.md`, isn't counted. The character count includes it. Fix it before the counted runs.
+
 ### 2026-12-14: Tasty joins the pilot, and global CSS counts apart
 
 Tasty's agent tools shipped as a CLI (Tasty 3.20.0: `tasty:config`, `tasty:config-sync`) instead of the MCP server the first entry waited for. The pilot ran on 3.20.0; the fixtures then moved to 3.20.1, which fixes #498. Both Tasty fixtures join: runtime `tasty()`, and zero-runtime `tastyStatic()` with the Babel plugin. The zero-runtime pilot stayed at build time: it added no CSS at runtime in either task. Building the fixtures and reading the pilot's results led to six upstream issues: two bugs, two design choices, a gap in Tasty's docs, and a lint rule that fights the docs' fix:

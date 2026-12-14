@@ -1,0 +1,41 @@
+{
+  "total": {
+    "bytes": 25469,
+    "gzip": 3592
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 20819,
+    "gzip": 2366,
+    "rules": 140,
+    "selectors": 141,
+    "declarations": 314,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 7,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4056,
+    "gzip": 1053,
+    "declarations": 83,
+    "blocks": 18
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tsb96248.tsb96248>[data-element=Description]",
+      "@container not (width>=640px) > .tsb96248.tsb96248>[data-element=Description]",
+      ".tsb96248.tsb96248>[data-element=Error]",
+      "@container not (width>=640px) > .tsb96248.tsb96248>[data-element=Error]",
+      "@container (width>=640px) > .tsb96248.tsb96248>[data-element=Description],.tsb96248.tsb96248>[data-element=Error]",
+      ".ts34e1b3.ts34e1b3:where([data-size=small])",
+      ".tsf15dda.tsf15dda:where([data-disabled]) [data-element=Label]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

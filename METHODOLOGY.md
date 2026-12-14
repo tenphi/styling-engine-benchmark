@@ -168,6 +168,13 @@ Both Tasty fixtures move to `@tenphi/tasty` 3.23.0 ([tenphi/tasty#517](https://g
 
 Both projects still start clean, and `tasty:config-sync` reports them in sync. The fresh lockfiles also resolve the ESLint plugin's own `@typescript-eslint/scope-manager` to 8.76.0 (it shared the project's 8.75.0 before); the project's typescript-eslint stays at 8.75.0. The third pilot ran on 3.22.0.
 
+The Tasty pilot ran a fourth time on this release, under `runs/pilot-4/`, one run per Tasty fixture, not counted. Against `runs/pilot-3/`:
+
+- **Both runs pass every check**: 207 of 207 in Task 1, 61 of 61 in Task 2, lint and typecheck clean, and the judge passes all six customization flags (awaiting the maintainer's review).
+- **No `isDisabled` mapped by hand.** Neither agent turned `isDisabled` into `disabled` or back. Both gave reduced motion a local alias (`'@reduced-motion'`). Neither wrote a container condition, so the merged ranges went unused.
+- **Cost:** Task 1 $1.67 and $1.73 (was $1.50 and $1.43), Task 2 $0.64 and $0.60 (was $0.66 and $0.47).
+- **Docs read on the same docs:** Task 1 55,554 characters for the runtime agent (was 85,789) and 80,442 for the zero-runtime one (was 66,236); Task 2 26,958 and 37,343 (was 35,413 and 38,470). The docs didn't change between the two pilots, so this spread of up to a third is one run's noise. Pilots 3 and 4 together are the baseline for a change to the docs.
+
 ### 2026-12-14: the Tasty fixtures move to Tasty 3.22.0 and harnesspm 0.24.0
 
 Both Tasty fixtures move to `@tenphi/tasty` 3.22.0 ([tenphi/tasty#513](https://github.com/tenphi/tasty/pull/513)). Its harness tools now run the package's own `tasty` command, which harnesspm can run from 0.24.0, so both fixtures also move to `@harnesspm/cli` 0.24.0. No other stand uses harnesspm, so none changes. For the agent:

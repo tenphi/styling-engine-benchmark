@@ -28,8 +28,8 @@ importers:
         specifier: 0.23.0
         version: 0.23.0
       '@tenphi/eslint-plugin-tasty':
-        specifier: 1.23.0
-        version: 1.23.0(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        specifier: 1.23.1
+        version: 1.23.1(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -384,8 +384,8 @@ packages:
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
-  '@tenphi/eslint-plugin-tasty@1.23.0':
-    resolution: {integrity: sha512-uThb1DYJh6GcidQ6kJDaGhcg7aD28W7QSq/F+iGdpfriLrk0RJO01+rgTkTKf11Xb93uQqxxXEE68UMAc8HGMw==}
+  '@tenphi/eslint-plugin-tasty@1.23.1':
+    resolution: {integrity: sha512-8qSn8skngOhrrp9lRffYyxagTU6fGr8xY/zjPZfzCbYYL9G59cW+vm0e1jwqy5TRj302n7FMby68EwO3H7FUtw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@tenphi/tasty': '>=3.8.0'
@@ -1245,7 +1245,7 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tenphi/eslint-plugin-tasty@1.23.0(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@tenphi/eslint-plugin-tasty@1.23.1(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
       jiti: 2.7.0

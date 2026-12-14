@@ -32,8 +32,8 @@ Each engine gets one project in `fixtures/<engine>/`: the base fixture set up th
 
 | Engine       | Version                   | Variant                                                                                                                                                  |
 | ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.20.1    | Runtime: styles injected in the browser                                                                                                                  |
-| Tasty        | `@tenphi/tasty` 3.20.1    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tasty        | `@tenphi/tasty` 3.21.0    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.21.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
 | Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
 | Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
 | StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
@@ -46,7 +46,7 @@ Every run uses every harness its engine ships. Nothing is turned off to measure 
 
 | Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                                                                                              | Lint                                                                | Companion packages                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Tasty        | harnesspm 0.23.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.22.1                                | —                                                                   |
+| Tasty        | harnesspm 0.23.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.23.0                                | —                                                                   |
 | Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                                                                                          | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
 | Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`                                                                                     | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
 | StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                                                                                            | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
@@ -158,6 +158,19 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: the Tasty fixtures move to Tasty 3.21.0
+
+Both Tasty fixtures move to `@tenphi/tasty` 3.21.0 and `@tenphi/eslint-plugin-tasty` 1.23.0. harnesspm stays at 0.23.0. The release ships every upstream fix the pilot led to:
+
+- [tenphi/tasty#503](https://github.com/tenphi/tasty/pull/503): the agent rules say that `tasty(X, …)` needs an `X` that takes a `styles` prop (#499).
+- [tenphi/tasty#507](https://github.com/tenphi/tasty/pull/507): a part with its own states and many styles, or one in a portal, is its own component (#506).
+- [tenphi/tasty#509](https://github.com/tenphi/tasty/pull/509): the docs explain #499 and #502.
+- [tenphi/tasty#510](https://github.com/tenphi/tasty/pull/510): `tastyStatic(base, styles)` finds a `base` from another file in every build (#504).
+- [tenphi/tasty#511](https://github.com/tenphi/tasty/pull/511): the docs for agents, rewritten ([tenphi/tasty#508](https://github.com/tenphi/tasty/issues/508)). The pilot's Tasty agents read 103,186 and 166,568 characters of docs in Task 1, more than any other engine's. The style rules for agents (`ai-agents.md`) went from 27,431 to 8,177 characters: one line per rule, with a link to the section that explains it. Four task pages are new: components with parts, interactive states, motion and typography. The facts that only the old brief held moved into the reference pages.
+- [tenphi/eslint-plugin-tasty#193](https://github.com/tenphi/eslint-plugin-tasty/pull/193): `tasty/no-styles-prop` no longer reports a component that forwards a styles prop it received (#192).
+
+Both projects still start clean: lint, typecheck, build, Prettier and `tasty:config-sync` pass. The pilot's records stay as they ran, under `runs/pilot/`. The Tasty pilot runs again under `runs/pilot-2/`, one run per Tasty fixture, to see what the release changes before the counted runs. It isn't counted either.
 
 ### 2026-12-14: the customization judge, each task's diff, and docs read in characters
 

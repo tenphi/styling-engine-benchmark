@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@tenphi/tasty':
-        specifier: 3.20.1
-        version: 3.20.1(jiti@2.7.0)(react@19.3.1)
+        specifier: 3.21.0
+        version: 3.21.0(jiti@2.7.0)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -28,8 +28,8 @@ importers:
         specifier: 0.23.0
         version: 0.23.0
       '@tenphi/eslint-plugin-tasty':
-        specifier: 1.22.1
-        version: 1.22.1(@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        specifier: 1.23.0
+        version: 1.23.0(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -384,8 +384,8 @@ packages:
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
-  '@tenphi/eslint-plugin-tasty@1.22.1':
-    resolution: {integrity: sha512-BGsW0HJMVXQ4o+MoRLizNQTuaEwNrNa4KN/QT80aWk9qVB6hmpr32zieWk3A+2cMJU4tioIDcMhUSrxGSsJn4Q==}
+  '@tenphi/eslint-plugin-tasty@1.23.0':
+    resolution: {integrity: sha512-uThb1DYJh6GcidQ6kJDaGhcg7aD28W7QSq/F+iGdpfriLrk0RJO01+rgTkTKf11Xb93uQqxxXEE68UMAc8HGMw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@tenphi/tasty': '>=3.8.0'
@@ -397,8 +397,8 @@ packages:
       typescript:
         optional: true
 
-  '@tenphi/tasty@3.20.1':
-    resolution: {integrity: sha512-vJs4SNm3dCe4IHTcONHR4eLyT/1zwwZpk3btrSh7e9oRsmeRLIbyoAn5GuNhzRxMsQx+HieKk3F31WkV+xydvA==}
+  '@tenphi/tasty@3.21.0':
+    resolution: {integrity: sha512-jR1r17Atw20bpf2AlQl7n2yPMA0dtLQ3Ok2PnbCsuw8plpbOGFKPk7li2pxVSZ7YlaDlHb/F36MDcbFwxigqjA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@babel/core': ^7.24.0 || ^8.0.0
@@ -1245,19 +1245,19 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tenphi/eslint-plugin-tasty@1.22.1(@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@tenphi/eslint-plugin-tasty@1.23.0(@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
       jiti: 2.7.0
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:
-      '@tenphi/tasty': 3.20.1(jiti@2.7.0)(react@19.3.1)
+      '@tenphi/tasty': 3.21.0(jiti@2.7.0)(react@19.3.1)
       '@typescript-eslint/scope-manager': 8.75.0
       oxc-parser: 0.159.0
       typescript: 6.0.3
 
-  '@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1)':
+  '@tenphi/tasty@3.21.0(jiti@2.7.0)(react@19.3.1)':
     dependencies:
       csstype: 3.2.4
     optionalDependencies:

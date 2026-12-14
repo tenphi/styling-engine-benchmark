@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@tenphi/tasty':
-        specifier: 3.23.0
-        version: 3.23.0(jiti@2.7.0)(react@19.3.1)
+        specifier: 3.23.1
+        version: 3.23.1(jiti@2.7.0)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -29,7 +29,7 @@ importers:
         version: 0.24.0
       '@tenphi/eslint-plugin-tasty':
         specifier: 1.23.1
-        version: 1.23.1(@tenphi/tasty@3.23.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        version: 1.23.1(@tenphi/tasty@3.23.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -397,8 +397,8 @@ packages:
       typescript:
         optional: true
 
-  '@tenphi/tasty@3.23.0':
-    resolution: {integrity: sha512-+T+5oWGlb2pa0eyjHnSosw9e2rzCKUW4IaLhg2+puYD2TJMCU6zJrHxrIG24UPcGwqE2BybmNl4ntAcnn4Wlow==}
+  '@tenphi/tasty@3.23.1':
+    resolution: {integrity: sha512-XApv7DhUiJiC3gWzmtLCVlStEVezfdRC2FAibN3ZQ8+pTVLcdYNb+A0yT5qP5HGiJvDofWX/MO6bE8EE26qexw==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -1258,19 +1258,19 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tenphi/eslint-plugin-tasty@1.23.1(@tenphi/tasty@3.23.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@tenphi/eslint-plugin-tasty@1.23.1(@tenphi/tasty@3.23.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
       jiti: 2.7.0
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:
-      '@tenphi/tasty': 3.23.0(jiti@2.7.0)(react@19.3.1)
+      '@tenphi/tasty': 3.23.1(jiti@2.7.0)(react@19.3.1)
       '@typescript-eslint/scope-manager': 8.76.0
       oxc-parser: 0.159.0
       typescript: 6.0.3
 
-  '@tenphi/tasty@3.23.0(jiti@2.7.0)(react@19.3.1)':
+  '@tenphi/tasty@3.23.1(jiti@2.7.0)(react@19.3.1)':
     dependencies:
       csstype: 3.2.4
     optionalDependencies:

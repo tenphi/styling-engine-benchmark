@@ -32,8 +32,8 @@ Each engine gets one project in `fixtures/<engine>/`: the base fixture set up th
 
 | Engine       | Version                   | Variant                                                                                                                                                  |
 | ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.23.0    | Runtime: styles injected in the browser                                                                                                                  |
-| Tasty        | `@tenphi/tasty` 3.23.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tasty        | `@tenphi/tasty` 3.23.1    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.23.1    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
 | Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
 | Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
 | StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
@@ -158,6 +158,20 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: the Tasty fixtures move to Tasty 3.23.1
+
+Both Tasty fixtures move to `@tenphi/tasty` 3.23.1 ([tenphi/tasty#521](https://github.com/tenphi/tasty/pull/521)), a docs-only release. The code is the same as 3.23.0; only the docs the agents get through harnesspm change, to take less reading. In pilots 3 and 4, an agent read 55,000–86,000 characters of docs for Task 1. For the agent:
+
+- **`tasty-static.md` covers writing static styles** (34,651 → 6,169 characters). Setup moved to a new `tasty-static-setup.md`: the Babel plugin, Vite, Next.js, the build config, inject mode and the programmatic API.
+- **`llms.txt` says to read the long reference pages by section**: list a page's headings, read the section needed, and only the section a `#anchor` link points at.
+- **Each topic has one home**:
+  - `methodology.md` 33,908 → 21,757 characters
+  - `configuration.md` 63,166 → 51,478
+  - `design-system.md` 18,537 → 14,492
+  - The pages `llms.txt` lists total 429,782 → 403,930.
+
+Both projects still start clean, and `tasty:config-sync` reports them in sync. The lockfiles change only in Tasty's version. Pilots 3 and 4 ran on the old docs.
 
 ### 2026-12-14: the Tasty fixtures move to Tasty 3.23.0
 

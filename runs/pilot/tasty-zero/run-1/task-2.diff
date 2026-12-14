@@ -1,0 +1,258 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..bff6525 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,250 @@
++import { tastyStatic } from '@tenphi/tasty/static';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++/*
++ * The styles below are full copies of `comboBoxStyles` and
++ * `comboBoxPopoverStyles` from `./ComboBox` with the customizations folded
++ * in, rather than `tastyStatic(comboBoxStyles, { … })`. The Babel plugin only
++ * finds a base StaticStyle from another file when that file was transformed
++ * first, and the bundler doesn't guarantee that order, so extending across
++ * files fails some builds.
++ */
++
++/**
++ * The size container around the customized ComboBox: it fills its parent's
++ * width, and the ComboBox's sizes follow its width.
++ */
++const containerStyles = tastyStatic({
++  display: 'block',
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++/**
++ * The customized root and its parts: sizes by container width, a pill field
++ * with a 2px border, a round button, and the brand colors as the accent.
++ */
++const customStyles = tastyStatic({
++  '@reduced-motion': '@media(prefers-reduced-motion: reduce)',
++  '@wide': '@(w >= 640px)',
++  $transition: { '': '150ms', '@reduced-motion': '0s' },
++
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++
++  display: { '': 'flex', '@wide': 'grid' },
++  flow: 'column',
++  gridColumns: { '': 'none', '@wide': 'max-content 40x' },
++  alignItems: { '': 'stretch', '@wide': 'center' },
++  columnGap: { '': '.75x', '@wide': '1.5x' },
++  rowGap: '.75x',
++  width: {
++    '': '100%',
++    '@(w >= 480px)': '40x',
++    '@wide': 'max-content',
++  },
++
++  Label: {
++    gridColumn: { '': 'auto', '@wide': '1' },
++    preset: 't3 / strong',
++    color: { '': '#text', disabled: '#text-disabled' },
++  },
++
++  Field: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++    display: 'flex',
++    flow: 'row',
++    alignItems: 'center',
++    gap: '.5x',
++    boxSizing: 'border-box',
++    height: { '': '5x', 'size=small': '4x' },
++    padding: {
++      '': '1.5x left, .5x right',
++      'size=small': '1.25x left, .5x right',
++    },
++    radius: 'round',
++    fill: { '': '#field', disabled: '#field-disabled' },
++    border: {
++      '': '2bw solid #border',
++      '@own(hovered)': '2bw solid #accent',
++      focused: '2bw solid #accent',
++      invalid: '2bw solid #danger',
++      disabled: '2bw solid #border',
++    },
++    outline: {
++      '': '0 solid #clear / 0',
++      focused: '2bw solid #focus / 0',
++      'invalid & focused': '2bw solid #danger-focus / 0',
++      disabled: '0 solid #clear / 0',
++    },
++    transition: 'border $transition ease-out, outline $transition ease-out',
++  },
++
++  Input: {
++    flexGrow: 1,
++    width: 'min 0',
++    height: '100%',
++    margin: 0,
++    padding: 0,
++    border: 0,
++    outline: 0,
++    fill: '#clear',
++    preset: 't2',
++    color: { '': '#text', disabled: '#text-disabled' },
++  },
++
++  InputPlaceholder: {
++    $: 'Input::placeholder',
++    color: { '': '#text-soft', disabled: '#text-disabled' },
++    opacity: 1,
++  },
++
++  Button: {
++    display: 'grid',
++    placeItems: 'center',
++    flexShrink: 0,
++    width: { '': '4x', 'size=small': '3x' },
++    height: { '': '4x', 'size=small': '3x' },
++    margin: 0,
++    padding: 0,
++    border: 0,
++    outline: 0,
++    radius: 'round',
++    fill: {
++      '': '#clear',
++      '@own(hovered)': '#hover',
++      '@own(pressed)': '#pressed',
++      disabled: '#clear',
++    },
++    transition: 'fill $transition ease-out',
++  },
++
++  Icon: {
++    display: 'block',
++    flexShrink: 0,
++    color: { '': '#text-soft', disabled: '#text-disabled' },
++    rotate: { '': '0deg', open: '180deg' },
++    transition: 'rotate $transition ease-out',
++  },
++
++  Description: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++    preset: 't3',
++    color: '#text-soft',
++  },
++
++  Error: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++    preset: 't3',
++    color: '#danger-text',
++  },
++});
++
++/**
++ * The customized popover: the brand colors as the accent, a 14px corner
++ * radius, and an `accent-soft` selected option with a regular-weight label.
++ */
++const customPopoverStyles = tastyStatic({
++  '@reduced-motion': '@media(prefers-reduced-motion: reduce)',
++  '@option-selected': '@own(:is([data-selected] > *))',
++  '@option-disabled': '@own(:is([data-disabled] > *))',
++  '$enter-duration': { '': '150ms', '@reduced-motion': '0s' },
++  '$exit-duration': { '': '100ms', '@reduced-motion': '0s' },
++  $slide: { '': '-.5x', 'placement=top': '.5x' },
++
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++
++  display: 'flex',
++  flow: 'column',
++  boxSizing: 'border-box',
++  width: '$trigger-width',
++  padding: '.5x',
++  border: '1bw solid #border',
++  radius: '1.75x',
++  fill: '#popover',
++  shadow: '0 1x 3x 0 #shadow',
++  outline: 0,
++  animation: {
++    '': 'none',
++    entering: 'combobox-popover-enter $enter-duration ease-out',
++    exiting: 'combobox-popover-exit $exit-duration ease-in forwards',
++    '@reduced-motion': 'none',
++  },
++  '@keyframes': {
++    'combobox-popover-enter': {
++      from: { opacity: 0, translate: '0 $slide' },
++    },
++    'combobox-popover-exit': {
++      to: { opacity: 0, translate: '0 $slide' },
++    },
++  },
++
++  ListBox: {
++    display: 'flex',
++    flow: 'column',
++    flexGrow: 1,
++    height: 'min 0',
++    overflow: 'auto',
++    outline: 0,
++  },
++
++  Option: {
++    display: 'flex',
++    flow: 'row',
++    alignItems: 'center',
++    gap: '1x',
++    flexShrink: 0,
++    boxSizing: 'border-box',
++    height: { '': '4x', 'size=small': '3.5x' },
++    padding: '1x left, 1x right',
++    radius: { '': '1r', 'size=small': '.5x' },
++    fill: {
++      '': '#clear',
++      '@own(selected)': '#accent-soft',
++      '@own(focused) | @own(hovered)': '#hover',
++      '@own(disabled)': '#clear',
++    },
++    outline: 0,
++    cursor: 'default',
++  },
++
++  Check: {
++    display: 'block',
++    flexShrink: 0,
++    color: '#accent',
++    visibility: {
++      '': 'hidden',
++      '@option-selected': 'visible',
++      '@option-disabled': 'hidden',
++    },
++  },
++
++  OptionLabel: {
++    width: 'min 0',
++    overflow: 'hidden',
++    whiteSpace: 'nowrap',
++    textOverflow: 'ellipsis',
++    preset: 't2',
++    color: { '': '#text', '@option-disabled': '#text-disabled' },
++  },
++});
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox, in a size container that fills its parent.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={containerStyles.className}>
++      <ComboBox
++        {...props}
++        styles={customStyles}
++        popoverStyles={customPopoverStyles}
++      />
++    </div>
++  );
+ }

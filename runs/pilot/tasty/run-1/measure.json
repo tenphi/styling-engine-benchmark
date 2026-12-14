@@ -123,6 +123,7 @@
           ".harnesspm/docs/tasty/configuration.md",
           "node_modules/.harnesspm/pkgs/@tenphi/eslint-plugin-tasty/docs/rules/no-styles-prop.md"
         ],
+        "docsReadChars": 166568,
         "docsSearches": 15,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -275,6 +276,7 @@
         "docsRead": [
           ".harnesspm/docs/tasty/llms.txt"
         ],
+        "docsReadChars": 40727,
         "docsSearches": 2,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

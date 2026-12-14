@@ -15,6 +15,14 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | Code size, non-whitespace characters | 6773 | 5529 | 3795 | 7224 | 8871 |
 | Files changed | 3 | 3 | 1 | 3 | 1 |
 | Edits to files the task forbids | 0 | 0 | 0 | 0 | 0 |
+| **Customization** (judge, after review) |  |  |  |  |  |
+| Parts | — | — | — | — | — |
+| States | — | — | — | — | — |
+| Tokens | — | — | — | — | — |
+| No look props | — | — | — | — | — |
+| Engine mechanism | — | — | — | — | — |
+| Overrides win cleanly | — | — | — | — | — |
+| Maintainer-reviewed verdicts | — | — | — | — | — |
 | **Generated CSS** (the whole component after the task) |  |  |  |  |  |
 | Size, bytes | 13828 | 13084 | 8788 | 6191 | 3441 |
 | Size, gzip bytes | 1935 | 1776 | 1939 | 1289 | 1377 |
@@ -37,6 +45,7 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | **Harness use** |  |  |  |  |  |
 | Tool calls | 39 | 34 | 20 | 32 | 18 |
 | Docs files read | 11 | 4 | 0 | 1 | 2 |
+| Docs read, characters | 166568 | 103186 | 0 | 78056 | 37721 |
 | Skills used | 0 | 0 | 0 | 2 | 0 |
 | MCP calls | 0 | 0 | 0 | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 6 | 6 | 0 | 0 | 0 |
@@ -94,6 +103,7 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | **Harness use** |  |  |  |  |  |
 | Tool calls | 18 | 21 | 15 | 8 | 18 |
 | Docs files read | 1 | 4 | 0 | 1 | 2 |
+| Docs read, characters | 40727 | 47480 | 0 | 11983 | 9832 |
 | Skills used | 0 | 0 | 0 | 0 | 0 |
 | MCP calls | 0 | 0 | 0 | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 1 | 0 | 0 | 0 | 0 |

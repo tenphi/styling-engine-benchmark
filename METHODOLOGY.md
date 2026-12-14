@@ -132,11 +132,19 @@ Task 2 tests the customization in practice. Task 1 also gets six flags. An LLM j
 5. **Engine mechanism:** customization goes through the engine's own API, not inline `style` or a separate plain CSS file.
 6. **Overrides win cleanly:** an override applies without `!important` or a selector made to win.
 
+How the judge runs (`scripts/judge.ts`):
+
+- **Input:** only what the run publishes, `task-1.diff` and `task-1.summary.md`. The diff holds every file the agent changed, whole. The task's customization requirement, the spec's table of parts and the six flags above come from this repository. The input holds no timestamps, so judging a run again gives the same input.
+- **The model:** headless Claude Code with a fresh home and no tools. It answers through a JSON schema: for each flag, passed or not, the evidence (a `file:line` or a quote) and why. A claim in the summary that the code doesn't back fails.
+- **The record:** `judge-task-1.json` holds the verdicts, the model, the Claude Code version and a hash of the input. `judge-task-1.prompt.md` is the exact input.
+- **The review:** the record's `reviewed` field stays null until the maintainer has checked every verdict. Then it holds who and when, and each flag they decided otherwise, with the reason. The report counts the flags after that review, and shows how many verdicts were reviewed.
+
 ### 5. Harness use
 
 - Lint-on-edit catches: hook runs that sent problems back to the agent, from harnesspm's telemetry.
 - Tool calls by kind, including the engine's own tools: MCP calls, and CLI runs through `harnesspm run`.
 - Docs files the agent read, with the Read tool or a shell command such as `cat` or `sed`: the saved docs, harnesspm's copies in `.harnesspm/docs/`, and pages inside packages, such as a lint rule's page.
+- Docs read, in characters: everything a docs read put in the agent's context. It counts the whole output of each call that reads docs (a call that also prints other files counts whole), `harnesspm help`, each skill the agent loads, and an output too long to show that Claude Code saves to a file, when the agent reads that file.
 - At the end: the engine's linter, the typecheck and the build pass or fail.
 
 ### 6. Cost

@@ -33,9 +33,9 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { assemble } from './assemble.ts';
+import { claudeEnv, MODEL } from './claude-env.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MODEL = 'claude-opus-5-5';
 
 const { values } = parseArgs({
   options: {
@@ -78,34 +78,6 @@ function git(...args: string[]): string {
       encoding: 'utf8',
     },
   ).trim();
-}
-
-/** The environment the agent runs in: only what it needs to reach the API. */
-function agentEnv(): NodeJS.ProcessEnv {
-  const pass = [
-    'PATH',
-    'LANG',
-    'ANTHROPIC_BASE_URL',
-    'HTTPS_PROXY',
-    'https_proxy',
-    'HTTP_PROXY',
-    'http_proxy',
-    'NO_PROXY',
-    'no_proxy',
-    'NODE_EXTRA_CA_CERTS',
-    'SSL_CERT_FILE',
-    'REQUESTS_CA_BUNDLE',
-    'GIT_SSL_CAINFO',
-    'PLAYWRIGHT_BROWSERS_PATH',
-    'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD',
-  ];
-  const env: NodeJS.ProcessEnv = {};
-  for (const key of pass) if (process.env[key]) env[key] = process.env[key];
-  env.HOME = home;
-  env.CLAUDE_CONFIG_DIR = join(home, '.claude');
-  // The container is the sandbox: lets a root process bypass permissions.
-  env.IS_SANDBOX = '1';
-  return env;
 }
 
 /**
@@ -187,7 +159,7 @@ async function runTask(task: number): Promise<TaskRecord> {
       'WebFetch',
       'WebSearch',
     ],
-    { cwd: project, env: agentEnv(), stdio: ['ignore', 'pipe', 'pipe'] },
+    { cwd: project, env: claudeEnv(home), stdio: ['ignore', 'pipe', 'pipe'] },
   );
   child.stdout.pipe(transcript);
   child.stderr.pipe(stderr);

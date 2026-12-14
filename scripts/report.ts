@@ -3,14 +3,19 @@
  *
  *   node scripts/report.ts [--label pilot]
  *
- * Reads `runs/<label>/<engine>/run-<n>/measure.json` and writes
- * `runs/<label>/REPORT.md`. A number shows the median over the runs, with the
- * range when runs differ; a flag shows how many runs passed it.
+ * Reads `runs/<label>/<engine>/run-<n>/measure.json`, and the judge's
+ * `judge-task-1.json` where there is one, and writes `runs/<label>/REPORT.md`.
+ * A number shows the median over the runs, with the range when runs differ; a
+ * flag shows how many runs passed it.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+
+import { passedAfterReview } from './judge.ts';
+import type { JudgeFile } from './judge.ts';
+import { readRubric } from './rubric.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
@@ -40,8 +45,16 @@ for (const engine of engines) {
   const list: { task: Record<string, Task> }[] = [];
   for (const run of readdirSync(join(dir, engine)).sort()) {
     const file = join(dir, engine, run, 'measure.json');
-    if (existsSync(file))
-      list.push({ task: JSON.parse(readFileSync(file, 'utf8')).tasks });
+    if (!existsSync(file)) continue;
+    const task = JSON.parse(readFileSync(file, 'utf8')).tasks as Record<
+      string,
+      Task
+    >;
+    // The customization judge's verdict on Task 1, when the run has one.
+    const judge = join(dir, engine, run, 'judge-task-1.json');
+    if (task['1'] && existsSync(judge))
+      task['1'].judge = JSON.parse(readFileSync(judge, 'utf8')) as JudgeFile;
+    list.push({ task });
   }
   runs.set(engine, list);
 }
@@ -99,6 +112,47 @@ function flag(get: (t: Task) => boolean | null | undefined) {
   };
 }
 
+/**
+ * A judge's flag: how many judged runs passed it, after the maintainer's
+ * review. Runs with no verdict don't count; none at all shows "—".
+ */
+function judged(get: (judge: JudgeFile) => boolean | null) {
+  return (list: Task[]) => {
+    const verdicts = list
+      .map((t) => t.judge as JudgeFile | undefined)
+      .filter((judge): judge is JudgeFile => Boolean(judge));
+    if (verdicts.length === 0) return '—';
+    const passed = verdicts.filter((judge) => get(judge) === true).length;
+    const missing =
+      verdicts.length < list.length
+        ? ` (${verdicts.length} of ${list.length} judged)`
+        : '';
+    if (list.length === 1) return passed ? '✓' : '✗';
+    return `${passed} of ${verdicts.length}${missing}`;
+  };
+}
+
+const JUDGE_ROWS: [string, (list: Task[]) => string, number?][] = [
+  ['**Customization** (judge, after review)', () => '', 1],
+  ...readRubric(ROOT).map(
+    (flag): [string, (list: Task[]) => string, number] => [
+      flag.name,
+      judged((judge) => passedAfterReview(judge, flag.id)),
+      1,
+    ],
+  ),
+  [
+    'Maintainer-reviewed verdicts',
+    (list) => {
+      const verdicts = list.filter((t) => t.judge);
+      if (verdicts.length === 0) return '—';
+      const reviewed = verdicts.filter((t) => t.judge.reviewed).length;
+      return `${reviewed} of ${verdicts.length}`;
+    },
+    1,
+  ],
+];
+
 const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['**Spec conformance**', () => ''],
   ['Score', num((t) => t.conformance.score, 1, '%')],
@@ -112,6 +166,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Code size, non-whitespace characters', num((t) => t.codeSize.code)],
   ['Files changed', num((t) => t.codeSize.files.length)],
   ['Edits to files the task forbids', num((t) => t.forbiddenEdits.length)],
+  ...JUDGE_ROWS,
   ['**Generated CSS** (the whole component after the task)', () => ''],
   ['Size, bytes', num((t) => t.css?.bytes)],
   ['Size, gzip bytes', num((t) => t.css?.gzip)],
@@ -149,6 +204,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['**Harness use**', () => ''],
   ['Tool calls', num((t) => t.harness.toolCalls)],
   ['Docs files read', num((t) => t.harness.docsRead.length)],
+  ['Docs read, characters', num((t) => t.harness.docsReadChars)],
   ['Skills used', num((t) => t.harness.skills.length)],
   ['MCP calls', num((t) => t.harness.mcpCalls.length)],
   [

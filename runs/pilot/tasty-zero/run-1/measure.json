@@ -116,6 +116,7 @@
           ".harnesspm/docs/tasty-lint/",
           ".harnesspm/docs/tasty-lint/llms.txt"
         ],
+        "docsReadChars": 103186,
         "docsSearches": 7,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -272,6 +273,7 @@
           ".harnesspm/docs/tasty/",
           ".harnesspm/docs/tasty/tasty-static.md"
         ],
+        "docsReadChars": 47480,
         "docsSearches": 6,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

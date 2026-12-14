@@ -16,7 +16,18 @@
  * task's diff, edits to files the task forbids, harness use and cost.
  *
  * Writes `measure.json`, `checks-task-<n>.json`, `css-task-<n>.json`,
- * `task-<n>.summary.md` and `screenshots/` into the run's records.
+ * `task-<n>.diff`, `task-<n>.summary.md` and `screenshots/` into the run's
+ * records.
+ *
+ *   node scripts/measure.ts --engine <engine> --run <n> --diff-only
+ *
+ * writes only each task's `task-<n>.diff`, and checks it against the code size
+ * in `measure.json` when there is one.
+ *
+ *   node scripts/measure.ts --engine <engine> --run <n> --harness-only
+ *
+ * recomputes only each task's harness use from the saved transcripts, writes it
+ * into `measure.json` and names the fields that changed.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
@@ -35,6 +46,7 @@ import { parseArgs } from 'node:util';
 import type { CssDump } from '../checks/src/css-probe.ts';
 import { analyzeCss } from '../checks/src/css-metrics.ts';
 import { setupEnv } from './assemble.ts';
+import { parseDiff, WHOLE_FILE_CONTEXT } from './diff.ts';
 import type { CssMetrics } from '../checks/src/css-metrics.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,6 +56,8 @@ const { values } = parseArgs({
     engine: { type: 'string' },
     run: { type: 'string', default: '1' },
     label: { type: 'string', default: 'pilot' },
+    'diff-only': { type: 'boolean', default: false },
+    'harness-only': { type: 'boolean', default: false },
   },
 });
 if (!values.engine) {
@@ -71,8 +85,6 @@ const fixture = JSON.parse(
 };
 const project = meta.project;
 const work = join(dirname(project), 'measure');
-rmSync(work, { recursive: true, force: true });
-mkdirSync(work, { recursive: true });
 
 /** The environment for the project's own commands: an install's, for all. */
 const env = setupEnv();
@@ -290,6 +302,46 @@ function codeSize(
   return { code: sum('code'), other: sum('other'), files };
 }
 
+/**
+ * Writes `task-<n>.diff`: the files the code size counts, whole, so each
+ * file's text before and after the task can be read back from it.
+ */
+function writeDiff(
+  from: string,
+  to: string,
+  task: number,
+  files: FileChange[],
+) {
+  const text = files.length
+    ? git(
+        '-c',
+        'core.quotePath=false',
+        'diff',
+        '--no-renames',
+        '--no-color',
+        '--no-ext-diff',
+        WHOLE_FILE_CONTEXT,
+        from,
+        to,
+        '--',
+        ...files.map((file) => file.path),
+      )
+    : '';
+  writeFileSync(join(records, `task-${task}.diff`), text);
+  return text;
+}
+
+/** The code size a saved diff gives: what `codeSize()` counts, read back. */
+function diffCodeSize(text: string): number {
+  return parseDiff(text)
+    .filter((file) => CODE.has(extname(file.path)))
+    .reduce(
+      (total, file) =>
+        total + nonWhitespace(file.after) - nonWhitespace(file.before),
+      0,
+    );
+}
+
 /** Files the task said not to change, that the agent changed. */
 function forbiddenEdits(task: number, files: FileChange[]): string[] {
   if (task === 1) {
@@ -360,6 +412,26 @@ interface ToolUse {
   input: Record<string, unknown>;
 }
 
+/** A docs or skills folder named in a path or a command, as `docsRead` reads them. */
+const DOCS_PATH =
+  /(?:^|[\s'"=(])(?:\.\/)?(?:docs|\.harnesspm\/docs|node_modules\/[\w.@+/-]*?\/docs|\.claude\/skills)\//;
+/** `harnesspm help`, the harness's own docs. */
+const HARNESS_HELP =
+  /harnesspm(?:\/cli)?(?:@[\w.-]+)?\s+(?:-C\s+\S+\s+)?help\b/;
+/** Claude Code saves an output too long to show, and shows where. */
+const SAVED_OUTPUT = /Full output saved to: (\S+)/;
+/** The body of a skill the Skill tool loads, sent as the next user message. */
+const SKILL_BODY = 'Base directory for this skill:';
+
+function resultText(block: Record<string, unknown>): string {
+  const content = block.content;
+  if (typeof content === 'string') return content;
+  if (!Array.isArray(content)) return '';
+  return (content as { text?: unknown }[])
+    .map((part) => (typeof part.text === 'string' ? part.text : ''))
+    .join('');
+}
+
 function transcript(task: number) {
   const file = join(records, `task-${task}.jsonl`);
   const events = existsSync(file)
@@ -392,25 +464,62 @@ function transcript(task: number) {
       }
     | undefined;
 
+  const inProject = (text: string) => text.split(`${project}/`).join('');
+  /** Whether a call puts docs in the agent's context. */
+  const readsDocs = (use: ToolUse, saved: Set<string>) => {
+    if (use.name === 'Skill') return true;
+    if (use.name === 'Bash') {
+      const command = String(use.input.command ?? '');
+      return (
+        DOCS_PATH.test(inProject(command)) ||
+        HARNESS_HELP.test(command) ||
+        [...saved].some((path) => command.includes(path))
+      );
+    }
+    if (!['Read', 'Grep', 'Glob'].includes(use.name)) return false;
+    const path = String(
+      use.input.file_path ?? use.input.path ?? use.input.pattern ?? '',
+    );
+    return saved.has(path) || DOCS_PATH.test(` ${inProject(path)}/`);
+  };
+
   const uses: ToolUse[] = [];
+  const byId = new Map<string, ToolUse>();
   let toolErrors = 0;
+  // Characters of docs the agent read: every result of a call that reads
+  // docs, a skill's body, and a saved output of such a call read back.
+  let docsReadChars = 0;
+  const savedDocs = new Set<string>();
   for (const event of events) {
     const content = (event.message as { content?: unknown } | undefined)
       ?.content;
     if (!Array.isArray(content)) continue;
     for (const block of content as Record<string, unknown>[]) {
       if (event.type === 'assistant' && block.type === 'tool_use') {
-        uses.push({
+        const use = {
           name: String(block.name),
           input: (block.input ?? {}) as Record<string, unknown>,
-        });
+        };
+        uses.push(use);
+        byId.set(String(block.id), use);
+      }
+      if (event.type === 'user' && block.type === 'tool_result') {
+        if (block.is_error) toolErrors++;
+        const use = byId.get(String(block.tool_use_id));
+        if (use && readsDocs(use, savedDocs)) {
+          const text = resultText(block);
+          docsReadChars += text.length;
+          const saved = SAVED_OUTPUT.exec(text)?.[1];
+          if (saved) savedDocs.add(saved);
+        }
       }
       if (
         event.type === 'user' &&
-        block.type === 'tool_result' &&
-        block.is_error
+        block.type === 'text' &&
+        typeof block.text === 'string' &&
+        block.text.startsWith(SKILL_BODY)
       )
-        toolErrors++;
+        docsReadChars += block.text.length;
     }
   }
 
@@ -468,6 +577,7 @@ function transcript(task: number) {
         .filter((use) => use.name === 'Skill')
         .map((use) => String(use.input.skill ?? use.input.command ?? '')),
       docsRead: [...docsRead],
+      docsReadChars,
       docsSearches:
         uses.filter(
           (use) =>
@@ -510,6 +620,29 @@ function transcript(task: number) {
 
 // ---------------------------------------------------------------------------
 
+if (values['harness-only']) {
+  const file = join(records, 'measure.json');
+  const measured = JSON.parse(readFileSync(file, 'utf8')) as {
+    tasks: Record<string, { harness: Record<string, unknown> }>;
+  };
+  for (const { task } of meta.tasks) {
+    const recorded = measured.tasks[task];
+    if (!recorded) continue;
+    const harness = transcript(task).harness as Record<string, unknown>;
+    const changed = Object.keys(harness).filter(
+      (key) =>
+        JSON.stringify(harness[key]) !== JSON.stringify(recorded.harness[key]),
+    );
+    recorded.harness = harness;
+    console.log(
+      `[${engine} run ${values.run}] task ${task}: docs read ${harness.docsReadChars} chars` +
+        (changed.length ? `; changed: ${changed.join(', ')}` : '; no change'),
+    );
+  }
+  writeFileSync(file, `${JSON.stringify(measured, null, 2)}\n`);
+  process.exit(0);
+}
+
 const tags = ['fixture', ...meta.tasks.map((t) => `task-${t.task}`)].filter(
   (tag) => {
     try {
@@ -521,6 +654,37 @@ const tags = ['fixture', ...meta.tasks.map((t) => `task-${t.task}`)].filter(
   },
 );
 
+if (values['diff-only']) {
+  const measured = existsSync(join(records, 'measure.json'))
+    ? (
+        JSON.parse(readFileSync(join(records, 'measure.json'), 'utf8')) as {
+          tasks: Record<string, { codeSize: { code: number } }>;
+        }
+      ).tasks
+    : {};
+  let previous = 'fixture';
+  let mismatch = false;
+  for (const { task } of meta.tasks) {
+    const tag = `task-${task}`;
+    if (!tags.includes(tag)) continue;
+    const size = codeSize(previous, tag);
+    const fromDiff = diffCodeSize(writeDiff(previous, tag, task, size.files));
+    const recorded = measured[task]?.codeSize.code;
+    const agrees =
+      fromDiff === size.code && (recorded ?? size.code) === size.code;
+    if (!agrees) mismatch = true;
+    console.log(
+      `[${engine} run ${values.run}] task ${task}: task-${task}.diff, code ${fromDiff} chars` +
+        (recorded === undefined ? '' : `, measure.json ${recorded}`) +
+        (agrees ? '' : ` — MISMATCH (codeSize ${size.code})`),
+    );
+    previous = tag;
+  }
+  process.exit(mismatch ? 1 : 0);
+}
+
+rmSync(work, { recursive: true, force: true });
+mkdirSync(work, { recursive: true });
 console.log(`[${engine} run ${values.run}] preparing ${tags.join(', ')}`);
 const builds = new Map<string, Build>();
 for (const tag of tags) {
@@ -611,6 +775,7 @@ for (const record of meta.tasks) {
   }
 
   const size = codeSize(previous, tag);
+  writeDiff(previous, tag, task, size.files);
   const fromTranscript = transcript(task);
   writeFileSync(
     join(records, `task-${task}.summary.md`),

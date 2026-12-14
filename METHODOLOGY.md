@@ -32,8 +32,8 @@ Each engine gets one project in `fixtures/<engine>/`: the base fixture set up th
 
 | Engine       | Version                   | Variant                                                                                                                                                  |
 | ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.22.0    | Runtime: styles injected in the browser                                                                                                                  |
-| Tasty        | `@tenphi/tasty` 3.22.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tasty        | `@tenphi/tasty` 3.23.0    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.23.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
 | Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
 | Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
 | StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
@@ -158,6 +158,15 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: the Tasty fixtures move to Tasty 3.23.0
+
+Both Tasty fixtures move to `@tenphi/tasty` 3.23.0 ([tenphi/tasty#517](https://github.com/tenphi/tasty/pull/517)), which fixes the two problems the third pilot's code review found. harnesspm stays at 0.24.0 and eslint-plugin-tasty at 1.23.1. For the agent:
+
+- **`isDisabled` reaches React Aria** ([tenphi/tasty#515](https://github.com/tenphi/tasty/issues/515)). `tasty({ as: AriaComboBox })` passes `isDisabled`, `isHidden` and `isChecked` on under their own names, and still as `disabled`, `hidden` and `checked`. All three runtime Tasty runs so far had mapped one to the other by hand.
+- **One range per rule** ([tenphi/tasty#516](https://github.com/tenphi/tasty/issues/516)). A state map with several width ranges renders `(width < 480px)` and `(480px <= width < 640px)`, not negations of the other ranges. The style rules for agents (`ai-agents.md`) now also say to give a repeated condition a local alias.
+
+Both projects still start clean, and `tasty:config-sync` reports them in sync. The fresh lockfiles also resolve the ESLint plugin's own `@typescript-eslint/scope-manager` to 8.76.0 (it shared the project's 8.75.0 before); the project's typescript-eslint stays at 8.75.0. The third pilot ran on 3.22.0.
 
 ### 2026-12-14: the Tasty fixtures move to Tasty 3.22.0 and harnesspm 0.24.0
 

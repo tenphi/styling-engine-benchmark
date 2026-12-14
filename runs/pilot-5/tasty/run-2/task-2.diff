@@ -1,0 +1,93 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..76ca9e4 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,85 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The size container around the customized ComboBox: it fills its parent's
++ * width, and the ComboBox's layout follows this width, not the viewport's.
++ */
++const Container = tasty({
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/**
++ * The ComboBox restyled through its `styles`, `*Styles` and `tokens`:
++ * a pill field, a round button, brand accent colors, and a layout that
++ * follows the container's width.
+  */
++const BrandComboBox = tasty(ComboBox, {
++  styles: {
++    // Narrow: a stack as wide as the container. From 640px: the label on
++    // the left of the field, vertically centered on it.
++    display: { '': 'flex', '@(w >= 640px)': 'grid' },
++    gridColumns: 'max-content 40x',
++    gap: { '': '.75x', '@(w >= 640px)': '.75x 1.5x' },
++    alignItems: { '': 'stretch', '@(w >= 640px)': 'center' },
++    width: {
++      '': '100%',
++      '@(w >= 480px)': '40x',
++      '@(w >= 640px)': 'max-content',
++    },
++
++    Description: {
++      gridColumn: '2',
++    },
++    Error: {
++      gridColumn: '2',
++    },
++  },
++  fieldStyles: {
++    radius: 'round',
++    border: {
++      '': '2bw #border',
++      hovered: '2bw #accent',
++      'focus-within': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++  buttonStyles: {
++    radius: 'round',
++  },
++  popoverStyles: {
++    radius: '1.75x',
++  },
++  optionStyles: {
++    fill: {
++      '': '#clear',
++      selected: '#accent-soft',
++      'focused | hovered': '#hover',
++      disabled: '#clear',
++    },
++
++    Label: {
++      preset: 't2',
++    },
++  },
++  tokens: {
++    '#accent': '#brand',
++    '#accent-soft': '#brand-soft',
++    '#focus': '#brand-focus',
++  },
++});
++
++/** The customized ComboBox of Task 2, in its size container. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <BrandComboBox {...props} />
++    </Container>
++  );
+ }

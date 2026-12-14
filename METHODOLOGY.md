@@ -173,6 +173,17 @@ Both Tasty fixtures move to `@tenphi/tasty` 3.23.1 ([tenphi/tasty#521](https://g
 
 Both projects still start clean, and `tasty:config-sync` reports them in sync. The lockfiles change only in Tasty's version. Pilots 3 and 4 ran on the old docs.
 
+The Tasty pilot ran a fifth time on this release, under `runs/pilot-5/`, two runs per Tasty fixture this time, since one run's docs reading varies by a third. It isn't counted. `docsReadChars` counts a command's whole output, so a command that also prints `SPEC.md` or the component counts those too. [`runs/pilot-5/analysis/docs-read`](runs/pilot-5/analysis/docs-read/README.md) counts only the lines that come from a docs page, in pilots 2 to 5 (pilots 2 to 4 read the same pages). Against pilots 2, 3 and 4:
+
+- **All four runs pass every check**: 207 of 207 in Task 1, 61 of 61 in Task 2, lint and typecheck clean. The judge passes all six customization flags, awaiting the maintainer's review. As in pilot-4, no agent mapped `isDisabled` by hand, and each gave reduced motion a local alias.
+- **The runtime agent read about half as much for Task 1.** It read 27,096 and 32,102 characters of docs pages (before: 45,360 to 73,955). For Task 2 it read 13,591 and 28,921 (before: 21,049 to 34,988).
+- **The split works.** Each zero-runtime Task 1 read the new `tasty-static.md` whole (5,536 characters) and only sections of the setup page (4,031 and 6,289). Before, each read the whole old page (31,843).
+- **Every agent read the reference pages by section:** headings first, then ranges. None read a reference page whole.
+- **The zero-runtime total didn't fall.** It read 45,525 and 86,345 characters for Task 1 (before: 51,531 to 58,388). Run 2 read `styles.md` from `color` to `scrollbar` and the core of `dsl.md`: 48,057 characters together. Two runs can't tell noise from a shift; the counted runs will.
+- **Cost moved within noise:**
+  - Task 1: $1.65 and $1.54 for the runtime agent, $1.62 and $1.98 for the zero-runtime one (before: $1.50 to $1.92, and $1.43 to $1.87).
+  - Task 2: $0.65 and $0.50, and $0.64 and $0.68 (before: $0.64 to $0.67, and $0.47 to $0.75).
+
 ### 2026-12-14: the Tasty fixtures move to Tasty 3.23.0
 
 Both Tasty fixtures move to `@tenphi/tasty` 3.23.0 ([tenphi/tasty#517](https://github.com/tenphi/tasty/pull/517)), which fixes the two problems the third pilot's code review found. harnesspm stays at 0.24.0 and eslint-plugin-tasty at 1.23.1. For the agent:

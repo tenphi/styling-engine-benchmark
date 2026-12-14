@@ -1,0 +1,42 @@
+{
+  "total": {
+    "bytes": 31821,
+    "gzip": 4265
+  },
+  "runtime": {
+    "bytes": 31242
+  },
+  "component": {
+    "bytes": 21551,
+    "gzip": 2380,
+    "rules": 137,
+    "selectors": 137,
+    "declarations": 327,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 8,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 7869,
+    "gzip": 1624,
+    "declarations": 88,
+    "blocks": 46
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".t1f2qicz.t1f2qicz [data-element=\"Description\"]",
+      "@container combobox (not (width >= 640px)) > .t1f2qicz.t1f2qicz [data-element=\"Description\"]",
+      ".t1f2qicz.t1f2qicz [data-element=\"Error\"]",
+      "@container combobox (not (width >= 640px)) > .t1f2qicz.t1f2qicz [data-element=\"Error\"]",
+      "@container combobox (width >= 640px) > .t1f2qicz.t1f2qicz [data-element=\"Description\"]",
+      "@container combobox (width >= 640px) > .t1f2qicz.t1f2qicz [data-element=\"Error\"]",
+      ".tkefotl.tkefotl:where([data-size=\"small\"])",
+      ".t1e6hmt9.t1e6hmt9:where([data-disabled]) [data-element=\"OptionLabel\"]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

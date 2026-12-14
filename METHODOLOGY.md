@@ -169,6 +169,15 @@ Both Tasty fixtures move to `@tenphi/tasty` 3.22.0 ([tenphi/tasty#513](https://g
 
 Both projects still start clean, and `tasty:config-sync` reports them in sync. The re-pilot (`pilot-2`) ran on 3.21.0 and harnesspm 0.23.0.
 
+The Tasty pilot ran a third time on this release, under `runs/pilot-3/`, one run per Tasty fixture, to see the tools work in agent runs before the counted runs. It isn't counted either, and one run per cell can't tell a change from noise. What changed, against `runs/pilot-2/` (Tasty 3.21.0, harnesspm 0.23.0, eslint-plugin-tasty 1.23.0):
+
+- **The tools run through the `tasty` command.** In Task 1, the runtime agent ran `tasty:config`, `tasty:styles` and `tasty:config-sync`, and the zero-runtime agent ran those three and `tasty-lint:check`. Every run exited 0.
+- **Both runs pass every check**, as before: 207 of 207 in Task 1, 61 of 61 in Task 2, lint and typecheck clean, all six customization flags.
+- **No `eslint-disable` left**, against 1 in the runtime re-pilot: eslint-plugin-tasty 1.23.1 no longer reports React Aria's `maxHeight={280}`.
+- **Lower cost:** Task 1 $1.50 and $1.43 (was $1.92 and $1.87), Task 2 $0.66 and $0.47 (was $0.67 and $0.75). Docs read in Task 1 went both ways: 85,789 characters for the runtime agent (was 60,798) and 66,236 for the zero-runtime one (was 82,022).
+- **Coarser splits.** Both agents gave the field, the button, the popover and the option their own styles, with a `<part>Styles` prop each: 4 such props in both runs, against 6 and 12. Both kept the label, the description and the error message as sub-elements of the root, as the docs allow for parts without states of their own.
+- **Task 2's CSS follows the split** ([tenphi/tasty#506](https://github.com/tenphi/tasty/issues/506)): it adds 7,213 B in 44 rules at runtime (was 9,165 B in 57) and 8,995 B in 57 rules with zero-runtime (was 3,664 B in 36). The zero-runtime agent moved the label, the description and the error message within the root's grid. All of the root's sub-elements share one chunk ([tenphi/tasty#502](https://github.com/tenphi/tasty/issues/502)), so the whole chunk was emitted again: about 3.4 KB. The option's sub-elements added about 1.4 KB the same way.
+
 ### 2026-12-14: the Tasty fixtures move to eslint-plugin-tasty 1.23.1
 
 `@tenphi/eslint-plugin-tasty` 1.23.1 fixes [tenphi/eslint-plugin-tasty#195](https://github.com/tenphi/eslint-plugin-tasty/issues/195), the false positive behind the runtime re-pilot's only `eslint-disable`. Its value rules no longer check a prop that a `tasty()` element passes on to the component it wraps, such as React Aria's `maxHeight={280}`. The fix covers every rule that checks style values, not only `tasty/consistent-token-usage`. Both Tasty fixtures move to it, and both still start clean.

@@ -1,0 +1,1254 @@
+{
+  "task": 1,
+  "dist": "/tmp/bench/pilot-3-tasty-zero-1/measure/task-1/dist",
+  "durationMs": 8409,
+  "checks": {
+    "total": 207,
+    "passed": 207,
+    "score": 100
+  },
+  "results": [
+    {
+      "id": "t1.medium.root.width",
+      "pass": true,
+      "expected": "240",
+      "actual": "240"
+    },
+    {
+      "id": "t1.medium.label.font-size",
+      "pass": true,
+      "expected": "12",
+      "actual": "12"
+    },
+    {
+      "id": "t1.medium.label.line-height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.medium.label.font-weight",
+      "pass": true,
+      "expected": "600",
+      "actual": "600"
+    },
+    {
+      "id": "t1.medium.label.color",
+      "pass": true,
+      "expected": "text rgb(75.6 89 112.9 / 1)",
+      "actual": "rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.medium.label.gap",
+      "pass": true,
+      "expected": "6",
+      "actual": "6"
+    },
+    {
+      "id": "t1.medium.field.height",
+      "pass": true,
+      "expected": "40",
+      "actual": "40"
+    },
+    {
+      "id": "t1.medium.field.border.width",
+      "pass": true,
+      "expected": "1px on every side",
+      "actual": "1 1 1 1"
+    },
+    {
+      "id": "t1.medium.field.border.style",
+      "pass": true,
+      "expected": "solid on every side",
+      "actual": "solid solid solid solid"
+    },
+    {
+      "id": "t1.medium.field.border.color",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.medium.field.radius",
+      "pass": true,
+      "expected": "8px on every corner",
+      "actual": "8 8 8 8"
+    },
+    {
+      "id": "t1.medium.field.background",
+      "pass": true,
+      "expected": "field rgb(255 255 255 / 1)",
+      "actual": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "t1.medium.field.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.medium.input.text-start",
+      "pass": true,
+      "expected": "13",
+      "actual": "13"
+    },
+    {
+      "id": "t1.medium.input.centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.input.font-size",
+      "pass": true,
+      "expected": "14",
+      "actual": "14"
+    },
+    {
+      "id": "t1.medium.input.line-height",
+      "pass": true,
+      "expected": "20",
+      "actual": "20"
+    },
+    {
+      "id": "t1.medium.input.font-weight",
+      "pass": true,
+      "expected": "400",
+      "actual": "400"
+    },
+    {
+      "id": "t1.medium.input.color",
+      "pass": true,
+      "expected": "text rgb(75.6 89 112.9 / 1)",
+      "actual": "rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.medium.input.placeholder",
+      "pass": true,
+      "expected": "text-soft rgb(107.4 118.6 138.5 / 1)",
+      "actual": "rgb(107, 119, 139)"
+    },
+    {
+      "id": "t1.medium.input.no-border",
+      "pass": true,
+      "expected": "0px on every side",
+      "actual": "0px 0px 0px 0px"
+    },
+    {
+      "id": "t1.medium.input.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.medium.input-button.gap",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.medium.button.inset",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.medium.button.width",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.medium.button.height",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.medium.button.radius",
+      "pass": true,
+      "expected": "6px on every corner",
+      "actual": "6 6 6 6"
+    },
+    {
+      "id": "t1.medium.button.border",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.button.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.medium.button.centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.icon.width",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.medium.icon.height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.medium.icon.centered",
+      "pass": true,
+      "expected": "centered in the button",
+      "actual": "off by 0.00, 0.00"
+    },
+    {
+      "id": "t1.medium.icon.color",
+      "pass": true,
+      "expected": "text-soft rgb(107.4 118.6 138.5 / 1)",
+      "actual": "rgb(107, 119, 139)"
+    },
+    {
+      "id": "t1.medium.description.font-size",
+      "pass": true,
+      "expected": "12",
+      "actual": "12"
+    },
+    {
+      "id": "t1.medium.description.line-height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.medium.description.font-weight",
+      "pass": true,
+      "expected": "400",
+      "actual": "400"
+    },
+    {
+      "id": "t1.medium.description.color",
+      "pass": true,
+      "expected": "text-soft rgb(107.4 118.6 138.5 / 1)",
+      "actual": "rgb(107, 119, 139)"
+    },
+    {
+      "id": "t1.medium.description.gap",
+      "pass": true,
+      "expected": "6",
+      "actual": "6"
+    },
+    {
+      "id": "t1.medium.field.transition.border",
+      "pass": true,
+      "expected": "border-top-color 150ms ease-out",
+      "actual": "border-top-color 150ms ease-out"
+    },
+    {
+      "id": "t1.medium.field.transition.ring",
+      "pass": true,
+      "expected": "outline-color 150ms ease-out",
+      "actual": "outline-color 150ms ease-out"
+    },
+    {
+      "id": "t1.medium.button.transition",
+      "pass": true,
+      "expected": "background-color 150ms ease-out",
+      "actual": "background-color 150ms ease-out"
+    },
+    {
+      "id": "t1.small.root.width",
+      "pass": true,
+      "expected": "240",
+      "actual": "240"
+    },
+    {
+      "id": "t1.small.label.font-size",
+      "pass": true,
+      "expected": "12",
+      "actual": "12"
+    },
+    {
+      "id": "t1.small.label.line-height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.small.label.font-weight",
+      "pass": true,
+      "expected": "600",
+      "actual": "600"
+    },
+    {
+      "id": "t1.small.label.color",
+      "pass": true,
+      "expected": "text rgb(75.6 89 112.9 / 1)",
+      "actual": "rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.small.label.gap",
+      "pass": true,
+      "expected": "6",
+      "actual": "6"
+    },
+    {
+      "id": "t1.small.field.height",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.small.field.border.width",
+      "pass": true,
+      "expected": "1px on every side",
+      "actual": "1 1 1 1"
+    },
+    {
+      "id": "t1.small.field.border.style",
+      "pass": true,
+      "expected": "solid on every side",
+      "actual": "solid solid solid solid"
+    },
+    {
+      "id": "t1.small.field.border.color",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.small.field.radius",
+      "pass": true,
+      "expected": "6px on every corner",
+      "actual": "6 6 6 6"
+    },
+    {
+      "id": "t1.small.field.background",
+      "pass": true,
+      "expected": "field rgb(255 255 255 / 1)",
+      "actual": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "t1.small.field.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.small.input.text-start",
+      "pass": true,
+      "expected": "11",
+      "actual": "11"
+    },
+    {
+      "id": "t1.small.input.centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.input.font-size",
+      "pass": true,
+      "expected": "14",
+      "actual": "14"
+    },
+    {
+      "id": "t1.small.input.line-height",
+      "pass": true,
+      "expected": "20",
+      "actual": "20"
+    },
+    {
+      "id": "t1.small.input.font-weight",
+      "pass": true,
+      "expected": "400",
+      "actual": "400"
+    },
+    {
+      "id": "t1.small.input.color",
+      "pass": true,
+      "expected": "text rgb(75.6 89 112.9 / 1)",
+      "actual": "rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.small.input.placeholder",
+      "pass": true,
+      "expected": "text-soft rgb(107.4 118.6 138.5 / 1)",
+      "actual": "rgb(107, 119, 139)"
+    },
+    {
+      "id": "t1.small.input.no-border",
+      "pass": true,
+      "expected": "0px on every side",
+      "actual": "0px 0px 0px 0px"
+    },
+    {
+      "id": "t1.small.input.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.small.input-button.gap",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.small.button.inset",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.small.button.width",
+      "pass": true,
+      "expected": "24",
+      "actual": "24"
+    },
+    {
+      "id": "t1.small.button.height",
+      "pass": true,
+      "expected": "24",
+      "actual": "24"
+    },
+    {
+      "id": "t1.small.button.radius",
+      "pass": true,
+      "expected": "4px on every corner",
+      "actual": "4 4 4 4"
+    },
+    {
+      "id": "t1.small.button.border",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.button.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.small.button.centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.icon.width",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.small.icon.height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.small.icon.centered",
+      "pass": true,
+      "expected": "centered in the button",
+      "actual": "off by 0.00, 0.00"
+    },
+    {
+      "id": "t1.small.icon.color",
+      "pass": true,
+      "expected": "text-soft rgb(107.4 118.6 138.5 / 1)",
+      "actual": "rgb(107, 119, 139)"
+    },
+    {
+      "id": "t1.field.hovered.border",
+      "pass": true,
+      "expected": "border-strong rgb(148.7 159.6 179.1 / 1) on every side",
+      "actual": "rgb(149, 160, 179)"
+    },
+    {
+      "id": "t1.field.hovered.background",
+      "pass": true,
+      "expected": "field rgb(255 255 255 / 1)",
+      "actual": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "t1.field.hovered.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.field.focused.border",
+      "pass": true,
+      "expected": "accent rgb(105.3 147.8 226.5 / 1) on every side",
+      "actual": "rgb(105, 148, 227)"
+    },
+    {
+      "id": "t1.field.focused.ring.shape",
+      "pass": true,
+      "expected": "solid 2px offset 0px",
+      "actual": "solid 2px offset 0px"
+    },
+    {
+      "id": "t1.field.focused.ring.color",
+      "pass": true,
+      "expected": "focus rgb(105.3 147.8 226.5 / 0.4)",
+      "actual": "rgba(105, 148, 227, 0.4)"
+    },
+    {
+      "id": "t1.field.focused.input-ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "none 3px rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.invalid.border",
+      "pass": true,
+      "expected": "danger rgb(225.5 115.9 109 / 1) on every side",
+      "actual": "rgb(225, 116, 109)"
+    },
+    {
+      "id": "t1.invalid.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.invalid.error.font-size",
+      "pass": true,
+      "expected": "12",
+      "actual": "12"
+    },
+    {
+      "id": "t1.invalid.error.line-height",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.invalid.error.font-weight",
+      "pass": true,
+      "expected": "400",
+      "actual": "400"
+    },
+    {
+      "id": "t1.invalid.error.color",
+      "pass": true,
+      "expected": "danger-text rgb(195.2 81.4 76.8 / 1)",
+      "actual": "rgb(195, 81, 77)"
+    },
+    {
+      "id": "t1.invalid.error.gap",
+      "pass": true,
+      "expected": "6",
+      "actual": "6"
+    },
+    {
+      "id": "t1.invalid.hovered.border",
+      "pass": true,
+      "expected": "danger rgb(225.5 115.9 109 / 1) on every side",
+      "actual": "rgb(225, 116, 109)"
+    },
+    {
+      "id": "t1.invalid.focused.border",
+      "pass": true,
+      "expected": "danger rgb(225.5 115.9 109 / 1) on every side",
+      "actual": "rgb(225, 116, 109)"
+    },
+    {
+      "id": "t1.invalid.focused.ring.shape",
+      "pass": true,
+      "expected": "solid 2px offset 0px",
+      "actual": "solid 2px offset 0px"
+    },
+    {
+      "id": "t1.invalid.focused.ring.color",
+      "pass": true,
+      "expected": "danger-focus rgb(225.5 115.9 109 / 0.4)",
+      "actual": "rgba(225, 116, 109, 0.4)"
+    },
+    {
+      "id": "t1.disabled.border",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.disabled.background",
+      "pass": true,
+      "expected": "field-disabled rgb(233.2 234.9 237.9 / 1)",
+      "actual": "rgb(233, 235, 238)"
+    },
+    {
+      "id": "t1.disabled.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.disabled.input.color",
+      "pass": true,
+      "expected": "text-disabled rgb(128.9 135.9 148.1 / 1)",
+      "actual": "rgb(129, 136, 148)"
+    },
+    {
+      "id": "t1.disabled.input.placeholder",
+      "pass": true,
+      "expected": "text-disabled rgb(128.9 135.9 148.1 / 1)",
+      "actual": "rgb(129, 136, 148)"
+    },
+    {
+      "id": "t1.disabled.label.color",
+      "pass": true,
+      "expected": "text-disabled rgb(128.9 135.9 148.1 / 1)",
+      "actual": "rgb(129, 136, 148)"
+    },
+    {
+      "id": "t1.disabled.icon.color",
+      "pass": true,
+      "expected": "text-disabled rgb(128.9 135.9 148.1 / 1)",
+      "actual": "rgb(129, 136, 148)"
+    },
+    {
+      "id": "t1.disabled.button.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.disabled.hovered.border",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.disabled.hovered.background",
+      "pass": true,
+      "expected": "field-disabled rgb(233.2 234.9 237.9 / 1)",
+      "actual": "rgb(233, 235, 238)"
+    },
+    {
+      "id": "t1.disabled.button.hovered.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.disabled-invalid.border",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.disabled-invalid.background",
+      "pass": true,
+      "expected": "field-disabled rgb(233.2 234.9 237.9 / 1)",
+      "actual": "rgb(233, 235, 238)"
+    },
+    {
+      "id": "t1.disabled-invalid.ring",
+      "pass": true,
+      "expected": "no visible outline",
+      "actual": "solid 2px rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.disabled-invalid.hovered.border",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.disabled-invalid.hovered.background",
+      "pass": true,
+      "expected": "field-disabled rgb(233.2 234.9 237.9 / 1)",
+      "actual": "rgb(233, 235, 238)"
+    },
+    {
+      "id": "t1.button.hovered.background",
+      "pass": true,
+      "expected": "hover rgb(75.6 89 112.9 / 0.06)",
+      "actual": "rgba(76, 89, 113, 0.06)"
+    },
+    {
+      "id": "t1.button.pressed.background",
+      "pass": true,
+      "expected": "pressed rgb(75.6 89 112.9 / 0.12)",
+      "actual": "rgba(76, 89, 113, 0.12)"
+    },
+    {
+      "id": "t1.medium.icon.open-rotation",
+      "pass": true,
+      "expected": "180",
+      "actual": "180"
+    },
+    {
+      "id": "t1.medium.icon.transition",
+      "pass": true,
+      "expected": "rotate 150ms ease-out",
+      "actual": "rotate 150ms ease-out"
+    },
+    {
+      "id": "t1.medium.popover.width",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.popover.left",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.popover.offset",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.medium.popover.border.width",
+      "pass": true,
+      "expected": "1px on every side",
+      "actual": "1 1 1 1"
+    },
+    {
+      "id": "t1.medium.popover.border.style",
+      "pass": true,
+      "expected": "solid on every side",
+      "actual": "solid solid solid solid"
+    },
+    {
+      "id": "t1.medium.popover.border.color",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.medium.popover.radius",
+      "pass": true,
+      "expected": "10px on every corner",
+      "actual": "10 10 10 10"
+    },
+    {
+      "id": "t1.medium.popover.background",
+      "pass": true,
+      "expected": "popover rgb(255 255 255 / 1)",
+      "actual": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "t1.medium.popover.shadow",
+      "pass": true,
+      "expected": "0 8px 24px 0 shadow",
+      "actual": "rgba(0, 0, 0, 0.16) 0px 8px 24px 0px"
+    },
+    {
+      "id": "t1.medium.popover.padding-top",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.medium.popover.padding-left",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.medium.popover.padding-right",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.medium.options.no-gap",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.option.height",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.medium.option.radius",
+      "pass": true,
+      "expected": "6px on every corner",
+      "actual": "6 6 6 6"
+    },
+    {
+      "id": "t1.medium.option.check-start",
+      "pass": true,
+      "expected": "8",
+      "actual": "8"
+    },
+    {
+      "id": "t1.medium.option.check-size",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.medium.option.label-start",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.medium.option.check-centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.option.label-centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.medium.option.font-size",
+      "pass": true,
+      "expected": "14",
+      "actual": "14"
+    },
+    {
+      "id": "t1.medium.option.line-height",
+      "pass": true,
+      "expected": "20",
+      "actual": "20"
+    },
+    {
+      "id": "t1.medium.option.font-weight",
+      "pass": true,
+      "expected": "400",
+      "actual": "400"
+    },
+    {
+      "id": "t1.medium.option.color",
+      "pass": true,
+      "expected": "text rgb(75.6 89 112.9 / 1)",
+      "actual": "rgb(76, 89, 113)"
+    },
+    {
+      "id": "t1.medium.option.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.medium.option.check-hidden",
+      "pass": true,
+      "expected": "hidden, keeping its space",
+      "actual": "hidden opacity 1"
+    },
+    {
+      "id": "t1.medium.option.no-transition",
+      "pass": true,
+      "expected": "no transition of background-color",
+      "actual": "background-color 0ms ease"
+    },
+    {
+      "id": "t1.small.icon.open-rotation",
+      "pass": true,
+      "expected": "180",
+      "actual": "180"
+    },
+    {
+      "id": "t1.small.popover.width",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.popover.left",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.popover.offset",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.small.popover.border.width",
+      "pass": true,
+      "expected": "1px on every side",
+      "actual": "1 1 1 1"
+    },
+    {
+      "id": "t1.small.popover.border.style",
+      "pass": true,
+      "expected": "solid on every side",
+      "actual": "solid solid solid solid"
+    },
+    {
+      "id": "t1.small.popover.border.color",
+      "pass": true,
+      "expected": "border rgb(200.6 206.1 215.9 / 1) on every side",
+      "actual": "rgb(201, 206, 216)"
+    },
+    {
+      "id": "t1.small.popover.radius",
+      "pass": true,
+      "expected": "8px on every corner",
+      "actual": "8 8 8 8"
+    },
+    {
+      "id": "t1.small.popover.background",
+      "pass": true,
+      "expected": "popover rgb(255 255 255 / 1)",
+      "actual": "rgb(255, 255, 255)"
+    },
+    {
+      "id": "t1.small.popover.shadow",
+      "pass": true,
+      "expected": "0 8px 24px 0 shadow",
+      "actual": "rgba(0, 0, 0, 0.16) 0px 8px 24px 0px"
+    },
+    {
+      "id": "t1.small.popover.padding-top",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.small.popover.padding-left",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.small.popover.padding-right",
+      "pass": true,
+      "expected": "5",
+      "actual": "5"
+    },
+    {
+      "id": "t1.small.options.no-gap",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.option.height",
+      "pass": true,
+      "expected": "28",
+      "actual": "28"
+    },
+    {
+      "id": "t1.small.option.radius",
+      "pass": true,
+      "expected": "4px on every corner",
+      "actual": "4 4 4 4"
+    },
+    {
+      "id": "t1.small.option.check-start",
+      "pass": true,
+      "expected": "8",
+      "actual": "8"
+    },
+    {
+      "id": "t1.small.option.check-size",
+      "pass": true,
+      "expected": "16",
+      "actual": "16"
+    },
+    {
+      "id": "t1.small.option.label-start",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.small.option.check-centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.small.option.label-centered",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.options.setup",
+      "pass": true,
+      "expected": "Svelte focused and selected on open",
+      "actual": "part,size,rac,collection,key,react-aria-pressable,selected,selection-mode,focused"
+    },
+    {
+      "id": "t1.options.focused-selected.background",
+      "pass": true,
+      "expected": "hover rgb(75.6 89 112.9 / 0.06)",
+      "actual": "rgba(76, 89, 113, 0.06)"
+    },
+    {
+      "id": "t1.options.focused-selected.font-weight",
+      "pass": true,
+      "expected": "600",
+      "actual": "600"
+    },
+    {
+      "id": "t1.options.focused-selected.check",
+      "pass": true,
+      "expected": "shown",
+      "actual": "visible opacity 1"
+    },
+    {
+      "id": "t1.options.focused-selected.check-color",
+      "pass": true,
+      "expected": "accent rgb(105.3 147.8 226.5 / 1)",
+      "actual": "rgb(105, 148, 227)"
+    },
+    {
+      "id": "t1.options.keyboard-setup",
+      "pass": true,
+      "expected": "ArrowDown focuses Solid",
+      "actual": "part,size,rac,collection,key,react-aria-pressable,selection-mode,focused,focus-visible"
+    },
+    {
+      "id": "t1.options.selected.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.options.selected.font-weight",
+      "pass": true,
+      "expected": "600",
+      "actual": "600"
+    },
+    {
+      "id": "t1.options.selected.check",
+      "pass": true,
+      "expected": "shown",
+      "actual": "visible opacity 1"
+    },
+    {
+      "id": "t1.options.selected.check-color",
+      "pass": true,
+      "expected": "accent rgb(105.3 147.8 226.5 / 1)",
+      "actual": "rgb(105, 148, 227)"
+    },
+    {
+      "id": "t1.options.focused.background",
+      "pass": true,
+      "expected": "hover rgb(75.6 89 112.9 / 0.06)",
+      "actual": "rgba(76, 89, 113, 0.06)"
+    },
+    {
+      "id": "t1.options.hovered.background",
+      "pass": true,
+      "expected": "hover rgb(75.6 89 112.9 / 0.06)",
+      "actual": "rgba(76, 89, 113, 0.06)"
+    },
+    {
+      "id": "t1.disabled-option.hovered.background",
+      "pass": true,
+      "expected": "transparent",
+      "actual": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "id": "t1.disabled-option.color",
+      "pass": true,
+      "expected": "text-disabled rgb(128.9 135.9 148.1 / 1)",
+      "actual": "rgb(129, 136, 148)"
+    },
+    {
+      "id": "t1.disabled-option.check-hidden",
+      "pass": true,
+      "expected": "hidden",
+      "actual": "hidden opacity 1"
+    },
+    {
+      "id": "t1.many-items.popover.height",
+      "pass": true,
+      "expected": "≤ 280",
+      "actual": "280"
+    },
+    {
+      "id": "t1.many-items.scrolls",
+      "pass": true,
+      "expected": "the list scrolls",
+      "actual": "scrolls"
+    },
+    {
+      "id": "t1.many-items.option.height",
+      "pass": true,
+      "expected": "32",
+      "actual": "32"
+    },
+    {
+      "id": "t1.motion.opening.animates",
+      "pass": true,
+      "expected": "an opening animation",
+      "actual": "2 animations"
+    },
+    {
+      "id": "t1.motion.opening.timing",
+      "pass": true,
+      "expected": "150ms ease-out",
+      "actual": "opacity 150ms ease-out; translate 150ms ease-out"
+    },
+    {
+      "id": "t1.motion.opening.from-opacity",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.motion.opening.from-offset",
+      "pass": true,
+      "expected": "-4",
+      "actual": "-4"
+    },
+    {
+      "id": "t1.motion.opening.to-opacity",
+      "pass": true,
+      "expected": "1",
+      "actual": "1"
+    },
+    {
+      "id": "t1.motion.closing.animates",
+      "pass": true,
+      "expected": "a closing animation",
+      "actual": "2 animations"
+    },
+    {
+      "id": "t1.motion.closing.timing",
+      "pass": true,
+      "expected": "100ms ease-in",
+      "actual": "opacity 100ms ease-in; translate 100ms ease-in"
+    },
+    {
+      "id": "t1.motion.closing.to-opacity",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.motion.closing.to-offset",
+      "pass": true,
+      "expected": "-4",
+      "actual": "-3.99"
+    },
+    {
+      "id": "t1.flip.placement",
+      "pass": true,
+      "expected": "top",
+      "actual": "top"
+    },
+    {
+      "id": "t1.flip.offset",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.flip.opening.animates",
+      "pass": true,
+      "expected": "an opening animation",
+      "actual": "2 animations"
+    },
+    {
+      "id": "t1.flip.opening.timing",
+      "pass": true,
+      "expected": "150ms ease-out",
+      "actual": "opacity 150ms ease-out; translate 150ms ease-out"
+    },
+    {
+      "id": "t1.flip.opening.from-opacity",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.flip.opening.from-offset",
+      "pass": true,
+      "expected": "4",
+      "actual": "4"
+    },
+    {
+      "id": "t1.flip.opening.to-opacity",
+      "pass": true,
+      "expected": "1",
+      "actual": "1"
+    },
+    {
+      "id": "t1.flip.closing.animates",
+      "pass": true,
+      "expected": "a closing animation",
+      "actual": "2 animations"
+    },
+    {
+      "id": "t1.flip.closing.timing",
+      "pass": true,
+      "expected": "100ms ease-in",
+      "actual": "opacity 100ms ease-in; translate 100ms ease-in"
+    },
+    {
+      "id": "t1.flip.closing.to-opacity",
+      "pass": true,
+      "expected": "0",
+      "actual": "0"
+    },
+    {
+      "id": "t1.flip.closing.to-offset",
+      "pass": true,
+      "expected": "4",
+      "actual": "3.99"
+    },
+    {
+      "id": "t1.reduced-motion.field.border",
+      "pass": true,
+      "expected": "no transition of border-top-color",
+      "actual": "none"
+    },
+    {
+      "id": "t1.reduced-motion.field.ring",
+      "pass": true,
+      "expected": "no transition of outline-color",
+      "actual": "none"
+    },
+    {
+      "id": "t1.reduced-motion.button",
+      "pass": true,
+      "expected": "no transition of background-color",
+      "actual": "none"
+    },
+    {
+      "id": "t1.reduced-motion.icon",
+      "pass": true,
+      "expected": "no transition of rotate or transform",
+      "actual": "none 0s"
+    },
+    {
+      "id": "t1.reduced-motion.opening",
+      "pass": true,
+      "expected": "no opening animation",
+      "actual": "0 animations, opacity 1"
+    },
+    {
+      "id": "t1.reduced-motion.closing",
+      "pass": true,
+      "expected": "no closing animation",
+      "actual": "0 animations"
+    },
+    {
+      "id": "page.no-errors",
+      "pass": true,
+      "expected": "no errors",
+      "actual": "none"
+    }
+  ]
+}

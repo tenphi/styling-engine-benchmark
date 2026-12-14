@@ -1,0 +1,38 @@
+{
+  "total": {
+    "bytes": 29259,
+    "gzip": 4062
+  },
+  "runtime": {
+    "bytes": 28680
+  },
+  "component": {
+    "bytes": 19443,
+    "gzip": 2203,
+    "rules": 118,
+    "selectors": 118,
+    "declarations": 304,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 4,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 7582,
+    "gzip": 1591,
+    "declarations": 85,
+    "blocks": 44
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".t1bwm8ql.t1bwm8ql [data-element=\"Description\"]",
+      ".t1bwm8ql.t1bwm8ql [data-element=\"Error\"]",
+      ".t1qzqwpx.t1qzqwpx:where([data-size=\"small\"])",
+      ".t1f8ghqw.t1f8ghqw:where([data-disabled]) [data-element=\"Label\"]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

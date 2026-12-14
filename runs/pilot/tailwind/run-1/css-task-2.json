@@ -3,16 +3,25 @@
     "bytes": 19441,
     "gzip": 4532
   },
+  "runtime": {
+    "bytes": 0
+  },
   "component": {
-    "bytes": 12942,
-    "gzip": 2693,
-    "rules": 115,
-    "selectors": 120,
-    "declarations": 202,
+    "bytes": 10635,
+    "gzip": 2244,
+    "rules": 114,
+    "selectors": 118,
+    "declarations": 172,
     "duplicates": 0,
     "important": 4,
     "maxSpecificity": "0,3,0",
     "unused": 4,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 2307,
+    "gzip": 584,
+    "declarations": 30,
     "blocks": 22
   },
   "conflicts": 61,

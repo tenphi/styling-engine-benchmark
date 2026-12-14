@@ -1,7 +1,7 @@
 {
   "task": 1,
   "dist": "/tmp/bench/pilot-panda-1/measure/task-1/dist",
-  "durationMs": 8973,
+  "durationMs": 9730,
   "checks": {
     "total": 207,
     "passed": 207,

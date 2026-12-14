@@ -39,11 +39,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export interface FixtureConfig {
   engine: string;
   tokens: string;
+  /** The engine whose token file this fixture takes, when not its own. */
+  tokenSource?: string;
   /** Where the docs from `.cache/docs/<engine>` go. None when harnesspm brings them. */
   docs?: string;
   tsconfigInclude?: string[];
-  /** Compiler options to add to the base `tsconfig.json`. */
-  tsconfigOptions?: Record<string, unknown>;
   /** Folders inside the installed project to copy, after install. */
   copy?: { from: string; to: string }[];
 }
@@ -164,7 +164,7 @@ export function assemble(
   );
   const tokenSource = readdirSync(
     join(ROOT, 'tokens', 'generated', 'engines'),
-  ).find((file) => file.startsWith(`${engine}.`));
+  ).find((file) => file.startsWith(`${config.tokenSource ?? engine}.`));
   if (!tokenSource)
     throw new Error(`No token file for ${engine}: run pnpm tokens`);
   mkdirSync(dirname(join(out, config.tokens)), { recursive: true });
@@ -185,16 +185,12 @@ export function assemble(
   );
   writeFileSync(join(out, 'CLAUDE.md'), '@AGENTS.md\n');
 
-  const tsconfigChanged = Boolean(
-    config.tsconfigInclude || config.tsconfigOptions,
-  );
+  const tsconfigChanged = Boolean(config.tsconfigInclude);
   if (tsconfigChanged) {
     const path = join(out, 'tsconfig.json');
     const tsconfig = JSON.parse(readFileSync(path, 'utf8')) as {
-      compilerOptions: Record<string, unknown>;
       include: string[];
     };
-    Object.assign(tsconfig.compilerOptions, config.tsconfigOptions);
     tsconfig.include = [...tsconfig.include, ...(config.tsconfigInclude ?? [])];
     writeFileSync(path, `${JSON.stringify(tsconfig, null, 2)}\n`);
   }

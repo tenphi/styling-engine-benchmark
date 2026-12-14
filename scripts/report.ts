@@ -129,6 +129,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ],
   ['Global CSS (tokens, `@property`), bytes', num((t) => t.css?.global?.bytes)],
   ['All CSS shipped, bytes', num((t) => t.css?.total.bytes)],
+  ['CSS added at runtime, bytes', num((t) => t.css?.runtime?.bytes)],
   ['**CSS change in this task** (from Task 1)', () => '', 2],
   ['Size, bytes', change((t) => t.cssChange?.bytes), 2],
   ['Size, gzip bytes', change((t) => t.cssChange?.gzip), 2],

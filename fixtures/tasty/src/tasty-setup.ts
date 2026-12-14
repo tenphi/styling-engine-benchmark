@@ -2,7 +2,7 @@
 // and Tasty's tools load it through `setup` in `tasty.config.ts`.
 import { configure } from '@tenphi/tasty';
 
-import { colorTokens } from './tokens.tasty.ts';
+import { colorTokens } from './tokens.tasty';
 
 configure({
   states: {

@@ -1,7 +1,10 @@
 {
   "total": {
     "bytes": 29977,
-    "gzip": 7868
+    "gzip": 7873
+  },
+  "runtime": {
+    "bytes": 0
   },
   "component": {
     "bytes": 6191,
@@ -14,6 +17,12 @@
     "maxSpecificity": "0,3,0",
     "unused": 0,
     "blocks": 2
+  },
+  "global": {
+    "bytes": 0,
+    "gzip": 20,
+    "declarations": 0,
+    "blocks": 0
   },
   "conflicts": 26,
   "details": {

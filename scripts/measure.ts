@@ -629,7 +629,13 @@ for (const record of meta.tasks) {
     codeSize: { code: size.code, other: size.other, files: size.files },
     forbiddenEdits: forbiddenEdits(task, size.files),
     css: css
-      ? { total: css.total, ...css.component, conflicts: css.conflicts }
+      ? {
+          total: css.total,
+          runtime: css.runtime,
+          global: css.global,
+          ...css.component,
+          conflicts: css.conflicts,
+        }
       : null,
     // What this step changed in the component CSS: Task 1 starts from none,
     // Task 2 from Task 1's.

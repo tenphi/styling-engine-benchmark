@@ -1,7 +1,7 @@
 {
   "task": 1,
   "dist": "/tmp/bench/pilot-tailwind-1/measure/task-1/dist",
-  "durationMs": 9151,
+  "durationMs": 9542,
   "checks": {
     "total": 207,
     "passed": 205,

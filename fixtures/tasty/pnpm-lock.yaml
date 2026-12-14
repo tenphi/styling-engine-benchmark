@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@tenphi/tasty':
-        specifier: 3.20.0
-        version: 3.20.0(jiti@2.7.0)(react@19.3.1)
+        specifier: 3.20.1
+        version: 3.20.1(jiti@2.7.0)(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -29,7 +29,7 @@ importers:
         version: 0.23.0
       '@tenphi/eslint-plugin-tasty':
         specifier: 1.22.1
-        version: 1.22.1(@tenphi/tasty@3.20.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        version: 1.22.1(@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -397,8 +397,8 @@ packages:
       typescript:
         optional: true
 
-  '@tenphi/tasty@3.20.0':
-    resolution: {integrity: sha512-P6HJa51otbHmLhiCaGqIteOkSGamAgRGlpaApc0hryt1rjuG5EHL3LzwpfYI6/9ZpiYMSSd2Y+xiT0+XP2OtPQ==}
+  '@tenphi/tasty@3.20.1':
+    resolution: {integrity: sha512-vJs4SNm3dCe4IHTcONHR4eLyT/1zwwZpk3btrSh7e9oRsmeRLIbyoAn5GuNhzRxMsQx+HieKk3F31WkV+xydvA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@babel/core': ^7.24.0 || ^8.0.0
@@ -1245,19 +1245,19 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tenphi/eslint-plugin-tasty@1.22.1(@tenphi/tasty@3.20.0(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
+  '@tenphi/eslint-plugin-tasty@1.22.1(@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
       jiti: 2.7.0
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:
-      '@tenphi/tasty': 3.20.0(jiti@2.7.0)(react@19.3.1)
+      '@tenphi/tasty': 3.20.1(jiti@2.7.0)(react@19.3.1)
       '@typescript-eslint/scope-manager': 8.75.0
       oxc-parser: 0.159.0
       typescript: 6.0.3
 
-  '@tenphi/tasty@3.20.0(jiti@2.7.0)(react@19.3.1)':
+  '@tenphi/tasty@3.20.1(jiti@2.7.0)(react@19.3.1)':
     dependencies:
       csstype: 3.2.4
     optionalDependencies:

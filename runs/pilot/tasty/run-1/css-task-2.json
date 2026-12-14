@@ -1,0 +1,45 @@
+{
+  "total": {
+    "bytes": 37377,
+    "gzip": 4562
+  },
+  "runtime": {
+    "bytes": 36798
+  },
+  "component": {
+    "bytes": 27033,
+    "gzip": 2696,
+    "rules": 149,
+    "selectors": 154,
+    "declarations": 423,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 11,
+    "blocks": 2
+  },
+  "global": {
+    "bytes": 7623,
+    "gzip": 1584,
+    "declarations": 81,
+    "blocks": 46
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tbad4rz.tbad4rz [data-element=\"Description\"]",
+      "@container (not (width >= 640px)) > .tbad4rz.tbad4rz [data-element=\"Description\"]",
+      ".tbad4rz.tbad4rz [data-element=\"Error\"]",
+      "@container (not (width >= 640px)) > .tbad4rz.tbad4rz [data-element=\"Error\"]",
+      ".tbad4rz.tbad4rz:where([data-size=\"small\"]) [data-element=\"Button\"]",
+      "@container (width >= 640px) > .tbad4rz.tbad4rz [data-element=\"Description\"]",
+      "@container (width >= 640px) > .tbad4rz.tbad4rz [data-element=\"Error\"]",
+      ".tbad4rz.tbad4rz:where([data-size=\"small\"]) [data-element=\"Field\"]",
+      ".t502598.t502598:where([data-placement=\"top\"])",
+      ".tkefotl.tkefotl:where([data-size=\"small\"])",
+      ".tifj6pc.tifj6pc:where([data-disabled]) [data-element=\"OptionLabel\"]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

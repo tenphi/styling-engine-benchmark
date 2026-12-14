@@ -30,13 +30,13 @@ Task 2 starts from the same run's Task 1 result, in a new session. It measures w
 
 Each engine gets one project in `fixtures/<engine>/`: the base fixture set up the way the engine's current official guide recommends, with every agent harness the engine ships. Versions are the latest stable ones when this was written. Each fixture's lockfile pins them exactly.
 
-| Engine       | Version                   | Variant                                                                       |
-| ------------ | ------------------------- | ----------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.19.5    | Runtime: styles injected in the browser                                       |
-| Tasty        | `@tenphi/tasty` 3.19.5    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time |
-| Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                           |
-| Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                              |
-| StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                 |
+| Engine       | Version                   | Variant                                                                                                                                                  |
+| ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tasty        | `@tenphi/tasty` 3.20.1    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.20.1    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
+| Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
+| StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
 
 Panda 2.7.0 is Panda v2: npm's `latest` tag. Its `beta` tag still points to an older 2.0 beta.
 
@@ -44,14 +44,19 @@ Panda 2.7.0 is Panda v2: npm's `latest` tag. Its `beta` tag still points to an o
 
 Every run uses every harness its engine ships. Nothing is turned off to measure its effect.
 
-| Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                        | Lint                                                                | Companion packages                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Tasty        | harnesspm 0.23.0: Tasty's rules and docs, copied into the project                                                                                                | `tasty:styles`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.22.0                                | —                                                                   |
-| Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                    | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
-| Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`               | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
-| StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                      | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
+| Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                                                                                              | Lint                                                                | Companion packages                                                  |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Tasty        | harnesspm 0.23.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.22.1                                | —                                                                   |
+| Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                                                                                          | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
+| Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`                                                                                     | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
+| StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                                                                                            | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
 
 Tailwind and StyleX ship no skills, MCP server or edit hooks of their own: only third-party ones exist, and those don't count as the engine's harness. `scripts/fetch-docs.ts` saves each engine's docs with a manifest of their sources and hashes.
+
+Tasty ships its agent tools as a CLI, not an MCP server: harnesspm runs them (`npx -y @harnesspm/cli run tasty:config`), and its `AGENTS.md` block says how. Its docs and rules come with the installed packages, so `fetch-docs.ts` saves none for it. Both Tasty fixtures get the same harness. Each `tasty.config.ts` names its config module in `setup`, so the tools load the same config as the app: the module that calls `configure()` at runtime, and the one the Babel plugin loads at build time.
+
+- **The install is the setup script.** `assemble.ts` installs as an environment's setup script would: without the markers that tell harnesspm an agent started the command, and with a fresh home. So harnesspm writes the hooks and tool permissions that the fixture's `harnesspm.json` trusts, and no harness the machine's user added (`harnesspm add`) reaches the project.
+- **harnesspm's telemetry is on**, to a local file (`.harnesspm/events.jsonl`). It records each hook run, tool run, `help` call, docs read and skill load. The stream-json transcript holds none of a PostToolUse hook's feedback, so this is how the edit hook is counted. The agent sees the setting only if it reads `harnesspm.json`.
 
 - **Shared parts.** Every project has the same `AGENTS.md` template: how to build, typecheck, lint and screenshot, and where the tokens are. Each engine's own rules come after it, as the engine ships them.
 - **Tokens.** A script writes the tokens into each engine's native form from `tokens/generated/tokens.json`: Tasty tokens, a Tailwind `@theme`, Panda semantic tokens, StyleX `defineVars`. Nobody edits them by hand.
@@ -82,10 +87,10 @@ Every metric is a number or a boolean, so all of them fit one table.
 
 Hidden checks in `checks/` open the built gallery in headless Chromium (1280 × 800, light scheme) and test each state: sizes and positions from the layout, colors and typography from computed styles, transitions from computed transition lists, and the popover's animations held still through the DevTools protocol. Each check passes or fails.
 
-| Task | Checks                                                     | Unstyled base passes | Tailwind CSS | Panda CSS | StyleX |
-| ---- | ---------------------------------------------------------- | -------------------- | ------------ | --------- | ------ |
-| 1    | 207                                                        | 50 (24%)             | 61 (29%)     | 61 (29%)  | 50     |
-| 2    | 61, plus Task 1's 206 again to catch regressions and leaks | 11 (18%)             | 12 (20%)     | 12 (20%)  | 11     |
+| Task | Checks                                                     | Unstyled base passes | Tasty, both variants | Tailwind CSS | Panda CSS | StyleX |
+| ---- | ---------------------------------------------------------- | -------------------- | -------------------- | ------------ | --------- | ------ |
+| 1    | 207                                                        | 50 (24%)             | 50                   | 61 (29%)     | 61 (29%)  | 50     |
+| 2    | 61, plus Task 1's 206 again to catch regressions and leaks | 11 (18%)             | 11                   | 12 (20%)     | 12 (20%)  | 11     |
 
 The unstyled base already passes some checks, such as the popover's offset or a weight-400 label: these guard against breaking what is already right. Each engine's unstyled project passes a few more or none: Tailwind's and Panda's resets already set some of what the spec asks, such as a border style.
 
@@ -102,6 +107,10 @@ Each task also reports the files the prompt forbids changing that the agent chan
 ### 3. Generated CSS
 
 Measured in the browser after the checks have walked every state, so a runtime engine has injected everything it ever will. The baseline is the same engine's project with the unstyled ComboBox, so the gallery, the tokens and the engine's own reset don't count against the component.
+
+**Global CSS** counts apart, in every engine: `@property` rules, and rules on the document root (`:root`, `:host`, `html`) that set only custom properties. That is where each engine puts token values. Some engines emit them only once something uses them: Tasty injects all its tokens on the first styled render, StyleX emits `defineVars` once the token file is imported, Tailwind emits the theme variables that classes use. The unstyled baseline then lacks them, and without this rule they would count against the component. The report shows global CSS in its own row.
+
+**CSS added at runtime** is the CSS of sheets that no stylesheet file holds, such as a `<style>` element a script filled, beyond the baseline's. React Aria fills one in every engine, so the baseline cancels it. A runtime engine's CSS shows here, and a build-time engine's stays at 0. That includes zero-runtime Tasty, unless the agent fell back to runtime styling.
 
 Both tasks are measured. Task 2 reports the whole component's CSS after it, and its change from Task 1: what the customization of one instance cost.
 
@@ -125,9 +134,9 @@ Task 2 tests the customization in practice. Task 1 also gets six flags. An LLM j
 
 ### 5. Harness use
 
-- Lint-on-edit catches: hook runs that reported a problem.
-- Tool calls by kind, including the engine's own tools and MCP servers.
-- Docs files the agent read, with the Read tool or a shell command such as `cat` or `sed`.
+- Lint-on-edit catches: hook runs that sent problems back to the agent, from harnesspm's telemetry.
+- Tool calls by kind, including the engine's own tools: MCP calls, and CLI runs through `harnesspm run`.
+- Docs files the agent read, with the Read tool or a shell command such as `cat` or `sed`: the saved docs, harnesspm's copies in `.harnesspm/docs/`, and pages inside packages, such as a lint rule's page.
 - At the end: the engine's linter, the typecheck and the build pass or fail.
 
 ### 6. Cost
@@ -141,6 +150,21 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: Tasty joins the pilot, and global CSS counts apart
+
+Tasty's agent tools shipped as a CLI (Tasty 3.20.0: `tasty:config`, `tasty:config-sync`) instead of the MCP server the first entry waited for. The pilot ran on 3.20.0; the fixtures then moved to 3.20.1, which fixes #498. Both Tasty fixtures join: runtime `tasty()`, and zero-runtime `tastyStatic()` with the Babel plugin. Building them and reading the pilot's results led to three upstream issues: one bug, and two design choices that affect the results:
+
+- [tenphi/tasty#498](https://github.com/tenphi/tasty/issues/498): the CLI imported the `setup` module with Node's own `import()`, so a relative import without an extension, as Vite projects write them, failed. For the pilot, the config modules imported `./tokens.tasty.ts`, and `tsconfig.json` added `allowImportingTsExtensions`. Tasty 3.20.1 fixed it the same day, and the fixtures dropped both.
+- [tenphi/tasty#499](https://github.com/tenphi/tasty/issues/499): `tasty(Component, { styles })` with a component that isn't Tasty-aware, such as React Aria's `Group`, type-checks and lints clean, then drops the styles. The docs say to use `tasty({ as: Component })`. A design choice, so the issue stays open as a note. Nothing in the fixture changes: an agent meets this as any user would.
+- [tenphi/tasty#502](https://github.com/tenphi/tasty/issues/502): all sub-elements share one style chunk. So a customization that changes one sub-element emits the rules of every sub-element again, under a new class. A design choice, so the issue stays open as a note. In the runtime pilot, 39 of the 75 rules Task 2 added (7.4 KB) repeat Task 1 rules. The benchmark counts them as they are.
+
+Two metrics changed, for every engine ([Generated CSS](#3-generated-css)):
+
+- **Global CSS** (token values, `@property`) is reported apart from component CSS.
+- **CSS added at runtime** is new.
+
+StyleX's 84 token values (21 tokens × 4 schemes) counted as component CSS before, because its unstyled baseline never imports the token file. The three earlier pilot runs were measured again with the new rule.
 
 ### 2026-12-14: the pilot for Tailwind CSS, Panda CSS and StyleX
 

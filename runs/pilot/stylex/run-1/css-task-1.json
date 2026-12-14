@@ -1,27 +1,32 @@
 {
   "total": {
     "bytes": 8134,
-    "gzip": 2395
+    "gzip": 2389
+  },
+  "runtime": {
+    "bytes": 0
   },
   "component": {
-    "bytes": 5240,
-    "gzip": 1890,
-    "rules": 97,
-    "selectors": 101,
-    "declarations": 177,
+    "bytes": 3441,
+    "gzip": 1377,
+    "rules": 93,
+    "selectors": 93,
+    "declarations": 93,
     "duplicates": 0,
     "important": 0,
     "maxSpecificity": "0,2,0",
-    "unused": 3,
+    "unused": 0,
     "blocks": 4
+  },
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
   },
   "conflicts": 3,
   "details": {
-    "unused": [
-      "@layer priority1 > @media (prefers-color-scheme: dark) and (prefers-contrast: more) > :root, .x1do8puu",
-      "@layer priority1 > @media (prefers-contrast: more) > :root, .x1do8puu",
-      "@layer priority1 > @media (prefers-color-scheme: dark) > :root, .x1do8puu"
-    ],
+    "unused": [],
     "duplicates": [],
     "conflicts": [
       {

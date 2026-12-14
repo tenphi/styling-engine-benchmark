@@ -3,39 +3,32 @@
     "bytes": 9204,
     "gzip": 2679
   },
+  "runtime": {
+    "bytes": 0
+  },
   "component": {
-    "bytes": 5981,
-    "gzip": 2147,
-    "rules": 113,
-    "selectors": 118,
-    "declarations": 195,
+    "bytes": 4200,
+    "gzip": 1651,
+    "rules": 109,
+    "selectors": 110,
+    "declarations": 111,
     "duplicates": 0,
     "important": 0,
     "maxSpecificity": "0,3,0",
-    "unused": 3,
+    "unused": 0,
     "blocks": 4
   },
-  "conflicts": 7,
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
+  },
+  "conflicts": 6,
   "details": {
-    "unused": [
-      "@layer priority1 > @media (prefers-color-scheme: dark) and (prefers-contrast: more) > :root, .x1do8puu",
-      "@layer priority1 > @media (prefers-contrast: more) > :root, .x1do8puu",
-      "@layer priority1 > @media (prefers-color-scheme: dark) > :root, .x1do8puu"
-    ],
+    "unused": [],
     "duplicates": [],
     "conflicts": [
-      {
-        "rules": [
-          "@layer priority1 > .x18yctgg.x18yctgg, .x18yctgg.x18yctgg:root",
-          "@layer priority1 > :root, .x1do8puu"
-        ],
-        "properties": [
-          "--x1e6a7hc",
-          "--x1q1setu",
-          "--xzhvtzo"
-        ],
-        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
-      },
       {
         "rules": [
           "@layer priority5 > .xh8yej3",

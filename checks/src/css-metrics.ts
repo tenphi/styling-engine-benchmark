@@ -14,6 +14,10 @@
  * properties. That is where every engine puts token values, and an engine
  * that injects its tokens on first use (Tasty) or emits them only once they
  * are imported (StyleX) would otherwise count them against the component.
+ *
+ * Runtime CSS is what the page adds while it runs, beyond the baseline's:
+ * sheets that no stylesheet file holds, such as a `<style>` element a script
+ * filled. React Aria adds one in every engine, so the baseline cancels it.
  */
 import { gzipSync } from 'node:zlib';
 
@@ -26,6 +30,11 @@ import type { CssDump } from './css-probe.ts';
 export interface CssMetrics {
   /** Every author stylesheet, baseline included. */
   total: { bytes: number; gzip: number };
+  /**
+   * CSS added at runtime, beyond the baseline's: sheets no stylesheet file
+   * holds. Part of `total`; component and global CSS count it too.
+   */
+  runtime: { bytes: number };
   component: {
     bytes: number;
     gzip: number;
@@ -146,6 +155,18 @@ function inKeyframes(node: ChildNode): boolean {
   return ancestors(node).some(
     (parent) => parent.type === 'atrule' && /keyframes$/i.test(parent.name),
   );
+}
+
+/** A sheet the page got from a stylesheet file, not one a script made. */
+function fromFile(sheet: CssDump['sheets'][number]): boolean {
+  return Boolean(sheet.sourceURL) && !sheet.isInline && !sheet.isConstructed;
+}
+
+function runtimeText(dump: CssDump): string {
+  return dump.sheets
+    .filter((sheet) => !fromFile(sheet))
+    .map((sheet) => sheet.text)
+    .join('\n');
 }
 
 function parse(dump: CssDump): { sheet: string; root: Root }[] {
@@ -308,9 +329,17 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
   }
 
   const totalText = run.sheets.map((sheet) => sheet.text).join('\n');
+  const runtime = runtimeText(run);
+  const baseRuntime = runtimeText(baseline);
   const unused = component.filter((rule) => !rule.used);
   return {
     total: { bytes: Buffer.byteLength(totalText), gzip: gzip(totalText) },
+    runtime: {
+      bytes: Math.max(
+        0,
+        Buffer.byteLength(runtime) - Buffer.byteLength(baseRuntime),
+      ),
+    },
     component: {
       bytes: Buffer.byteLength(componentText),
       gzip: gzip(componentText),

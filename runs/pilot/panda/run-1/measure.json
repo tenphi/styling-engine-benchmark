@@ -2,8 +2,8 @@
   "engine": "panda",
   "run": 1,
   "label": "pilot",
-  "measuredAt": "2026-12-14T11:58:31.024Z",
-  "benchmarkCommit": "896ae8c983a4cfa1241c1c034e3db4bbde2f5fd5",
+  "measuredAt": "2026-12-14T13:31:42.303Z",
+  "benchmarkCommit": "ff73880b045392e1d43f84e05bb183ed3182bbac",
   "baseline": {
     "build": true,
     "typecheck": true,
@@ -53,7 +53,16 @@
       "css": {
         "total": {
           "bytes": 29977,
-          "gzip": 7868
+          "gzip": 7873
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 0,
+          "gzip": 20,
+          "declarations": 0,
+          "blocks": 0
         },
         "bytes": 6191,
         "gzip": 1289,
@@ -77,7 +86,8 @@
         "important": 0,
         "unused": 0,
         "blocks": 2,
-        "conflicts": 26
+        "conflicts": 26,
+        "globalBytes": 0
       },
       "final": {
         "install": true,
@@ -123,7 +133,11 @@
           "format": 2,
           "screenshot": 4
         },
-        "hookEvents": 0
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
       },
       "cost": {
         "ok": true,
@@ -197,7 +211,16 @@
       "css": {
         "total": {
           "bytes": 31660,
-          "gzip": 8307
+          "gzip": 8312
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 0,
+          "gzip": 20,
+          "declarations": 0,
+          "blocks": 0
         },
         "bytes": 7891,
         "gzip": 1713,
@@ -221,7 +244,8 @@
         "important": 0,
         "unused": 0,
         "blocks": 0,
-        "conflicts": 18
+        "conflicts": 18,
+        "globalBytes": 0
       },
       "final": {
         "install": true,
@@ -263,7 +287,11 @@
           "format": 1,
           "screenshot": 1
         },
-        "hookEvents": 0
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
       },
       "cost": {
         "ok": true,

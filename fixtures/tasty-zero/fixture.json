@@ -1,0 +1,6 @@
+{
+  "engine": "Tasty",
+  "tokens": "src/tokens.tasty.ts",
+  "tokenSource": "tasty",
+  "tsconfigInclude": ["tasty.config.ts", "tasty-zero.config.ts"]
+}

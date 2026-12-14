@@ -2,8 +2,8 @@
   "engine": "tailwind",
   "run": 1,
   "label": "pilot",
-  "measuredAt": "2026-12-14T11:57:30.180Z",
-  "benchmarkCommit": "896ae8c983a4cfa1241c1c034e3db4bbde2f5fd5",
+  "measuredAt": "2026-12-14T13:30:34.432Z",
+  "benchmarkCommit": "ff73880b045392e1d43f84e05bb183ed3182bbac",
   "baseline": {
     "build": true,
     "typecheck": true,
@@ -37,31 +37,41 @@
       "css": {
         "total": {
           "bytes": 17509,
-          "gzip": 4236
+          "gzip": 4234
         },
-        "bytes": 11010,
-        "gzip": 2371,
-        "rules": 93,
-        "selectors": 98,
-        "declarations": 175,
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2222,
+          "gzip": 563,
+          "declarations": 27,
+          "blocks": 22
+        },
+        "bytes": 8788,
+        "gzip": 1939,
+        "rules": 92,
+        "selectors": 96,
+        "declarations": 148,
         "duplicates": 0,
         "important": 4,
         "maxSpecificity": "0,3,0",
         "unused": 4,
-        "blocks": 22,
+        "blocks": 0,
         "conflicts": 37
       },
       "cssChange": {
-        "bytes": 11010,
-        "gzip": 2371,
-        "rules": 93,
-        "selectors": 98,
-        "declarations": 175,
+        "bytes": 8788,
+        "gzip": 1939,
+        "rules": 92,
+        "selectors": 96,
+        "declarations": 148,
         "duplicates": 0,
         "important": 4,
         "unused": 4,
-        "blocks": 22,
-        "conflicts": 37
+        "blocks": 0,
+        "conflicts": 37,
+        "globalBytes": 2222
       },
       "final": {
         "install": true,
@@ -95,7 +105,11 @@
           "format": 4,
           "screenshot": 3
         },
-        "hookEvents": 0
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
       },
       "cost": {
         "ok": true,
@@ -171,29 +185,39 @@
           "bytes": 19441,
           "gzip": 4532
         },
-        "bytes": 12942,
-        "gzip": 2693,
-        "rules": 115,
-        "selectors": 120,
-        "declarations": 202,
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2307,
+          "gzip": 584,
+          "declarations": 30,
+          "blocks": 22
+        },
+        "bytes": 10635,
+        "gzip": 2244,
+        "rules": 114,
+        "selectors": 118,
+        "declarations": 172,
         "duplicates": 0,
         "important": 4,
         "maxSpecificity": "0,3,0",
         "unused": 4,
-        "blocks": 22,
+        "blocks": 0,
         "conflicts": 61
       },
       "cssChange": {
-        "bytes": 1932,
-        "gzip": 322,
+        "bytes": 1847,
+        "gzip": 305,
         "rules": 22,
         "selectors": 22,
-        "declarations": 27,
+        "declarations": 24,
         "duplicates": 0,
         "important": 0,
         "unused": 0,
         "blocks": 0,
-        "conflicts": 24
+        "conflicts": 24,
+        "globalBytes": 85
       },
       "final": {
         "install": true,
@@ -227,7 +251,11 @@
           "format": 1,
           "screenshot": 2
         },
-        "hookEvents": 0
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
       },
       "cost": {
         "ok": true,

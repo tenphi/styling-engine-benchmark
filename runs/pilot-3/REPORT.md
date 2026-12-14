@@ -22,7 +22,7 @@ Runs: Tasty 1, Tasty zero-runtime 1.
 | No look props | ✓ | ✓ |
 | Engine mechanism | ✓ | ✓ |
 | Overrides win cleanly | ✓ | ✓ |
-| Maintainer-reviewed verdicts | 0 of 1 | 0 of 1 |
+| Maintainer-reviewed verdicts | 1 of 1 | 1 of 1 |
 | **Generated CSS** (the whole component after the task) |  |  |
 | Size, bytes | 12230 | 13108 |
 | Size, gzip bytes | 1692 | 1802 |

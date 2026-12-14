@@ -32,8 +32,8 @@ Each engine gets one project in `fixtures/<engine>/`: the base fixture set up th
 
 | Engine       | Version                   | Variant                                                                                                                                                  |
 | ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.21.0    | Runtime: styles injected in the browser                                                                                                                  |
-| Tasty        | `@tenphi/tasty` 3.21.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tasty        | `@tenphi/tasty` 3.22.0    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.22.0    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
 | Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
 | Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
 | StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
@@ -46,14 +46,14 @@ Every run uses every harness its engine ships. Nothing is turned off to measure 
 
 | Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                                                                                              | Lint                                                                | Companion packages                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Tasty        | harnesspm 0.23.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.23.1                                | —                                                                   |
+| Tasty        | harnesspm 0.24.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.23.1                                | —                                                                   |
 | Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                                                                                          | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
 | Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`                                                                                     | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
 | StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                                                                                            | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
 
 Tailwind and StyleX ship no skills, MCP server or edit hooks of their own: only third-party ones exist, and those don't count as the engine's harness. `scripts/fetch-docs.ts` saves each engine's docs with a manifest of their sources and hashes.
 
-Tasty ships its agent tools as a CLI, not an MCP server: harnesspm runs them (`npx -y @harnesspm/cli run tasty:config`), and its `AGENTS.md` block says how. Its docs and rules come with the installed packages, so `fetch-docs.ts` saves none for it. Both Tasty fixtures get the same harness. Each `tasty.config.ts` names its config module in `setup`, so the tools load the same config as the app: the module that calls `configure()` at runtime, and the one the Babel plugin loads at build time.
+Tasty ships its agent tools as a CLI, not an MCP server: harnesspm runs them through the package's own `tasty` command (`npx -y @harnesspm/cli run tasty:config`), and its `AGENTS.md` block says how. Its docs and rules come with the installed packages, so `fetch-docs.ts` saves none for it. Both Tasty fixtures get the same harness. Each `tasty.config.ts` names its config module in `setup`, so the tools load the same config as the app: the module that calls `configure()` at runtime, and the one the Babel plugin loads at build time.
 
 - **The install is the setup script.** `assemble.ts` installs as an environment's setup script would: without the markers that tell harnesspm an agent started the command, and with a fresh home. So harnesspm writes the hooks and tool permissions that the fixture's `harnesspm.json` trusts, and no harness the machine's user added (`harnesspm add`) reaches the project.
 - **harnesspm's telemetry is on**, to a local file (`.harnesspm/events.jsonl`). It records each hook run, tool run, `help` call, docs read and skill load. The stream-json transcript holds none of a PostToolUse hook's feedback, so this is how the edit hook is counted. The agent sees the setting only if it reads `harnesspm.json`.
@@ -158,6 +158,16 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: the Tasty fixtures move to Tasty 3.22.0 and harnesspm 0.24.0
+
+Both Tasty fixtures move to `@tenphi/tasty` 3.22.0 ([tenphi/tasty#513](https://github.com/tenphi/tasty/pull/513)). Its harness tools now run the package's own `tasty` command, which harnesspm can run from 0.24.0, so both fixtures also move to `@harnesspm/cli` 0.24.0. No other stand uses harnesspm, so none changes. For the agent:
+
+- The tools keep their IDs, options and output. Only the first line of each `--help` changes, such as `Usage: tasty styles …`.
+- harnesspm records exit 1 of `tasty:config` (an unknown name) and `tasty:config-sync` (drift) as an answer, not a failure. The metrics count tool runs whatever their outcome, so none of them changes.
+- The docs pages that show how people and CI run a tool now show `npx @tenphi/tasty …`. Text for agents keeps the tool IDs.
+
+Both projects still start clean, and `tasty:config-sync` reports them in sync. The re-pilot (`pilot-2`) ran on 3.21.0 and harnesspm 0.23.0.
 
 ### 2026-12-14: the Tasty fixtures move to eslint-plugin-tasty 1.23.1
 

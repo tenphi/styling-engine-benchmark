@@ -13,14 +13,14 @@
     "postinstall": "harnesspm sync"
   },
   "dependencies": {
-    "@tenphi/tasty": "3.21.0",
+    "@tenphi/tasty": "3.22.0",
     "react": "19.3.1",
     "react-aria-components": "1.23.0",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@harnesspm/cli": "0.23.0",
+    "@harnesspm/cli": "0.24.0",
     "@tenphi/eslint-plugin-tasty": "1.23.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

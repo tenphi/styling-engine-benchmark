@@ -8,6 +8,12 @@
  * same one, under the same at-rules and selector. So the gallery, the
  * tokens and the engine's reset never count, while a token rule the
  * component made grow counts only by what it added.
+ *
+ * Global CSS is apart from it in every engine: `@property` rules, and rules
+ * on the document root (`:root`, `:host`, `html`) that set only custom
+ * properties. That is where every engine puts token values, and an engine
+ * that injects its tokens on first use (Tasty) or emits them only once they
+ * are imported (StyleX) would otherwise count them against the component.
  */
 import { gzipSync } from 'node:zlib';
 
@@ -36,6 +42,11 @@ export interface CssMetrics {
     /** At-rule blocks such as `@keyframes` and `@property`. */
     blocks: number;
   };
+  /**
+   * Global CSS the run has and the baseline hasn't: token values and
+   * `@property` registrations. Never part of `component`.
+   */
+  global: { bytes: number; gzip: number; declarations: number; blocks: number };
   /**
    * Distinct pairs of component rules that set a property on the same
    * element at once: one of them wins only by the cascade.
@@ -71,8 +82,26 @@ interface ParsedRule {
   /** Effective selectors, with nesting resolved, for specificity. */
   effective: string[];
   componentDecls: Declaration[];
+  /** The rule's new declarations when it is global (see `isGlobal`). */
+  globalDecls: Declaration[];
   used: boolean;
 }
+
+const ROOT_SELECTOR =
+  /^(?::where\(|:is\()?\s*(?::root|:host|html)(?:\s*,\s*(?::root|:host|html))*\s*\)?$/;
+
+/** A rule on the document root that sets only custom properties. */
+function isGlobal(rule: Rule): boolean {
+  const decls = rule.nodes.filter((node) => node.type === 'decl');
+  return (
+    decls.length > 0 &&
+    decls.every((decl) => decl.prop.startsWith('--')) &&
+    rule.selectors.some((selector) => ROOT_SELECTOR.test(squash(selector)))
+  );
+}
+
+/** At-rule blocks that are global CSS. */
+const GLOBAL_BLOCKS = new Set(['property']);
 
 const squash = (text: string) => text.replace(/\s+/g, ' ').trim();
 
@@ -165,24 +194,29 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
   const rules: ParsedRule[] = [];
   const byPosition = new Map<string, ParsedRule>();
   const componentBlocks: string[] = [];
+  const globalBlocks: string[] = [];
   const sheets = parse(run);
   let componentText = '';
+  let globalText = '';
 
   for (const { sheet, root } of sheets) {
     root.walkAtRules((at) => {
-      if (GROUPING.has(at.name.toLowerCase()) || !at.nodes) return;
+      const name = at.name.toLowerCase();
+      if (GROUPING.has(name) || !at.nodes) return;
       const text = blockText(at);
-      if (!takeBase(baseBlocks, text)) componentBlocks.push(text);
+      if (takeBase(baseBlocks, text)) return;
+      (GLOBAL_BLOCKS.has(name) ? globalBlocks : componentBlocks).push(text);
     });
     root.walkRules((rule) => {
       if (inKeyframes(rule)) return;
       const context = contextOf(rule);
       const selector = squash(rule.selector);
-      const componentDecls = rule.nodes.filter(
+      const added = rule.nodes.filter(
         (node): node is Declaration =>
           node.type === 'decl' &&
           !takeBase(baseDecls, declKey(context, selector, node)),
       );
+      const global = isGlobal(rule);
       const start = rule.source?.start;
       const parsed: ParsedRule = {
         node: rule,
@@ -190,7 +224,8 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
         context,
         selector,
         effective: effectiveSelectors(rule),
-        componentDecls,
+        componentDecls: global ? [] : added,
+        globalDecls: global ? added : [],
         used:
           start?.offset !== undefined && used.has(`${sheet}@${start.offset}`),
       };
@@ -201,9 +236,11 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
           parsed,
         );
     });
-    componentText += emit(root, rules);
+    componentText += emit(root, rules, 'componentDecls');
+    globalText += emit(root, rules, 'globalDecls');
   }
   componentText += componentBlocks.join('');
+  globalText += globalBlocks.join('');
 
   const component = rules.filter((rule) => rule.componentDecls.length > 0);
 
@@ -296,6 +333,15 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
       unused: unused.length,
       blocks: componentBlocks.length,
     },
+    global: {
+      bytes: Buffer.byteLength(globalText),
+      gzip: gzip(globalText),
+      declarations: rules.reduce(
+        (sum, rule) => sum + rule.globalDecls.length,
+        0,
+      ),
+      blocks: globalBlocks.length,
+    },
     conflicts: conflicts.size,
     details: {
       unused: unused.map((rule) =>
@@ -311,13 +357,17 @@ export function analyzeCss(run: CssDump, baseline: CssDump): CssMetrics {
   };
 }
 
-/** The component part of a sheet as minified CSS, keeping its structure. */
-function emit(root: Root, rules: ParsedRule[]): string {
+/** One part of a sheet as minified CSS, keeping its structure. */
+function emit(
+  root: Root,
+  rules: ParsedRule[],
+  part: 'componentDecls' | 'globalDecls',
+): string {
   const byNode = new Map(rules.map((rule) => [rule.node, rule]));
   const walk = (node: ChildNode): string => {
     if (node.type === 'rule') {
       const rule = byNode.get(node);
-      const own = (rule?.componentDecls ?? [])
+      const own = (rule?.[part] ?? [])
         .map(
           (decl) =>
             `${decl.prop}:${squash(decl.value)}${decl.important ? '!important' : ''}`,

@@ -1,0 +1,8 @@
+{
+  "engine": "Tasty",
+  "tokens": "src/tokens.tasty.ts",
+  "tsconfigInclude": ["tasty.config.ts"],
+  "tsconfigOptions": {
+    "allowImportingTsExtensions": true
+  }
+}

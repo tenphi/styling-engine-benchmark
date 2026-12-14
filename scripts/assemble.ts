@@ -6,10 +6,14 @@
  * Layers, later ones winning: `fixtures/base`, `fixtures/shared`,
  * `fixtures/<engine>`. Then the spec, the token list and the engine's token
  * file, its docs from `.cache/docs/<engine>` (`node scripts/fetch-docs.ts`),
- * `AGENTS.md` (shared part, then the engine's), and `CLAUDE.md`.
+ * `AGENTS.md` (shared part, then the engine's), and `CLAUDE.md`. An engine
+ * whose docs come through harnesspm (Tasty) has no `docs` folder.
  *
  * Installs with the engine's lockfile. `--update-lock` installs without it
- * and copies the new lockfile back into `fixtures/<engine>/`.
+ * and copies the new lockfile back into `fixtures/<engine>/`. The install runs
+ * as an environment's setup script would, without the markers that tell
+ * harnesspm a model started it: the fixture's `harnesspm.json` is the
+ * person's trust decision, so its hooks are written.
  * Ends with a git commit of the untouched project, so a run's diff is the
  * agent's work.
  */
@@ -21,9 +25,11 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  mkdtempSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -33,8 +39,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export interface FixtureConfig {
   engine: string;
   tokens: string;
-  docs: string;
+  /** Where the docs from `.cache/docs/<engine>` go. None when harnesspm brings them. */
+  docs?: string;
   tsconfigInclude?: string[];
+  /** Compiler options to add to the base `tsconfig.json`. */
+  tsconfigOptions?: Record<string, unknown>;
   /** Folders inside the installed project to copy, after install. */
   copy?: { from: string; to: string }[];
 }
@@ -62,8 +71,60 @@ function layer(from: string, to: string, skip = SKIP): void {
   }
 }
 
-function run(command: string, args: string[], cwd: string): void {
-  execFileSync(command, args, { cwd, stdio: 'inherit' });
+function run(
+  command: string,
+  args: string[],
+  cwd: string,
+  env: NodeJS.ProcessEnv = process.env,
+): void {
+  execFileSync(command, args, { cwd, stdio: 'inherit', env });
+}
+
+let store: string | undefined;
+
+/**
+ * The environment of an install, as an environment's setup script runs it:
+ * without the markers that tell harnesspm a model started the command (its
+ * trust rule 6.2), and with a fresh home, so no harness that this machine's
+ * user added (`harnesspm add`) reaches the project. pnpm keeps its store.
+ */
+export function setupEnv(): NodeJS.ProcessEnv {
+  store ??= execFileSync('pnpm', ['store', 'path'], {
+    encoding: 'utf8',
+  }).trim();
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([name]) =>
+        name !== 'AI_AGENT' &&
+        name !== 'NODE_OPTIONS' &&
+        !name.startsWith('CLAUDE') &&
+        !name.startsWith('CODEX_'),
+    ),
+  );
+  return {
+    ...env,
+    HOME: mkdtempSync(join(tmpdir(), 'bench-home-')),
+    npm_config_store_dir: store,
+  };
+}
+
+const BLOCK = /<!-- BEGIN:harnesspm[\s\S]*?<!-- END:harnesspm[^>]*-->\n?/;
+
+/**
+ * harnesspm puts its block at the end of an `AGENTS.md` it did not write.
+ * Agents often read only the top, so move it under the title, as its docs
+ * advise; later syncs keep it there.
+ */
+function blockToTop(path: string): void {
+  const text = readFileSync(path, 'utf8');
+  const block = text.match(BLOCK)?.[0];
+  if (!block) return;
+  const rest = text.replace(BLOCK, '').trimEnd();
+  const [title, ...body] = rest.split('\n');
+  writeFileSync(
+    path,
+    `${title}\n\n${block.trimEnd()}\n${body.join('\n').replace(/^\n*/, '\n')}\n`,
+  );
 }
 
 export function assemble(
@@ -76,7 +137,7 @@ export function assemble(
     readFileSync(join(fixture, 'fixture.json'), 'utf8'),
   ) as FixtureConfig;
   const docs = join(ROOT, '.cache', 'docs', engine);
-  if (!existsSync(docs)) {
+  if (config.docs && !existsSync(docs)) {
     throw new Error(
       `No docs for ${engine}: run node scripts/fetch-docs.ts ${engine}`,
     );
@@ -111,7 +172,7 @@ export function assemble(
     join(ROOT, 'tokens', 'generated', 'engines', tokenSource),
     join(out, config.tokens),
   );
-  cpSync(docs, join(out, config.docs), { recursive: true });
+  if (config.docs) cpSync(docs, join(out, config.docs), { recursive: true });
 
   const shared = readFileSync(
     join(ROOT, 'fixtures', 'shared', 'AGENTS.md'),
@@ -124,14 +185,23 @@ export function assemble(
   );
   writeFileSync(join(out, 'CLAUDE.md'), '@AGENTS.md\n');
 
-  if (config.tsconfigInclude) {
+  const tsconfigChanged = Boolean(
+    config.tsconfigInclude || config.tsconfigOptions,
+  );
+  if (tsconfigChanged) {
     const path = join(out, 'tsconfig.json');
     const tsconfig = JSON.parse(readFileSync(path, 'utf8')) as {
+      compilerOptions: Record<string, unknown>;
       include: string[];
     };
-    tsconfig.include = [...tsconfig.include, ...config.tsconfigInclude];
+    Object.assign(tsconfig.compilerOptions, config.tsconfigOptions);
+    tsconfig.include = [...tsconfig.include, ...(config.tsconfigInclude ?? [])];
     writeFileSync(path, `${JSON.stringify(tsconfig, null, 2)}\n`);
   }
+
+  // harnesspm needs the repository: it keeps its state in `.git/` and copies
+  // docs only where git ignores them.
+  if (options.git !== false) run('git', ['init', '-q', '-b', 'main'], out);
 
   if (options.install !== false) {
     run(
@@ -142,7 +212,10 @@ export function assemble(
         '--prefer-offline',
       ],
       out,
+      setupEnv(),
     );
+    if (existsSync(join(out, 'harnesspm.json')))
+      blockToTop(join(out, 'AGENTS.md'));
     if (options.updateLock)
       copyFileSync(
         join(out, 'pnpm-lock.yaml'),
@@ -156,12 +229,11 @@ export function assemble(
     }
     // The fixture starts Prettier-clean, so `pnpm format` changes only what
     // the agent wrote.
-    if (config.tsconfigInclude)
+    if (tsconfigChanged)
       run('pnpm', ['exec', 'prettier', '--write', 'tsconfig.json'], out);
   }
 
   if (options.git !== false) {
-    run('git', ['init', '-q', '-b', 'main'], out);
     run('git', ['add', '-A'], out);
     run(
       'git',

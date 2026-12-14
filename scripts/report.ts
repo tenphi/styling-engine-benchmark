@@ -127,6 +127,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
     (list) =>
       [...new Set(list.map((t) => t.css?.maxSpecificity ?? '—'))].join(', '),
   ],
+  ['Global CSS (tokens, `@property`), bytes', num((t) => t.css?.global?.bytes)],
   ['All CSS shipped, bytes', num((t) => t.css?.total.bytes)],
   ['**CSS change in this task** (from Task 1)', () => '', 2],
   ['Size, bytes', change((t) => t.cssChange?.bytes), 2],
@@ -138,6 +139,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Unused rules', change((t) => t.cssChange?.unused), 2],
   ['Cascade conflicts (rule pairs)', change((t) => t.cssChange?.conflicts), 2],
   ['`!important`', change((t) => t.cssChange?.important), 2],
+  ['Global CSS, bytes', change((t) => t.cssChange?.globalBytes), 2],
   ['**Final state**', () => ''],
   ['Build passes', flag((t) => t.final.build)],
   ['Typecheck passes', flag((t) => t.final.typecheck)],
@@ -148,6 +150,16 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Docs files read', num((t) => t.harness.docsRead.length)],
   ['Skills used', num((t) => t.harness.skills.length)],
   ['MCP calls', num((t) => t.harness.mcpCalls.length)],
+  [
+    'CLI tool runs (`harnesspm run`)',
+    num((t) =>
+      Object.values((t.harness.cliRuns ?? {}) as Record<string, number>).reduce(
+        (sum, n) => sum + n,
+        0,
+      ),
+    ),
+  ],
+  ['Edit-hook reports sent back', num((t) => t.harness.hookReports)],
   ['Screenshots viewed', num((t) => t.harness.screenshotsViewed)],
   ['**Cost**', () => ''],
   ['Dollars', num((t) => t.cost.usd, 2, ' $')],

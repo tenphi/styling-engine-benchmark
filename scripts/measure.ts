@@ -34,6 +34,7 @@ import { parseArgs } from 'node:util';
 
 import type { CssDump } from '../checks/src/css-probe.ts';
 import { analyzeCss } from '../checks/src/css-metrics.ts';
+import { setupEnv } from './assemble.ts';
 import type { CssMetrics } from '../checks/src/css-metrics.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,9 +74,8 @@ const work = join(dirname(project), 'measure');
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
-/** The environment for the project's own commands. */
-const env = { ...process.env };
-delete env.NODE_OPTIONS;
+/** The environment for the project's own commands: an install's, for all. */
+const env = setupEnv();
 
 function git(...args: string[]): string {
   return execFileSync('git', args, {
@@ -316,6 +316,45 @@ function forbiddenEdits(task: number, files: FileChange[]): string[] {
 // ---------------------------------------------------------------------------
 // Transcript: harness use and cost
 
+/** Docs: the project's saved docs, harnesspm's copies, or a package's own. */
+const DOCS = /^(?:docs|\.harnesspm\/docs|node_modules\/(?:.*\/)?docs)\//;
+
+interface HarnesspmEvent {
+  type: string;
+  caller?: string;
+  unit?: string;
+  outcome?: string;
+  page?: string;
+}
+
+function harnesspmEvents(task: number) {
+  const file = join(records, `task-${task}.harnesspm.jsonl`);
+  if (!existsSync(file)) return null;
+  const events = readFileSync(file, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as HarnesspmEvent);
+  const toolRuns: Record<string, number> = {};
+  for (const event of events)
+    if (event.type === 'run' && event.caller !== 'hook' && event.unit)
+      toolRuns[event.unit] = (toolRuns[event.unit] ?? 0) + 1;
+  const hooks = events.filter(
+    (event) => event.type === 'run' && event.caller === 'hook',
+  );
+  return {
+    toolRuns,
+    help: events.filter((event) => event.type === 'help').length,
+    hookRuns: hooks.length,
+    hookReports: hooks.filter((event) => event.outcome === 'answer').length,
+    // A docs page read through its unit: `tasty:docs` + `dsl.md`.
+    reads: events
+      .filter((event) => event.type === 'read' && event.page && event.unit)
+      .map(
+        (event) => `.harnesspm/docs/${event.unit!.split(':')[0]}/${event.page}`,
+      ),
+  };
+}
+
 interface ToolUse {
   name: string;
   input: Record<string, unknown>;
@@ -395,11 +434,17 @@ function transcript(task: number) {
     ...commands.flatMap((command) =>
       [
         ...command.matchAll(
-          /(?:^|[\s'"=(])((?:\.\/)?(?:docs|\.claude\/skills)\/[\w./@-]+)/g,
+          /(?:^|[\s'"=(])((?:\.\/)?(?:docs|\.harnesspm\/docs|node_modules\/[\w.@+/-]*?\/docs|\.claude\/skills)\/[\w./@-]+)/g,
         ),
       ].map((match) => match[1].replace(/^\.\//, '')),
     ),
   ];
+
+  // harnesspm's events for the task (`run-agent.ts` saves them): what the
+  // transcript can't show, such as a PostToolUse hook's feedback.
+  const harnesspm = harnesspmEvents(task);
+  const docsRead = new Set(readFiles.filter((path) => DOCS.test(path)));
+  for (const event of harnesspm?.reads ?? []) docsRead.add(event);
 
   const hookEvents = events.filter(
     (e) =>
@@ -422,14 +467,12 @@ function transcript(task: number) {
       skills: uses
         .filter((use) => use.name === 'Skill')
         .map((use) => String(use.input.skill ?? use.input.command ?? '')),
-      docsRead: [
-        ...new Set(readFiles.filter((path) => path.startsWith('docs/'))),
-      ],
+      docsRead: [...docsRead],
       docsSearches:
         uses.filter(
           (use) =>
             (use.name === 'Grep' || use.name === 'Glob') &&
-            relative(pathOf(use)).startsWith('docs'),
+            DOCS.test(`${relative(pathOf(use))}/`),
         ).length + ran(/\bdocs\//),
       skillFilesRead: [
         ...new Set(
@@ -446,6 +489,13 @@ function transcript(task: number) {
         screenshot: ran(/\bscreenshot\b/),
       },
       hookEvents,
+      /** Tools run through `harnesspm run` by the agent, by unit. */
+      cliRuns: harnesspm?.toolRuns ?? {},
+      /** `harnesspm help` calls. */
+      cliHelp: harnesspm?.help ?? 0,
+      /** Edit-hook runs, and those that sent problems back to the agent. */
+      hookRuns: harnesspm?.hookRuns ?? 0,
+      hookReports: harnesspm?.hookReports ?? 0,
     },
     cost: {
       ok: result ? !result.is_error && result.subtype === 'success' : false,
@@ -495,11 +545,16 @@ const CSS_COUNTS = [
   'unused',
   'blocks',
   'conflicts',
+  'globalBytes',
 ] as const;
 type CssCounts = Record<(typeof CSS_COUNTS)[number], number>;
 
 function counts(css: CssMetrics): CssCounts {
-  return { ...css.component, conflicts: css.conflicts };
+  return {
+    ...css.component,
+    conflicts: css.conflicts,
+    globalBytes: css.global.bytes,
+  };
 }
 
 const tasks: Record<string, unknown> = {};

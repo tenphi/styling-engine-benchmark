@@ -21,6 +21,7 @@ import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
 import {
   createWriteStream,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -140,7 +141,22 @@ interface TaskRecord {
   commit: string;
 }
 
+/**
+ * harnesspm's telemetry file in a harnesspm project (Tasty): every hook run,
+ * tool run, `help` call, docs read and skill load. The stream-json transcript
+ * holds none of a PostToolUse hook's feedback, so this is how it is counted.
+ */
+const EVENTS = '.harnesspm/events.jsonl';
+
+function eventLines(): string[] {
+  const file = join(project, EVENTS);
+  return existsSync(file)
+    ? readFileSync(file, 'utf8').split('\n').filter(Boolean)
+    : [];
+}
+
 async function runTask(task: number): Promise<TaskRecord> {
+  const eventsBefore = eventLines().length;
   const template = readFileSync(join(ROOT, 'spec', `TASK-${task}.md`), 'utf8');
   const engineName = (
     JSON.parse(
@@ -188,6 +204,12 @@ async function runTask(task: number): Promise<TaskRecord> {
   );
   clearTimeout(timer);
   const leftovers = killLeftovers();
+  const events = eventLines().slice(eventsBefore);
+  if (events.length)
+    writeFileSync(
+      join(records, `task-${task}.harnesspm.jsonl`),
+      `${events.join('\n')}\n`,
+    );
 
   git('add', '-A');
   git('commit', '-q', '--no-gpg-sign', '--allow-empty', '-m', `task-${task}`);

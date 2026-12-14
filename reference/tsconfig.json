@@ -1,0 +1,12 @@
+{
+  "extends": "../fixtures/base/tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-aria-components": ["./node_modules/react-aria-components"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

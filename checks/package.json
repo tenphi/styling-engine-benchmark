@@ -1,0 +1,16 @@
+{
+  "name": "@bench/checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node src/run.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}

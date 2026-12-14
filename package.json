@@ -1,0 +1,21 @@
+{
+  "name": "styling-engine-benchmark",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "tokens": "pnpm -C tokens build",
+    "reference:build": "pnpm -C reference build",
+    "reference:check": "pnpm reference:build && pnpm -C checks check --dist ../reference/dist --task 1 && pnpm -C checks check --dist ../reference/dist --task 2",
+    "checks": "pnpm -C checks check",
+    "typecheck": "pnpm -C checks typecheck && pnpm -C reference typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

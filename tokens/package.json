@@ -1,0 +1,11 @@
+{
+  "name": "@bench/tokens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts"
+  },
+  "devDependencies": {
+    "@tenphi/glaze": "3.4.1"
+  }
+}

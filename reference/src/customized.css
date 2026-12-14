@@ -1,0 +1,59 @@
+.customized {
+  container-type: inline-size;
+}
+
+.customized-root,
+.customized-popover {
+  --color-accent: var(--color-brand);
+  --color-accent-soft: var(--color-brand-soft);
+  --color-focus: var(--color-brand-focus);
+}
+
+.customized-root {
+  width: 100%;
+}
+
+@container (min-width: 480px) {
+  .customized-root {
+    width: 320px;
+  }
+}
+
+@container (min-width: 640px) {
+  .customized-root {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+  }
+
+  .customized-field {
+    flex: none;
+    width: 320px;
+  }
+}
+
+.customized-field {
+  border-width: 2px;
+  border-radius: 9999px;
+}
+
+.customized-field[data-hovered]:not([data-invalid], [data-disabled]) {
+  border-color: var(--color-accent);
+}
+
+.customized-button {
+  border-radius: 50%;
+}
+
+.customized-popover {
+  border-radius: 14px;
+}
+
+.customized-option[data-selected] {
+  font-weight: 400;
+}
+
+.customized-option[data-selected]:not([data-focused], [data-hovered]) {
+  background: var(--color-accent-soft);
+}

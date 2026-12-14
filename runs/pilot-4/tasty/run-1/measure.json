@@ -125,6 +125,19 @@
           ".harnesspm/docs/tasty/styles.md"
         ],
         "docsReadChars": 55554,
+        "docsPageChars": 44884,
+        "docsPages": {
+          ".harnesspm/docs/tasty/dsl.md": 10139,
+          ".harnesspm/docs/tasty/ai-agents.md": 8065,
+          ".harnesspm/docs/tasty/react-api.md": 5659,
+          ".harnesspm/docs/tasty/component-parts.md": 5285,
+          ".harnesspm/docs/tasty/interactive-states.md": 4951,
+          ".harnesspm/docs/tasty/motion.md": 3193,
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty/styles.md": 2405,
+          ".harnesspm/docs/tasty/typography.md": 1700,
+          ".harnesspm/docs/tasty/methodology.md": 662
+        },
         "docsSearches": 6,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -283,6 +296,14 @@
           ".harnesspm/docs/tasty/styles.md"
         ],
         "docsReadChars": 26958,
+        "docsPageChars": 20575,
+        "docsPages": {
+          ".harnesspm/docs/tasty/ai-agents.md": 8065,
+          ".harnesspm/docs/tasty/dsl.md": 4105,
+          ".harnesspm/docs/tasty/styles.md": 2931,
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty/component-parts.md": 2649
+        },
         "docsSearches": 5,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

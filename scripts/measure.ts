@@ -35,11 +35,20 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
+import {
+  basename,
+  dirname,
+  extname,
+  join,
+  relative as relativeTo,
+} from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -432,6 +441,90 @@ function resultText(block: Record<string, unknown>): string {
     .join('');
 }
 
+// `docsPageChars`: the part of a docs read's output that comes from a docs
+// page. A line counts when it appears verbatim in a page, after a line number
+// is stripped, unless the project's own files had it when the task began.
+
+/** The project's docs folders. A package's `docs/` counts once it's named. */
+const PAGE_ROOTS = ['docs', '.harnesspm/docs', '.claude/skills'];
+/** A package's docs folder named in a command or a path. */
+const PACKAGE_DOCS =
+  /(?:^|[\s'"=(])(?:\.\/)?(node_modules\/[\w.@+/-]*?\/docs)\//g;
+const PAGE_FILE = /\.(?:md|mdx|txt)$/;
+/** The project's own text files, whose lines a docs page may share. */
+const OWN_FILE = /\.(?:[cm]?[jt]sx?|json|css|html|md|mdx|txt|ya?ml)$/;
+/** A line number: the Read tool's and `cat -n`'s `12\t`, `grep -n`'s `12:`. */
+const LINE_NUMBER = /^(?:\s*\d+\t|(?:[\w./@-]+\.(?:md|mdx|txt)[:-])?\d+[:-])/;
+/** Shorter lines (blank lines, code fences, a brace) name no page. */
+const MIN_PAGE_LINE = 4;
+
+/** Every page under a folder, symlinks followed, in a stable order. */
+function pagesUnder(dir: string, seen = new Set<string>()): string[] {
+  const real = realpathSync(dir);
+  if (seen.has(real)) return [];
+  seen.add(real);
+  const pages: string[] = [];
+  for (const name of readdirSync(dir).sort()) {
+    const path = join(dir, name);
+    if (!existsSync(path)) continue;
+    if (statSync(path).isDirectory()) pages.push(...pagesUnder(path, seen));
+    else if (PAGE_FILE.test(name)) pages.push(path);
+  }
+  return pages;
+}
+
+/**
+ * Each line of the pages under the project's `roots`, to the pages that have
+ * it, or null when the project has none of them on disk.
+ */
+function pageLines(roots: string[]): Map<string, string[]> | null {
+  const lines = new Map<string, string[]>();
+  const seen = new Set<string>();
+  let found = false;
+  for (const root of roots) {
+    const dir = join(project, root);
+    if (!existsSync(dir)) continue;
+    found = true;
+    for (const path of pagesUnder(dir, seen)) {
+      const page = relativeTo(project, path);
+      for (const line of readFileSync(path, 'utf8').split('\n')) {
+        const text = line.trim();
+        if (text.length < MIN_PAGE_LINE) continue;
+        const pages = lines.get(text);
+        if (!pages) lines.set(text, [page]);
+        else if (!pages.includes(page)) pages.push(page);
+      }
+    }
+  }
+  return found ? lines : null;
+}
+
+const ownAt = new Map<string, Set<string>>();
+/** The lines of the project's own files at a tag, docs folders left out. */
+function ownLines(tag: string): Set<string> {
+  let lines = ownAt.get(tag);
+  if (lines) return lines;
+  lines = new Set();
+  let files: string[] = [];
+  try {
+    files = git('ls-tree', '-r', '--name-only', tag).split('\n');
+  } catch {
+    // No such tag: a task that never committed.
+  }
+  for (const file of files) {
+    if (
+      !OWN_FILE.test(file) ||
+      file.endsWith('pnpm-lock.yaml') ||
+      PAGE_ROOTS.some((root) => file.startsWith(`${root}/`))
+    )
+      continue;
+    for (const line of git('show', `${tag}:${file}`).split('\n'))
+      lines.add(line.trim());
+  }
+  ownAt.set(tag, lines);
+  return lines;
+}
+
 function transcript(task: number) {
   const file = join(records, `task-${task}.jsonl`);
   const events = existsSync(file)
@@ -483,6 +576,56 @@ function transcript(task: number) {
     return saved.has(path) || DOCS_PATH.test(` ${inProject(path)}/`);
   };
 
+  // The pages a docs read can come from: the project's docs folders, and each
+  // package docs folder the agent named.
+  const packageDocs = new Set<string>();
+  for (const event of events) {
+    const content = (event.message as { content?: unknown } | undefined)
+      ?.content;
+    if (event.type !== 'assistant' || !Array.isArray(content)) continue;
+    for (const block of content as Record<string, unknown>[]) {
+      if (block.type !== 'tool_use') continue;
+      for (const value of Object.values(block.input ?? {}))
+        for (const match of inProject(String(value)).matchAll(PACKAGE_DOCS))
+          packageDocs.add(match[1]);
+    }
+  }
+  const pages = pageLines([...PAGE_ROOTS, ...packageDocs]);
+  // The project's own files when the task began: a line they share with a
+  // page may be either. Not when it ended: an agent copies lines from the
+  // docs into its code after reading them.
+  const own = pages
+    ? ownLines(task > 1 ? `task-${task - 1}` : 'fixture')
+    : new Set<string>();
+  const docsPages: Record<string, number> = {};
+  let docsPageChars = 0;
+  /**
+   * Counts an output's lines from docs pages. `call` is the command or path
+   * that printed it: of several pages that have a line, the one it names,
+   * by path, file name or folder (a skill names its folder).
+   */
+  const countPages = (text: string, call: string) => {
+    if (!pages) return;
+    for (const line of text.split('\n')) {
+      for (const candidate of [
+        line.trim(),
+        line.replace(LINE_NUMBER, '').trim(),
+      ]) {
+        if (candidate.length < MIN_PAGE_LINE || own.has(candidate)) continue;
+        const found = pages.get(candidate);
+        if (!found) continue;
+        const page =
+          found.find((p) => call.includes(p)) ??
+          found.find((p) => call.includes(basename(p))) ??
+          found.find((p) => call.includes(dirname(p))) ??
+          found[0];
+        docsPageChars += candidate.length + 1;
+        docsPages[page] = (docsPages[page] ?? 0) + candidate.length + 1;
+        break;
+      }
+    }
+  };
+
   const uses: ToolUse[] = [];
   const byId = new Map<string, ToolUse>();
   let toolErrors = 0;
@@ -490,6 +633,8 @@ function transcript(task: number) {
   // docs, a skill's body, and a saved output of such a call read back.
   let docsReadChars = 0;
   const savedDocs = new Set<string>();
+  /** The call whose output Claude Code saved to a file, by that file. */
+  const savedBy = new Map<string, string>();
   for (const event of events) {
     const content = (event.message as { content?: unknown } | undefined)
       ?.content;
@@ -509,8 +654,15 @@ function transcript(task: number) {
         if (use && readsDocs(use, savedDocs)) {
           const text = resultText(block);
           docsReadChars += text.length;
+          const path = String(use.input.file_path ?? use.input.path ?? '');
+          const call =
+            savedBy.get(path) ?? inProject(String(use.input.command ?? path));
+          countPages(text, call);
           const saved = SAVED_OUTPUT.exec(text)?.[1];
-          if (saved) savedDocs.add(saved);
+          if (saved) {
+            savedDocs.add(saved);
+            savedBy.set(saved, call);
+          }
         }
       }
       if (
@@ -518,8 +670,10 @@ function transcript(task: number) {
         block.type === 'text' &&
         typeof block.text === 'string' &&
         block.text.startsWith(SKILL_BODY)
-      )
+      ) {
         docsReadChars += block.text.length;
+        countPages(block.text, inProject(block.text.split('\n')[0]));
+      }
     }
   }
 
@@ -602,6 +756,12 @@ function transcript(task: number) {
         .map((use) => String(use.input.skill ?? use.input.command ?? '')),
       docsRead: [...docsRead],
       docsReadChars,
+      /** Of those, characters from docs pages; null with no docs on disk. */
+      docsPageChars: pages ? docsPageChars : null,
+      /** The same, by page, most read first. */
+      docsPages: Object.fromEntries(
+        Object.entries(docsPages).sort((a, b) => b[1] - a[1]),
+      ),
       docsSearches:
         uses.filter(
           (use) =>
@@ -659,7 +819,7 @@ if (values['harness-only']) {
     );
     recorded.harness = harness;
     console.log(
-      `[${engine} run ${values.run}] task ${task}: docs read ${harness.docsReadChars} chars` +
+      `[${engine} run ${values.run}] task ${task}: docs read ${harness.docsReadChars} chars, ${harness.docsPageChars} from pages` +
         (changed.length ? `; changed: ${changed.join(', ')}` : '; no change'),
     );
   }

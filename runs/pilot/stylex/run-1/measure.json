@@ -99,6 +99,10 @@
           "docs/stylex/stylex-authoring.md"
         ],
         "docsReadChars": 37721,
+        "docsPageChars": 10416,
+        "docsPages": {
+          "docs/stylex/stylex-authoring.md": 10416
+        },
         "docsSearches": 2,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -249,6 +253,10 @@
           "docs/stylex/stylex-authoring.md"
         ],
         "docsReadChars": 9832,
+        "docsPageChars": 1819,
+        "docsPages": {
+          "docs/stylex/stylex-authoring.md": 1819
+        },
         "docsSearches": 3,
         "skillFilesRead": [],
         "screenshotsViewed": 1,

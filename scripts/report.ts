@@ -214,6 +214,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Tool calls', num((t) => t.harness.toolCalls)],
   ['Docs files read', num((t) => t.harness.docsRead.length)],
   ['Docs read, characters', num((t) => t.harness.docsReadChars)],
+  ['Docs pages read, characters', num((t) => t.harness.docsPageChars)],
   ['Skills used', num((t) => t.harness.skills.length)],
   ['MCP calls', num((t) => t.harness.mcpCalls.length)],
   [

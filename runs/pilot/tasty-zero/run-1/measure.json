@@ -130,6 +130,23 @@
           ".harnesspm/docs/tasty/design-system.md"
         ],
         "docsReadChars": 103186,
+        "docsPageChars": 79985,
+        "docsPages": {
+          ".harnesspm/docs/tasty/tasty-static.md": 29113,
+          ".harnesspm/docs/tasty/ai-agents.md": 27641,
+          ".harnesspm/docs/tasty/configuration.md": 4759,
+          ".harnesspm/docs/tasty-lint/llms.txt": 4059,
+          ".harnesspm/docs/tasty-lint/rules/no-classname-prop.md": 3031,
+          ".harnesspm/docs/tasty-lint/rules/no-raw-transition-duration.md": 2573,
+          ".harnesspm/docs/tasty/llms.txt": 2138,
+          ".harnesspm/docs/tasty-lint/rules/no-raw-motion-duration.md": 1763,
+          ".harnesspm/docs/tasty-lint/rules/valid-transition.md": 1683,
+          ".harnesspm/docs/tasty-lint/rules/no-styles-prop.md": 1471,
+          ".harnesspm/docs/tasty/styles.md": 768,
+          ".harnesspm/docs/tasty/design-system.md": 650,
+          ".harnesspm/docs/tasty/react-api.md": 202,
+          ".harnesspm/docs/tasty/getting-started.md": 134
+        },
         "docsSearches": 7,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -290,6 +307,14 @@
           ".harnesspm/docs/tasty/methodology.md"
         ],
         "docsReadChars": 47480,
+        "docsPageChars": 40334,
+        "docsPages": {
+          ".harnesspm/docs/tasty/ai-agents.md": 27641,
+          ".harnesspm/docs/tasty/dsl.md": 5464,
+          ".harnesspm/docs/tasty/tasty-static.md": 4804,
+          ".harnesspm/docs/tasty/llms.txt": 2138,
+          ".harnesspm/docs/tasty/methodology.md": 287
+        },
         "docsSearches": 6,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

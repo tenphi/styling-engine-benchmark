@@ -119,6 +119,14 @@
           ".harnesspm/docs/tasty/styles.md"
         ],
         "docsReadChars": 66236,
+        "docsPageChars": 51099,
+        "docsPages": {
+          ".harnesspm/docs/tasty/tasty-static.md": 32724,
+          ".harnesspm/docs/tasty/ai-agents.md": 9859,
+          ".harnesspm/docs/tasty/styles.md": 3057,
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty/typography.md": 2634
+        },
         "docsSearches": 4,
         "skillFilesRead": [],
         "screenshotsViewed": 3,
@@ -277,6 +285,18 @@
           ".harnesspm/docs/tasty/styles.md"
         ],
         "docsReadChars": 38470,
+        "docsPageChars": 33021,
+        "docsPages": {
+          ".harnesspm/docs/tasty/tasty-static.md": 14669,
+          ".harnesspm/docs/tasty/ai-agents.md": 8052,
+          ".harnesspm/docs/tasty/styles.md": 4206,
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty/dsl.md": 2298,
+          ".harnesspm/docs/tasty/comparison.md": 483,
+          ".harnesspm/docs/tasty/methodology.md": 255,
+          ".harnesspm/docs/tasty/design-system.md": 149,
+          ".harnesspm/docs/tasty/adoption.md": 84
+        },
         "docsSearches": 4,
         "skillFilesRead": [],
         "screenshotsViewed": 1,

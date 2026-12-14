@@ -124,6 +124,16 @@
           ".harnesspm/docs/tasty/styles.md"
         ],
         "docsReadChars": 82022,
+        "docsPageChars": 59309,
+        "docsPages": {
+          ".harnesspm/docs/tasty/tasty-static.md": 32724,
+          ".harnesspm/docs/tasty/ai-agents.md": 9859,
+          ".harnesspm/docs/tasty/interactive-states.md": 4988,
+          ".harnesspm/docs/tasty-lint/rules/no-styles-prop.md": 3375,
+          ".harnesspm/docs/tasty/motion.md": 3289,
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty-lint/rules/no-classname-prop.md": 2249
+        },
         "docsSearches": 5,
         "skillFilesRead": [],
         "screenshotsViewed": 4,
@@ -283,6 +293,11 @@
           ".harnesspm/docs/tasty/dsl.md"
         ],
         "docsReadChars": 12584,
+        "docsPageChars": 4632,
+        "docsPages": {
+          ".harnesspm/docs/tasty/llms.txt": 2825,
+          ".harnesspm/docs/tasty/ai-agents.md": 1807
+        },
         "docsSearches": 2,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

@@ -46,6 +46,7 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | Tool calls | 39 | 34 | 20 | 32 | 18 |
 | Docs files read | 16 | 17 | 0 | 1 | 2 |
 | Docs read, characters | 166568 | 103186 | 0 | 78056 | 37721 |
+| Docs pages read, characters | 122097 | 79985 | 0 | 44849 | 10416 |
 | Skills used | 0 | 0 | 0 | 2 | 0 |
 | MCP calls | 0 | 0 | 0 | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 6 | 6 | 0 | 0 | 0 |
@@ -104,6 +105,7 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | Tool calls | 18 | 21 | 15 | 8 | 18 |
 | Docs files read | 3 | 7 | 0 | 1 | 2 |
 | Docs read, characters | 40727 | 47480 | 0 | 11983 | 9832 |
+| Docs pages read, characters | 29769 | 40334 | 0 | 3274 | 1819 |
 | Skills used | 0 | 0 | 0 | 0 | 0 |
 | MCP calls | 0 | 0 | 0 | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 1 | 0 | 0 | 0 | 0 |

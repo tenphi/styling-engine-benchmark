@@ -145,6 +145,11 @@ How the judge runs (`scripts/judge.ts`):
 - Tool calls by kind, including the engine's own tools: MCP calls, and CLI runs through `harnesspm run`.
 - Docs files the agent read, with the Read tool or a shell command such as `cat` or `sed`: the saved docs, harnesspm's copies in `.harnesspm/docs/`, and pages inside packages, such as a lint rule's page.
 - Docs read, in characters: everything a docs read put in the agent's context. It counts the whole output of each call that reads docs (a call that also prints other files counts whole), `harnesspm help`, each skill the agent loads, and an output too long to show that Claude Code saves to a file, when the agent reads that file.
+- Docs pages read, in characters: the part of those outputs that comes from a docs page. `measure.json` also breaks it down by page.
+  - **What counts:** an output line that appears whole in a page. The pages are those in the project's `docs/`, `.harnesspm/docs/` and `.claude/skills/`, and in any package `docs/` folder the agent named.
+  - **Line numbers are stripped first:** `12\t` from the Read tool or `cat -n`, `12:` from `grep -n`.
+  - **What doesn't count:** lines under 4 characters (blank lines, code fences), and lines the project's own files had when the task began, since the output can't tell which one the agent read. So in Task 2, a docs line the agent copied into its code in Task 1 doesn't count.
+  - **Which page gets a line** that several pages share: the one the call named, else the first.
 - At the end: the engine's linter, the typecheck and the build pass or fail.
 
 ### 6. Cost
@@ -158,6 +163,20 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-14: a metric for the docs pages read
+
+Harness use gains **docs pages read, in characters** ([5. Harness use](#5-harness-use)). Docs read in characters counts a call's whole output, so a command that prints `SPEC.md` and the component along with a docs page counts all of it. Examples:
+
+- **Fifth pilot:** one Task 2 read 59,534 characters by that count, of which 26,914 came from docs pages.
+- **First pilot:** StyleX's Task 1 read 37,721, of which 10,416 came from the one page it opened.
+
+What changes:
+
+- The new metric counts only the output lines that come from a docs page, and `measure.json` breaks it down by page (`docsPages`).
+- Docs read in characters stays as it was: it is still what the docs reads put in the agent's context.
+- `measure.ts --harness-only` recomputed both fields for every recorded run, from the saved transcripts and each run's project. Nothing else in `measure.json` changed, and each report gains the row.
+- In the first pilot's Task 1, the new metric gives 122,097 characters for Tasty, 79,985 for its zero-runtime stand, 44,849 for Panda (26,272 of them its two skills), 10,416 for StyleX and none for Tailwind.
 
 ### 2026-12-14: the Tasty fixtures move to Tasty 3.23.1
 
@@ -173,13 +192,13 @@ Both Tasty fixtures move to `@tenphi/tasty` 3.23.1 ([tenphi/tasty#521](https://g
 
 Both projects still start clean, and `tasty:config-sync` reports them in sync. The lockfiles change only in Tasty's version. Pilots 3 and 4 ran on the old docs.
 
-The Tasty pilot ran a fifth time on this release, under `runs/pilot-5/`, two runs per Tasty fixture this time, since one run's docs reading varies by a third. It isn't counted. `docsReadChars` counts a command's whole output, so a command that also prints `SPEC.md` or the component counts those too. [`runs/pilot-5/analysis/docs-read`](runs/pilot-5/analysis/docs-read/README.md) counts only the lines that come from a docs page, in pilots 2 to 5 (pilots 2 to 4 read the same pages). Against pilots 2, 3 and 4:
+The Tasty pilot ran a fifth time on this release, under `runs/pilot-5/`, two runs per Tasty fixture this time, since one run's docs reading varies by a third. It isn't counted. Docs are compared by docs pages read, in characters (see the change above), against pilots 2, 3 and 4, which read the same pages. [`runs/pilot-5/analysis/docs-read`](runs/pilot-5/analysis/docs-read/README.md) has the tables.
 
 - **All four runs pass every check**: 207 of 207 in Task 1, 61 of 61 in Task 2, lint and typecheck clean. The judge passes all six customization flags, awaiting the maintainer's review. As in pilot-4, no agent mapped `isDisabled` by hand, and each gave reduced motion a local alias.
-- **The runtime agent read about half as much for Task 1.** It read 27,096 and 32,102 characters of docs pages (before: 45,360 to 73,955). For Task 2 it read 13,591 and 28,921 (before: 21,049 to 34,988).
-- **The split works.** Each zero-runtime Task 1 read the new `tasty-static.md` whole (5,536 characters) and only sections of the setup page (4,031 and 6,289). Before, each read the whole old page (31,843).
+- **The runtime agent read about half as much for Task 1.** It read 26,770 and 31,623 characters of docs pages (before: 44,884 to 73,329). For Task 2 it read 13,573 and 26,914 (before: 20,575 to 34,512).
+- **The split works.** Each zero-runtime Task 1 read the new `tasty-static.md` whole (5,958 characters) and only sections of the setup page (3,893 and 6,056). Before, each read the whole old page (32,724).
 - **Every agent read the reference pages by section:** headings first, then ranges. None read a reference page whole.
-- **The zero-runtime total didn't fall.** It read 45,525 and 86,345 characters for Task 1 (before: 51,531 to 58,388). Run 2 read `styles.md` from `color` to `scrollbar` and the core of `dsl.md`: 48,057 characters together. Two runs can't tell noise from a shift; the counted runs will.
+- **The zero-runtime total didn't fall.** It read 45,220 and 88,165 characters for Task 1 (before: 51,099 to 59,309). Run 2 read `styles.md` from `color` to `scrollbar` and the core of `dsl.md`: 48,493 characters together. Two runs can't tell noise from a shift; the counted runs will.
 - **Cost moved within noise:**
   - Task 1: $1.65 and $1.54 for the runtime agent, $1.62 and $1.98 for the zero-runtime one (before: $1.50 to $1.92, and $1.43 to $1.87).
   - Task 2: $0.65 and $0.50, and $0.64 and $0.68 (before: $0.64 to $0.67, and $0.47 to $0.75).

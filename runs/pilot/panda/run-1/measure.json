@@ -124,6 +124,12 @@
           "docs/panda/llms-full.txt"
         ],
         "docsReadChars": 78056,
+        "docsPageChars": 44849,
+        "docsPages": {
+          "docs/panda/llms-full.txt": 18577,
+          ".claude/skills/panda-css-theming/SKILL.md": 18195,
+          ".claude/skills/panda-css/SKILL.md": 8077
+        },
         "docsSearches": 7,
         "skillFilesRead": [],
         "screenshotsViewed": 2,
@@ -279,6 +285,10 @@
           "docs/panda/llms-full.txt"
         ],
         "docsReadChars": 11983,
+        "docsPageChars": 3274,
+        "docsPages": {
+          "docs/panda/llms-full.txt": 3274
+        },
         "docsSearches": 1,
         "skillFilesRead": [],
         "screenshotsViewed": 2,

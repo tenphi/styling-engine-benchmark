@@ -46,6 +46,7 @@ Runs: Tasty 1, Tasty zero-runtime 1.
 | Tool calls | 30 | 30 |
 | Docs files read | 11 | 6 |
 | Docs read, characters | 85789 | 66236 |
+| Docs pages read, characters | 73329 | 51099 |
 | Skills used | 0 | 0 |
 | MCP calls | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 3 | 4 |
@@ -104,6 +105,7 @@ Runs: Tasty 1, Tasty zero-runtime 1.
 | Tool calls | 19 | 12 |
 | Docs files read | 4 | 5 |
 | Docs read, characters | 35413 | 38470 |
+| Docs pages read, characters | 28356 | 33021 |
 | Skills used | 0 | 0 |
 | MCP calls | 0 | 0 |
 | CLI tool runs (`harnesspm run`) | 0 | 0 |

@@ -114,7 +114,20 @@
           ".harnesspm/docs/tasty/llms.txt",
           ".harnesspm/docs/tasty/",
           ".harnesspm/docs/tasty-lint/",
-          ".harnesspm/docs/tasty-lint/llms.txt"
+          ".harnesspm/docs/tasty-lint/llms.txt",
+          ".harnesspm/docs/tasty/ai-agents.md",
+          ".harnesspm/docs/tasty/tasty-static.md",
+          ".harnesspm/docs/tasty/react-api.md",
+          ".harnesspm/docs/tasty/methodology.md",
+          ".harnesspm/docs/tasty/getting-started.md",
+          ".harnesspm/docs/tasty-lint/rules/no-raw-transition-duration.md",
+          ".harnesspm/docs/tasty-lint/rules/no-raw-motion-duration.md",
+          ".harnesspm/docs/tasty-lint/rules/no-classname-prop.md",
+          ".harnesspm/docs/tasty-lint/rules/no-styles-prop.md",
+          ".harnesspm/docs/tasty-lint/rules/valid-transition.md",
+          ".harnesspm/docs/tasty/styles.md",
+          ".harnesspm/docs/tasty/configuration.md",
+          ".harnesspm/docs/tasty/design-system.md"
         ],
         "docsReadChars": 103186,
         "docsSearches": 7,
@@ -271,7 +284,10 @@
           ".harnesspm/docs/tasty/ai-agents.md",
           ".harnesspm/docs/tasty/llms.txt",
           ".harnesspm/docs/tasty/",
-          ".harnesspm/docs/tasty/tasty-static.md"
+          ".harnesspm/docs/tasty/tasty-static.md",
+          ".harnesspm/docs/tasty/dsl.md",
+          ".harnesspm/docs/tasty/styles.md",
+          ".harnesspm/docs/tasty/methodology.md"
         ],
         "docsReadChars": 47480,
         "docsSearches": 6,

@@ -535,6 +535,29 @@ function transcript(task: number) {
     .map((use) => String(use.input.command ?? ''));
   const ran = (pattern: RegExp) =>
     commands.filter((command) => pattern.test(command)).length;
+  /**
+   * Files a command names after a `cd` into a docs folder, such as
+   * `cd .harnesspm/docs/tasty && cat dsl.md`, under that folder. A glob
+   * (`*.md`) names no file.
+   */
+  const filesAfterCd = (command: string) => {
+    const files: string[] = [];
+    let dir: string | undefined;
+    for (const part of inProject(command).split(/&&|\|\||;|\n/)) {
+      const cd = /^\s*cd\s+(['"]?)([^'"\s]+)\1\s*$/.exec(part);
+      if (cd) {
+        const path = cd[2].replace(/^\.\//, '').replace(/\/$/, '');
+        dir = DOCS.test(`${path}/`) ? path : undefined;
+        continue;
+      }
+      if (!dir) continue;
+      for (const match of part.matchAll(
+        /(?:^|[\s'"=(])([\w.@-]+(?:\/[\w.@-]+)*\.(?:md|mdx|txt))(?=$|[\s'")|])/g,
+      ))
+        files.push(`${dir}/${match[1]}`);
+    }
+    return files;
+  };
   // Files read with the Read tool, or named in a shell command (`cat`, `sed -n`).
   const readFiles = [
     ...uses
@@ -547,6 +570,7 @@ function transcript(task: number) {
         ),
       ].map((match) => match[1].replace(/^\.\//, '')),
     ),
+    ...commands.flatMap(filesAfterCd),
   ];
 
   // harnesspm's events for the task (`run-agent.ts` saves them): what the

@@ -121,7 +121,12 @@
           ".harnesspm/docs/tasty/dsl.md",
           ".harnesspm/docs/tasty-lint/rules/consistent-token-usage.md",
           ".harnesspm/docs/tasty/configuration.md",
-          "node_modules/.harnesspm/pkgs/@tenphi/eslint-plugin-tasty/docs/rules/no-styles-prop.md"
+          "node_modules/.harnesspm/pkgs/@tenphi/eslint-plugin-tasty/docs/rules/no-styles-prop.md",
+          ".harnesspm/docs/tasty/react-api.md",
+          ".harnesspm/docs/tasty/design-system.md",
+          ".harnesspm/docs/tasty-lint/rules/no-raw-motion-duration.md",
+          ".harnesspm/docs/tasty-lint/rules/no-raw-transition-duration.md",
+          ".harnesspm/docs/tasty-lint/rules/no-classname-prop.md"
         ],
         "docsReadChars": 166568,
         "docsSearches": 15,
@@ -274,7 +279,9 @@
         "mcpCalls": [],
         "skills": [],
         "docsRead": [
-          ".harnesspm/docs/tasty/llms.txt"
+          ".harnesspm/docs/tasty/llms.txt",
+          ".harnesspm/docs/tasty/ai-agents.md",
+          ".harnesspm/docs/tasty/dsl.md"
         ],
         "docsReadChars": 40727,
         "docsSearches": 2,

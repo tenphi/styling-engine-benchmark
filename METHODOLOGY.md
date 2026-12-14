@@ -164,7 +164,7 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Each task's diff is in the run's records.** `task-<n>.diff` holds every file the agent changed, whole, as [Styling code size](#2-styling-code-size) counts them. The five pilot runs got theirs from their projects, and each diff's size equals the code size in their `measure.json`.
 - **The customization judge is built** ([Customization](#4-customization)): its input, the model's answer, the record and the maintainer's review. It judged the pilot's Task 1: 29 of the 30 flags pass. Tailwind's "Overrides win cleanly" fails, since its defaults use `!important` for the invalid and disabled states. The maintainer hasn't reviewed the verdicts yet, and the report says so.
 - **Docs read, in characters, is new** ([Harness use](#5-harness-use)). The count of docs files read showed how many pages an agent opened, not how much of them it read. In the pilot's Task 1, the Tasty agent read 166,568 characters, the zero-runtime one 103,186, Panda's 78,056 (27,034 of them the two skills it loaded), StyleX's 37,721 and Tailwind's none.
-- **A known gap in docs files read:** a file read after `cd` into a docs folder, such as `cd .harnesspm/docs/tasty && cat ai-agents.md`, isn't counted. The character count includes it. Fix it before the counted runs.
+- **Docs files read after `cd`:** a file a command names after `cd` into a docs folder, such as `cd .harnesspm/docs/tasty && cat ai-agents.md`, counts under that folder. The first version missed these; the character count always included them. Recomputed for the pilot: Tasty runtime 16 and 3 files (was 11 and 1), zero-runtime 17 and 7 (was 4 and 4).
 
 ### 2026-12-14: Tasty joins the pilot, and global CSS counts apart
 

@@ -483,9 +483,29 @@ const base = builds.get('fixture');
 if (!base?.build)
   throw new Error('The fixture itself does not build: fix the setup first.');
 
+/** The CSS numbers a step can change, for the change from the step before. */
+const CSS_COUNTS = [
+  'bytes',
+  'gzip',
+  'rules',
+  'selectors',
+  'declarations',
+  'duplicates',
+  'important',
+  'unused',
+  'blocks',
+  'conflicts',
+] as const;
+type CssCounts = Record<(typeof CSS_COUNTS)[number], number>;
+
+function counts(css: CssMetrics): CssCounts {
+  return { ...css.component, conflicts: css.conflicts };
+}
+
 const tasks: Record<string, unknown> = {};
 let task1Results: Map<string, boolean> | null = null;
 let previous = 'fixture';
+let previousCss: CssCounts | null = null;
 for (const record of meta.tasks) {
   const task = record.task;
   const tag = `task-${task}`;
@@ -556,6 +576,17 @@ for (const record of meta.tasks) {
     css: css
       ? { total: css.total, ...css.component, conflicts: css.conflicts }
       : null,
+    // What this step changed in the component CSS: Task 1 starts from none,
+    // Task 2 from Task 1's.
+    cssChange:
+      css && (task === 1 || previousCss)
+        ? Object.fromEntries(
+            CSS_COUNTS.map((key) => [
+              key,
+              counts(css)[key] - (task === 1 ? 0 : previousCss![key]),
+            ]),
+          )
+        : null,
     final: {
       install: build.install,
       frozenLockfile: build.frozen,
@@ -569,6 +600,7 @@ for (const record of meta.tasks) {
     cost: fromTranscript.cost,
   };
   previous = tag;
+  previousCss = css ? counts(css) : null;
 }
 
 const result = {

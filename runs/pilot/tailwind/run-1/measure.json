@@ -2,8 +2,8 @@
   "engine": "tailwind",
   "run": 1,
   "label": "pilot",
-  "measuredAt": "2026-12-14T11:48:40.314Z",
-  "benchmarkCommit": "9a4a8dc7b6409e913f570627b003b3b85ca57ed1",
+  "measuredAt": "2026-12-14T11:57:30.180Z",
+  "benchmarkCommit": "896ae8c983a4cfa1241c1c034e3db4bbde2f5fd5",
   "baseline": {
     "build": true,
     "typecheck": true,
@@ -37,7 +37,7 @@
       "css": {
         "total": {
           "bytes": 17509,
-          "gzip": 4234
+          "gzip": 4236
         },
         "bytes": 11010,
         "gzip": 2371,
@@ -47,6 +47,18 @@
         "duplicates": 0,
         "important": 4,
         "maxSpecificity": "0,3,0",
+        "unused": 4,
+        "blocks": 22,
+        "conflicts": 37
+      },
+      "cssChange": {
+        "bytes": 11010,
+        "gzip": 2371,
+        "rules": 93,
+        "selectors": 98,
+        "declarations": 175,
+        "duplicates": 0,
+        "important": 4,
         "unused": 4,
         "blocks": 22,
         "conflicts": 37
@@ -157,7 +169,7 @@
       "css": {
         "total": {
           "bytes": 19441,
-          "gzip": 4536
+          "gzip": 4532
         },
         "bytes": 12942,
         "gzip": 2693,
@@ -170,6 +182,18 @@
         "unused": 4,
         "blocks": 22,
         "conflicts": 61
+      },
+      "cssChange": {
+        "bytes": 1932,
+        "gzip": 322,
+        "rules": 22,
+        "selectors": 22,
+        "declarations": 27,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 0,
+        "blocks": 0,
+        "conflicts": 24
       },
       "final": {
         "install": true,

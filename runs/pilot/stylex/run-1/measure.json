@@ -2,8 +2,8 @@
   "engine": "stylex",
   "run": 1,
   "label": "pilot",
-  "measuredAt": "2026-12-14T11:47:40.102Z",
-  "benchmarkCommit": "9a4a8dc7b6409e913f570627b003b3b85ca57ed1",
+  "measuredAt": "2026-12-14T11:59:27.150Z",
+  "benchmarkCommit": "896ae8c983a4cfa1241c1c034e3db4bbde2f5fd5",
   "baseline": {
     "build": true,
     "typecheck": true,
@@ -47,6 +47,18 @@
         "duplicates": 0,
         "important": 0,
         "maxSpecificity": "0,2,0",
+        "unused": 3,
+        "blocks": 4,
+        "conflicts": 3
+      },
+      "cssChange": {
+        "bytes": 5240,
+        "gzip": 1890,
+        "rules": 97,
+        "selectors": 101,
+        "declarations": 177,
+        "duplicates": 0,
+        "important": 0,
         "unused": 3,
         "blocks": 4,
         "conflicts": 3
@@ -173,6 +185,18 @@
         "unused": 3,
         "blocks": 4,
         "conflicts": 7
+      },
+      "cssChange": {
+        "bytes": 741,
+        "gzip": 257,
+        "rules": 16,
+        "selectors": 17,
+        "declarations": 18,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 0,
+        "blocks": 0,
+        "conflicts": 4
       },
       "final": {
         "install": true,

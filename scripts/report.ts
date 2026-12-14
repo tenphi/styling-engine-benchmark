@@ -75,6 +75,21 @@ function num(
   };
 }
 
+/** A change: like `num`, with a sign. */
+function change(get: (t: Task) => number | null | undefined) {
+  const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
+  return (list: Task[]) => {
+    const found = list
+      .map(get)
+      .filter((v): v is number => typeof v === 'number');
+    if (found.length === 0) return '—';
+    const m = signed(round(median(found), 0));
+    const lo = Math.min(...found);
+    const hi = Math.max(...found);
+    return lo === hi ? m : `${m} (${signed(lo)}–${signed(hi)})`;
+  };
+}
+
 /** A flag: how many runs passed it. */
 function flag(get: (t: Task) => boolean | null | undefined) {
   return (list: Task[]) => {
@@ -97,7 +112,7 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Code size, non-whitespace characters', num((t) => t.codeSize.code)],
   ['Files changed', num((t) => t.codeSize.files.length)],
   ['Edits to files the task forbids', num((t) => t.forbiddenEdits.length)],
-  ['**Generated CSS** (component only)', () => ''],
+  ['**Generated CSS** (the whole component after the task)', () => ''],
   ['Size, bytes', num((t) => t.css?.bytes)],
   ['Size, gzip bytes', num((t) => t.css?.gzip)],
   ['Rules', num((t) => t.css?.rules)],
@@ -113,6 +128,16 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
       [...new Set(list.map((t) => t.css?.maxSpecificity ?? '—'))].join(', '),
   ],
   ['All CSS shipped, bytes', num((t) => t.css?.total.bytes)],
+  ['**CSS change in this task** (from Task 1)', () => '', 2],
+  ['Size, bytes', change((t) => t.cssChange?.bytes), 2],
+  ['Size, gzip bytes', change((t) => t.cssChange?.gzip), 2],
+  ['Rules', change((t) => t.cssChange?.rules), 2],
+  ['Selectors', change((t) => t.cssChange?.selectors), 2],
+  ['Declarations', change((t) => t.cssChange?.declarations), 2],
+  ['Duplicate declarations', change((t) => t.cssChange?.duplicates), 2],
+  ['Unused rules', change((t) => t.cssChange?.unused), 2],
+  ['Cascade conflicts (rule pairs)', change((t) => t.cssChange?.conflicts), 2],
+  ['`!important`', change((t) => t.cssChange?.important), 2],
   ['**Final state**', () => ''],
   ['Build passes', flag((t) => t.final.build)],
   ['Typecheck passes', flag((t) => t.final.typecheck)],

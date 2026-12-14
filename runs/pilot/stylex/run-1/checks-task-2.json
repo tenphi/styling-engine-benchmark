@@ -1,7 +1,7 @@
 {
   "task": 2,
   "dist": "/tmp/bench/pilot-stylex-1/measure/task-2/dist",
-  "durationMs": 11859,
+  "durationMs": 11836,
   "checks": {
     "total": 61,
     "passed": 61,

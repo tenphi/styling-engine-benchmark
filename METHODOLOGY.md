@@ -103,6 +103,8 @@ Each task also reports the files the prompt forbids changing that the agent chan
 
 Measured in the browser after the checks have walked every state, so a runtime engine has injected everything it ever will. The baseline is the same engine's project with the unstyled ComboBox, so the gallery, the tokens and the engine's own reset don't count against the component.
 
+Both tasks are measured. Task 2 reports the whole component's CSS after it, and its change from Task 1: what the customization of one instance cost.
+
 - **Size:** component CSS in bytes, minified and gzipped.
 - **Rules, selectors and declarations.**
 - **Duplicate declarations:** the same property and value under the same conditions, more than once.
@@ -150,6 +152,7 @@ One run per engine and task ([results](runs/pilot/REPORT.md)). Tasty waits for i
 - **Cascade conflicts count pairs of rules**, not properties (see [Generated CSS](#3-generated-css)).
 - **Task 2 regressions compare only the checks Task 2 ran again.** `page.*` checks run once a walk.
 - **Docs reads include shell reads.** The agents read docs with `cat` and `sed` more often than with the Read tool.
+- **Task 2 reports its CSS change from Task 1**, next to the final CSS, as its code size already counts only its own changes.
 
 The pilot ran apart from the rules in three ways, to fix before the counted runs:
 

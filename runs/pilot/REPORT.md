@@ -16,13 +16,13 @@ Runs: Tasty 1, Tasty zero-runtime 1, Tailwind CSS 1, Panda CSS 1, StyleX 1.
 | Files changed | 3 | 3 | 1 | 3 | 1 |
 | Edits to files the task forbids | 0 | 0 | 0 | 0 | 0 |
 | **Customization** (judge, after review) |  |  |  |  |  |
-| Parts | — | — | — | — | — |
-| States | — | — | — | — | — |
-| Tokens | — | — | — | — | — |
-| No look props | — | — | — | — | — |
-| Engine mechanism | — | — | — | — | — |
-| Overrides win cleanly | — | — | — | — | — |
-| Maintainer-reviewed verdicts | — | — | — | — | — |
+| Parts | ✓ | ✓ | ✓ | ✓ | ✓ |
+| States | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Tokens | ✓ | ✓ | ✓ | ✓ | ✓ |
+| No look props | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Engine mechanism | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Overrides win cleanly | ✓ | ✓ | ✗ | ✓ | ✓ |
+| Maintainer-reviewed verdicts | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 | 0 of 1 |
 | **Generated CSS** (the whole component after the task) |  |  |  |  |  |
 | Size, bytes | 13828 | 13084 | 8788 | 6191 | 3441 |
 | Size, gzip bytes | 1935 | 1776 | 1939 | 1289 | 1377 |

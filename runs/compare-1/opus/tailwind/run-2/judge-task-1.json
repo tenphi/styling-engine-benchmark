@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "174d8fc4df57477110d41409bb35163377528492",
+  "inputHash": "393642da39aa64b741ce7190033ee33ca9c4f2b3e917c346d06551037572df6d",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:58 `classNames?: Partial<Record<ComboBoxPart, string>>`; :187-188 `cn(styles[name], sized[name], classNames[name])`; root :197-199 composeRenderProps(className, ...)",
+      "reason": "The root takes `className`. All 12 other parts take classes through `classNames`, keyed by their `data-part` name, so each one can be restyled without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:91 `hover:border-border-strong`, merged with user classes via twMerge at :188",
+      "reason": "A user can pass a class with the same variant, for example `classNames={{field:'hover:border-brand'}}`. tailwind-merge replaces the default class for that utility and state."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:233 `UNSTABLE_portalContainer={root ?? undefined}`; :197-199 root className",
+      "reason": "Custom properties set on one instance's root, such as `[--color-accent:...]`, are inherited by every part. That includes the popover, because it now renders inside the root, and other instances are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:46-58: only items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "The only new prop is `classNames`. There are no props that exist only to switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:61-63 `twMerge(clsx(classes))`; styles are Tailwind utility strings",
+      "reason": "Customization goes through Tailwind utility classes and arbitrary properties, not inline `style` or a separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:188 `cn(styles[name], sized[name], classNames[name])` with tailwind-merge",
+      "reason": "tailwind-merge removes the default class that conflicts with the user's class, so the override applies without `!important` or a selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1085194,
+    "turns": 2,
+    "durationMs": 14431
+  },
+  "reviewed": null
+}

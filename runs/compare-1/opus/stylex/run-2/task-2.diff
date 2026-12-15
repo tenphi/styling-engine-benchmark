@@ -1,0 +1,117 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..057e591 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,108 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const MEDIUM = '@container (min-width: 480px)';
++const WIDE = '@container (min-width: 640px)';
++
++/** The accent tokens take the brand values, in the field and the popover. */
++const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const s = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: 12,
++    display: {
++      [WIDE]: 'grid',
++      default: 'flex',
++    },
++    gridTemplateColumns: {
++      [WIDE]: 'max-content 320px',
++      default: null,
++    },
++    rowGap: 6,
++    width: {
++      [MEDIUM]: 320,
++      [WIDE]: 'fit-content',
++      default: '100%',
++    },
++  },
++  label: {
++    alignSelf: {
++      [WIDE]: 'center',
++      default: null,
++    },
++    gridColumnStart: {
++      [WIDE]: '1',
++      default: null,
++    },
++  },
++  // The field, the description and the error sit in the second column.
++  secondColumn: {
++    gridColumnStart: {
++      [WIDE]: '2',
++      default: null,
++    },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++  },
++  fieldHovered: {
++    borderColor: colors.accent,
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  optionSelected: {
++    backgroundColor: colors.accentSoft,
++  },
++  optionLabel: {
++    fontWeight: 400,
++  },
++});
++
++const customStyles: ComboBoxStyles = {
++  root: s.root,
++  label: s.label,
++  field: ({ isHovered, isInvalid, isDisabled }) => [
++    s.field,
++    s.secondColumn,
++    isHovered && !isInvalid && !isDisabled && s.fieldHovered,
++  ],
++  button: s.button,
++  description: s.secondColumn,
++  error: s.secondColumn,
++  popover: s.popover,
++  option: ({ isSelected, isFocused, isHovered, isOptionDisabled }) =>
++    isSelected &&
++    !isFocused &&
++    !isHovered &&
++    !isOptionDisabled &&
++    s.optionSelected,
++  optionLabel: s.optionLabel,
++};
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a pill field in the brand colors that follows
++ * the width of its container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox {...props} styles={customStyles} theme={brandTheme} />
++    </div>
++  );
+ }

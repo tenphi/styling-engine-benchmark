@@ -1,0 +1,433 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..cdffe60 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,349 @@
++import { tastyStatic } from '@tenphi/tasty/static';
++import type { StaticStyle } from '@tenphi/tasty/static';
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
++/*
++ * The styles of the ComboBox, one `tastyStatic()` base per part that has
++ * states of its own. Simple parts are sub-elements of the part they follow:
++ *
++ * | Style                  | Part (`data-part`)       | Sub-elements                           |
++ * | ---------------------- | ------------------------ | -------------------------------------- |
++ * | `comboBoxStyles`       | `root`                   | `Label`, `Description`, `Error`        |
++ * | `comboBoxFieldStyles`  | `field`                  |                                        |
++ * | `comboBoxInputStyles`  | `input`                  | `Placeholder` (the `::placeholder`)    |
++ * | `comboBoxButtonStyles` | `button`                 | `Icon`                                 |
++ * | `comboBoxPopoverStyles`| `popover`                | `ListBox`                              |
++ * | `comboBoxOptionStyles` | `option`                 | `Check`, `OptionLabel`                 |
++ *
++ * To customize, extend a base with `tastyStatic(base, styles)` and pass the
++ * result in the matching `*Styles` prop. Change the color tokens of one
++ * ComboBox with a `tastyStatic({ '#accent': '#brand' })` in `tokens`.
++ */
++
++/** The root: a vertical stack of the label, the field and the help text. */
++export const comboBoxStyles = tastyStatic({
++  display: 'flex',
++  flow: 'column',
++  gap: '.75x',
++  width: '30x',
++
++  Label: {
++    preset: 't3 / strong',
++    color: { '': '#text', disabled: '#text-disabled' },
++  },
++  Description: {
++    preset: 't3',
++    color: '#text-soft',
++  },
++  Error: {
++    preset: 't3',
++    color: '#danger-text',
++  },
++});
++
++/** The box that holds the input and the button. */
++export const comboBoxFieldStyles = tastyStatic({
++  display: 'flex',
++  flow: 'row',
++  placeItems: 'center',
++  gap: '.5x',
++  height: { '': '5x', 'size=small': '4x' },
++  padding: '.5x right',
++  radius: { '': '1x', 'size=small': '1r' },
++  border: {
++    '': '1bw #border',
++    hovered: '1bw #border-strong',
++    'focus-within': '1bw #accent',
++    invalid: '1bw #danger',
++    disabled: '1bw #border',
++  },
++  fill: { '': '#field', disabled: '#field-disabled' },
++  outline: {
++    '': '2bw #clear / 0',
++    'focus-within': '2bw #focus / 0',
++    invalid: '2bw #clear / 0',
++    'invalid & focus-within': '2bw #danger-focus / 0',
++    disabled: '2bw #clear / 0',
++  },
++  transition: {
++    '': 'border ease-out, outline ease-out',
++    '@reduced-motion': 'none',
++  },
++});
++
++/** The text input. The field shows its states. */
++export const comboBoxInputStyles = tastyStatic({
++  flexGrow: 1,
++  flexShrink: 1,
++  flexBasis: 0,
++  width: 'min 0',
++  height: '100%',
++  padding: { '': '1.5x left', 'size=small': '1.25x left' },
++  margin: 0,
++  border: 'none',
++  outline: 0,
++  fill: '#clear',
++  preset: 't2',
++  color: { '': '#text', disabled: '#text-disabled' },
++
++  Placeholder: {
++    $: '&::placeholder',
++    color: { '': '#text-soft', disabled: '#text-disabled' },
++  },
++});
++
++/** The button that opens the list, with the chevron. */
++export const comboBoxButtonStyles = tastyStatic({
++  display: 'grid',
++  placeItems: 'center',
++  flexShrink: 0,
++  width: { '': 'fixed 4x', 'size=small': 'fixed 3x' },
++  height: { '': '4x', 'size=small': '3x' },
++  padding: 0,
++  margin: 0,
++  border: 'none',
++  outline: 0,
++  radius: { '': '1r', 'size=small': '.5x' },
++  fill: {
++    '': '#clear',
++    hovered: '#hover',
++    pressed: '#pressed',
++    disabled: '#clear',
++  },
++  transition: { '': 'fill ease-out', '@reduced-motion': 'none' },
++
++  Icon: {
++    display: 'block',
++    color: { '': '#text-soft', disabled: '#text-disabled' },
++    rotate: { '': '0deg', '@parent(open)': '180deg' },
++    transition: { '': 'rotate ease-out', '@reduced-motion': 'none' },
++  },
++});
++
++/** The floating box with the list. It renders in a portal. */
++export const comboBoxPopoverStyles = tastyStatic({
++  display: 'flex',
++  flow: 'column',
++  // React Aria sets `--trigger-width` to the width of the field.
++  width: '$trigger-width',
++  padding: '.5x',
++  border: '1bw #border',
++  radius: { '': '1cr', 'size=small': '1x' },
++  fill: '#popover',
++  shadow: '0 1x 3x 0 #shadow',
++  outline: 0,
++
++  // Where the popover slides from: above its place, or below it when it
++  // opens above the field.
++  '$popover-shift': { '': '-.5x', 'placement=top': '.5x' },
++  '@keyframes': {
++    'popover-enter': {
++      from: { opacity: 0, translate: '0 $popover-shift' },
++    },
++    'popover-exit': {
++      to: { opacity: 0, translate: '0 $popover-shift' },
++    },
++  },
++  animation: {
++    '': 'none',
++    entering: 'popover-enter $transition ease-out',
++    exiting: 'popover-exit $exit-transition ease-in forwards',
++    '@reduced-motion': 'none',
++  },
++
++  ListBox: {
++    display: 'flex',
++    flow: 'column',
++    flexGrow: 1,
++    height: 'min 0',
++    overflow: 'auto',
++    outline: 0,
++  },
++});
++
++/** One row of the list. */
++export const comboBoxOptionStyles = tastyStatic({
++  display: 'flex',
++  flow: 'row',
++  placeItems: 'center',
++  gap: '1x',
++  flexShrink: 0,
++  height: { '': '4x', 'size=small': '3.5x' },
++  padding: '1x left, 1x right',
++  radius: { '': '1r', 'size=small': '.5x' },
++  outline: 0,
++  cursor: { '': 'default', disabled: 'default' },
++  fill: {
++    '': '#clear',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++
++  Check: {
++    display: 'block',
++    flexShrink: 0,
++    color: '#accent',
++    opacity: { '': 0, selected: 1, disabled: 0 },
++  },
++  OptionLabel: {
++    flexGrow: 1,
++    width: 'min 0',
++    textOverflow: 'ellipsis',
++    preset: { '': 't2', selected: 't2 / strong' },
++    color: { '': '#text', disabled: '#text-disabled' },
++  },
++});
++
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /** The root, and its `Label`, `Description` and `Error` sub-elements. Extend `comboBoxStyles`. */
++  styles?: StaticStyle;
++  /** The field. Extend `comboBoxFieldStyles`. */
++  fieldStyles?: StaticStyle;
++  /** The input and its `Placeholder`. Extend `comboBoxInputStyles`. */
++  inputStyles?: StaticStyle;
++  /** The button and its `Icon`. Extend `comboBoxButtonStyles`. */
++  buttonStyles?: StaticStyle;
++  /** The popover and its `ListBox`. Extend `comboBoxPopoverStyles`. */
++  popoverStyles?: StaticStyle;
++  /** Each option, its `Check` and its `OptionLabel`. Extend `comboBoxOptionStyles`. */
++  optionStyles?: StaticStyle;
++  /**
++   * Token values for this ComboBox only, such as
++   * `tastyStatic({ '#accent': '#brand' })`. Set on the root and on the
++   * popover, which renders in a portal.
++   */
++  tokens?: StaticStyle;
++}
++
++function classNames(...names: (string | undefined)[]) {
++  return names.filter(Boolean).join(' ');
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with Tasty at build time.
+  *
+- * Every part carries a `data-part` attribute, and the root and the popover a
+- * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ * Every part carries a `data-part` attribute, and the parts whose size
++ * changes a `data-size` attribute.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  styles = comboBoxStyles,
++  fieldStyles = comboBoxFieldStyles,
++  inputStyles = comboBoxInputStyles,
++  buttonStyles = comboBoxButtonStyles,
++  popoverStyles = comboBoxPopoverStyles,
++  optionStyles = comboBoxOptionStyles,
++  tokens,
++  className,
+   ...props
+ }: ComboBoxProps) {
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(renderProps) =>
++        classNames(
++          styles.className,
++          tokens?.className,
++          typeof className === 'function' ? className(renderProps) : className,
++        )
++      }
++    >
++      <Label data-part="label" data-element="Label">
++        {label}
++      </Label>
++      <Group
++        data-part="field"
++        data-size={size}
++        className={fieldStyles.className}
++      >
++        <Input
++          data-part="input"
++          data-size={size}
++          placeholder={placeholder}
++          className={inputStyles.className}
++        />
++        <Button
++          data-part="button"
++          data-size={size}
++          className={buttonStyles.className}
++        >
++          <ChevronIcon data-part="icon" data-element="Icon" />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          data-element="Description"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError data-part="error" data-element="Error">
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={classNames(popoverStyles.className, tokens?.className)}
++      >
++        <ListBox data-part="listbox" data-element="ListBox">
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              data-size={size}
++              className={optionStyles.className}
++            >
++              <CheckIcon data-part="check" data-element="Check" />
++              <span data-part="option-label" data-element="OptionLabel">
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }
+diff --git a/tasty-zero.config.ts b/tasty-zero.config.ts
+index 5a3591b..3c60771 100644
+--- a/tasty-zero.config.ts
++++ b/tasty-zero.config.ts
+@@ -1,13 +1,36 @@
+ // The app's Tasty config for build time: the Babel plugin in `vite.config.ts`
+ // loads it, and Tasty's tools load it through `setup` in `tasty.config.ts`.
+ import type { TastyZeroConfig } from '@tenphi/tasty/babel-plugin';
+ 
+ import { colorTokens } from './src/tokens.tasty';
+ 
+ export default {
+   states: {
+     '@dark': '@media(prefers-color-scheme: dark)',
+     '@high-contrast': '@media(prefers-contrast: more)',
++    '@reduced-motion': '@media(prefers-reduced-motion: reduce)',
++  },
++  tokens: {
++    ...colorTokens,
++    // Motion: the default duration of every transition, and a shorter one
++    // for leaving.
++    $transition: '150ms',
++    '$exit-transition': '100ms',
++  },
++  presets: {
++    // 14/20, the text of the input and the options.
++    t2: {
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      boldFontWeight: '600',
++    },
++    // 12/16, the label, the description and the error message.
++    t3: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      boldFontWeight: '600',
++    },
+   },
+-  tokens: colorTokens,
+ } satisfies TastyZeroConfig;
+diff --git a/tasty.config.ts b/tasty.config.ts
+index ca32471..e300018 100644
+--- a/tasty.config.ts
++++ b/tasty.config.ts
+@@ -1,13 +1,14 @@
+ // The names the app's Tasty config defines, for the ESLint plugin and the
+ // editor. `setup` is the module that default-exports the config: Tasty's tools
+ // load it.
+ import type { TastyValidationConfig } from '@tenphi/eslint-plugin-tasty';
+ import type { TastyExtensionConfig } from '@tenphi/tasty';
+ 
+ import { colorTokens } from './src/tokens.tasty';
+ 
+ export default {
+   setup: './tasty-zero.config.ts',
+-  tokens: Object.keys(colorTokens),
+-  states: ['@dark', '@high-contrast'],
++  tokens: [...Object.keys(colorTokens), '$transition', '$exit-transition'],
++  presets: ['t2', 't3'],
++  states: ['@dark', '@high-contrast', '@reduced-motion'],
+ } satisfies TastyExtensionConfig & TastyValidationConfig;

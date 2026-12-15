@@ -1,0 +1,82 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..d542aab 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,72 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++// The size container: fills its parent, and its width drives the ComboBox.
++const Container = tasty({
++  as: 'div',
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/** A customized ComboBox: pill field, round button, brand accent. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <ComboBox
++        {...props}
++        tokens={{
++          '#accent': '#brand',
++          '#accent-soft': '#brand-soft',
++          '#focus': '#brand-focus',
++        }}
++        styles={{
++          display: { '': 'flex', '@(w >= 640px)': 'grid' },
++          flow: 'column',
++          gridColumns: { '': 'auto', '@(w >= 640px)': 'auto 40x' },
++          gap: { '': '1r', '@(w >= 640px)': '1r 1.5x' },
++          width: {
++            '': '40x',
++            '@(w < 480px)': '100%',
++            '@(w >= 640px)': 'max-content',
++          },
++        }}
++        labelStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '1' },
++          gridRow: { '': 'auto', '@(w >= 640px)': '1' },
++          placeSelf: { '': 'auto', '@(w >= 640px)': 'center start' },
++        }}
++        fieldStyles={{
++          radius: 'round',
++          border: {
++            '': '2bw solid #border',
++            hovered: '2bw solid #accent',
++            'focus-within': '2bw solid #accent',
++            invalid: '2bw solid #danger',
++            disabled: '2bw solid #border',
++          },
++        }}
++        descriptionStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++        }}
++        errorStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++        }}
++        buttonStyles={{ radius: 'round' }}
++        popoverStyles={{ radius: '1.75x' }}
++        optionStyles={{
++          fill: {
++            '': '#clear',
++            selected: '#accent-soft',
++            'focused | hovered': '#hover',
++            disabled: '#clear',
++          },
++        }}
++        optionLabelStyles={{ preset: 'default' }}
++      />
++    </Container>
++  );
+ }

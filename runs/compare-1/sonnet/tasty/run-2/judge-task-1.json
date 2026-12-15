@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 2,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "e7034672c7f0af4d3226b99f0d5cac7a9847633e",
+  "inputHash": "a58ee22ea26908c453f727a89c0f2e22c7c7465468113a725e4da6a47667ef96",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:35-47 (styles, labelStyles … optionLabelStyles) and forwarding at 275, 280-331",
+      "reason": "Each part is its own tasty() component. The root gets `styles` and the other 12 parts each get their own `*Styles` prop, passed to their `styles`. So a user can restyle every part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:83-89 border state map with `hovered`; fieldStyles passed at :283",
+      "reason": "Default styles use Tasty state maps such as `hovered` and `focus-within`. A user's `fieldStyles={{ border: { hovered: … } }}` is merged into the Field's styles through Tasty, so it changes only that state."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:49 `tokens?: Tokens`; :276 `tokens={tokens}` on Root; :315 on Popover",
+      "reason": "The `tokens` prop sets token values on that one instance's root. It is also passed to the popover, which renders in a portal. Other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:24-50 props interface",
+      "reason": "The only props added are `styles`, the `*Styles` props and `tokens`. There are no look-toggle props; `size` comes from the spec."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:26 omits 'className' | 'style'; all parts built with tasty()",
+      "reason": "All customization goes through Tasty's `styles` and `tokens` APIs. `className` and `style` are removed, and no plain CSS file is added."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:283 `<Field … styles={fieldStyles}>`",
+      "reason": "Tasty merges the user's styles into the component's own styles and generates one class for the result. No `!important` or extra-specific selectors are needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1304954,
+    "turns": 2,
+    "durationMs": 15297
+  },
+  "reviewed": null
+}

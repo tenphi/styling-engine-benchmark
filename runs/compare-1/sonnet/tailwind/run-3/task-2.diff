@@ -1,0 +1,50 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..81eda14 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,42 @@
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++const root = [
++  // Accent tokens (copied to the popover by the ComboBox).
++  '[--color-accent:var(--color-brand)]',
++  '[--color-accent-soft:var(--color-brand-soft)]',
++  '[--color-focus:var(--color-brand-focus)]',
++  // Sizes follow the size container.
++  'w-full @min-[480px]:w-80',
++  '@min-[640px]:grid @min-[640px]:w-full @min-[640px]:grid-cols-[auto_20rem]',
++  '@min-[640px]:justify-start @min-[640px]:gap-x-3',
++].join(' ');
++
++const classNames: NonNullable<ComboBoxProps['classNames']> = {
++  label:
++    '@min-[640px]:col-start-1 @min-[640px]:row-start-1 @min-[640px]:self-center',
++  field:
++    'rounded-full border-2 hover:border-accent group-data-[size=small]/root:rounded-full @min-[640px]:col-start-2 @min-[640px]:row-start-1',
++  button: 'rounded-full group-data-[size=small]/root:rounded-full',
++  description: '@min-[640px]:col-start-2',
++  error: '@min-[640px]:col-start-2',
++  popover: 'rounded-[14px] data-[size=small]:rounded-[14px]',
++  option: [
++    'selected:bg-accent-soft',
++    'focused:bg-hover hover:bg-hover focus:bg-hover',
++    'selected:focused:bg-hover selected:hover:bg-hover selected:focus:bg-hover',
++    'selected:disabled:bg-transparent selected:disabled:hover:bg-transparent selected:disabled:focus:bg-transparent',
++  ].join(' '),
++  'option-label': 'group-data-[selected]/option:font-normal',
++};
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox, laid out by the width of its own container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className="@container w-full">
++      <ComboBox {...props} className={root} classNames={classNames} />
++    </div>
++  );
+ }

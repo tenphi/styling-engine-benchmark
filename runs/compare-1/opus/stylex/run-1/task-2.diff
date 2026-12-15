@@ -1,0 +1,109 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..0a34d4f 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,100 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type {
++  ComboBoxFieldState,
++  ComboBoxOptionState,
++  ComboBoxProps,
++  ComboBoxStyles,
++} from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const WIDE = '@container (min-width: 480px)';
++const WIDER = '@container (min-width: 640px)';
++
++/** The brand colors as the accent colors, for the field and the popover. */
++const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    // From 640px, a grid: the label in the first column, centered on the
++    // field; the field, description and error in the second.
++    alignItems: { [WIDER]: 'center', default: null },
++    columnGap: { [WIDER]: 12, default: null },
++    display: { [WIDER]: 'grid', default: null },
++    gridTemplateColumns: { [WIDER]: 'auto 320px', default: null },
++    rowGap: { [WIDER]: 6, default: null },
++    width: { [WIDE]: 320, [WIDER]: 'fit-content', default: '100%' },
++  },
++  label: {
++    gridColumn: { [WIDER]: '1', default: null },
++    gridRow: { [WIDER]: '1', default: null },
++  },
++  secondColumn: {
++    gridColumn: { [WIDER]: '2', default: null },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++  },
++  fieldHovered: {
++    borderColor: colors.accent,
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  optionSelected: {
++    backgroundColor: colors.accentSoft,
++  },
++  optionLabel: {
++    fontWeight: 400,
++  },
++});
++
++const customStyles: ComboBoxStyles = {
++  root: styles.root,
++  label: styles.label,
++  field: (field: ComboBoxFieldState) => [
++    styles.secondColumn,
++    styles.field,
++    // An invalid or disabled field keeps its own border when hovered.
++    field.isHovered &&
++      !field.isInvalid &&
++      !field.isDisabled &&
++      styles.fieldHovered,
++  ],
++  description: styles.secondColumn,
++  error: styles.secondColumn,
++  button: styles.button,
++  popover: styles.popover,
++  option: (option: ComboBoxOptionState) =>
++    option.isSelected &&
++    !option.isFocused &&
++    !option.isHovered &&
++    !option.isDisabled &&
++    styles.optionSelected,
++  optionLabel: styles.optionLabel,
++};
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a pill-shaped field in the brand colors, laid out
++ * by the width of its container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(styles.container)}>
++      <ComboBox {...props} styles={customStyles} theme={brandTheme} />
++    </div>
++  );
+ }

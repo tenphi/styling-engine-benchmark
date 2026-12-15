@@ -195,6 +195,8 @@ The benchmark can run any model, and a round of three runs per engine compares O
 - It isn't counted: the counted runs are 5 per cell, each in a fresh container. Like the pilots, the round shared a container and left the shell's network on.
 - **A run's `benchmarkDirty` ignores `runs/`.** Before, a run recorded the benchmark as dirty whenever another run's records weren't committed yet: 3 of pilot-5's 4 runs did.
 
+**The checks read `oklab()`.** Chromium computes a color mixed with transparency, such as Tailwind's `shadow-black/16`, as `oklab(0 0 0 / 0.160784)`, which is black at 16%. The color parser in `checks/src/values.ts` read hex, `rgb()`, `color(srgb …)` and `oklch()`, but not `oklab()`, so two Tailwind runs of this round failed the popover's shadow at both sizes with the right shadow. `parseColor()` and `parseShadows()` now read it. Scanning every recorded check result found `oklab()` in only those four results, so no other run changes. `measure.ts` measured those two runs again: each gains the two shadow checks and nothing else. The reference still passes every check, and the unstyled base still passes 50 of 207 in Task 1: it has no shadow.
+
 ### 2026-12-14: a metric for the docs pages read
 
 Harness use gains **docs pages read, in characters** ([5. Harness use](#5-harness-use)). Docs read in characters counts a call's whole output, so a command that prints `SPEC.md` and the component along with a docs page counts all of it. Examples:

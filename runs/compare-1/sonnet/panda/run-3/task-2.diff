@@ -1,0 +1,70 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..1cce8e4 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,59 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const container = css({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const styles: ComboBoxStyles = {
++  root: css.raw({
++    // Re-define the accent tokens for this ComboBox (popover included).
++    '--colors-accent': 'var(--colors-brand)',
++    '--colors-accent-soft': 'var(--colors-brand-soft)',
++    '--colors-focus': 'var(--colors-brand-focus)',
++    width: '100%',
++    '@container (min-width: 480px)': { width: '320px' },
++    '@container (min-width: 640px)': {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      justifyContent: 'start',
++      width: 'fit-content',
++    },
++  }),
++  label: css.raw({
++    '@container (min-width: 640px)': { alignSelf: 'center' },
++  }),
++  field: css.raw({
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    _hovered: { borderColor: 'accent' },
++  }),
++  button: css.raw({ borderRadius: '9999px' }),
++  description: css.raw({
++    '@container (min-width: 640px)': { gridColumn: '2' },
++  }),
++  error: css.raw({
++    '@container (min-width: 640px)': { gridColumn: '2' },
++  }),
++  popover: css.raw({ borderRadius: '14px' }),
++  option: css.raw({
++    '&[data-selected]:not([data-hovered], [data-focused], [data-disabled])': {
++      backgroundColor: 'accent-soft',
++    },
++  }),
++  optionLabel: css.raw({
++    _optionSelected: { fontWeight: '400' },
++  }),
++};
++
++/** The ComboBox, customized through its `styles` prop. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox {...props} styles={styles} />
++    </div>
++  );
+ }

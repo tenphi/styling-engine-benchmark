@@ -1,0 +1,463 @@
+diff --git a/panda.config.ts b/panda.config.ts
+index 1803ad2..280a6f4 100644
+--- a/panda.config.ts
++++ b/panda.config.ts
+@@ -1,31 +1,73 @@
+ import { defineConfig } from '@pandacss/dev';
+ 
+ import { colors, conditions } from './tokens';
+ 
+ export default defineConfig({
+   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
+   // Whether to use css reset
+   preflight: true,
+ 
+   // Where to look for your css declarations
+   include: ['./src/**/*.{js,jsx,ts,tsx}'],
+ 
+   // Files to exclude
+   exclude: [],
+ 
+   // Generates JSX utilities with options of React, Preact, Solid, Vue
+   jsxFramework: 'react',
+ 
+   // The output directory for your css system
+   outdir: 'styled-system',
+ 
+   conditions: {
+-    extend: conditions,
++    extend: {
++      ...conditions,
++      // Interaction states, read from the data attributes React Aria sets.
++      // Each weaker state excludes the stronger ones, so states never fight
++      // over the same property: disabled > invalid > focused > hovered.
++      hovered:
++        '&[data-hovered]:not([data-disabled], [data-invalid], [data-focus-within], [data-pressed])',
++      pressing: '&[data-pressed]:not([data-disabled])',
++      focusInside: '&[data-focus-within]:not([data-disabled], [data-invalid])',
++      isInvalid: '&[data-invalid]:not([data-disabled])',
++      invalidFocusInside:
++        '&[data-invalid][data-focus-within]:not([data-disabled])',
++      focused: '&[data-focused]:not([data-disabled])',
++      // State of an ancestor part, for the parts inside it.
++      rootOpen: '[data-part=root][data-open] &',
++      rootDisabled: '[data-part=root][data-disabled] &',
++      optionDisabled: '[data-part=option][data-disabled] &',
++      optionSelected: '[data-part=option][data-selected] &',
++      optionSelectedEnabled:
++        '[data-part=option][data-selected]:not([data-disabled]) &',
++      // Popover animation states.
++      entering: '&[data-entering]',
++      exiting: '&[data-exiting]',
++      placementTop: '&[data-placement=top]',
++    },
+   },
+ 
+   theme: {
+     extend: {
++      keyframes: {
++        comboBoxIn: {
++          from: { opacity: '0', transform: 'translateY(-4px)' },
++          to: { opacity: '1', transform: 'translateY(0)' },
++        },
++        comboBoxOut: {
++          from: { opacity: '1', transform: 'translateY(0)' },
++          to: { opacity: '0', transform: 'translateY(-4px)' },
++        },
++        comboBoxInTop: {
++          from: { opacity: '0', transform: 'translateY(4px)' },
++          to: { opacity: '1', transform: 'translateY(0)' },
++        },
++        comboBoxOutTop: {
++          from: { opacity: '1', transform: 'translateY(0)' },
++          to: { opacity: '0', transform: 'translateY(4px)' },
++        },
++      },
+       semanticTokens: { colors },
+     },
+   },
+ });
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..bf3ea50 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,364 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { css, cx, sva } from '../styled-system/css';
++import type { SystemStyleObject } from '../styled-system/types';
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  styles?: ComboBoxStyles;
+ }
+ 
++const SLOTS = [
++  'root',
++  'label',
++  'field',
++  'input',
++  'button',
++  'icon',
++  'description',
++  'error',
++  'popover',
++  'listbox',
++  'option',
++  'check',
++  'optionLabel',
++] as const;
++
++type Slot = (typeof SLOTS)[number];
++
++/** Panda style objects for the root and for every part, by name. */
++export type ComboBoxStyles = Partial<Record<Slot, SystemStyleObject>>;
++
++const comboBox = sva({
++  slots: SLOTS,
++  base: {
++    root: {
++      display: 'flex',
++      flexDirection: 'column',
++      gap: '6px',
++      width: '240px',
++    },
++    label: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '600',
++      color: 'text',
++      _rootDisabled: { color: 'text-disabled' },
++    },
++    field: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '4px',
++      paddingInlineEnd: '4px',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      backgroundColor: 'field',
++      outlineWidth: '2px',
++      outlineStyle: 'solid',
++      outlineColor: 'transparent',
++      outlineOffset: '0px',
++      transitionProperty: 'border-color, outline-color',
++      transitionDuration: '150ms',
++      transitionTimingFunction: 'ease-out',
++      _motionReduce: { transitionProperty: 'none' },
++      _hovered: { borderColor: 'border-strong' },
++      // Exclusive with `_hovered` (see the conditions in panda.config.ts).
++      // eslint-disable-next-line @pandacss/extraction-diagnostics
++      _focusInside: { borderColor: 'accent', outlineColor: 'focus' },
++      _isInvalid: { borderColor: 'danger' },
++      _invalidFocusInside: {
++        borderColor: 'danger',
++        outlineColor: 'danger-focus',
++      },
++      _disabled: { borderColor: 'border', backgroundColor: 'field-disabled' },
++    },
++    input: {
++      flex: '1',
++      minWidth: '0',
++      height: '100%',
++      padding: '0',
++      border: 'none',
++      outline: 'none',
++      backgroundColor: 'transparent',
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      _placeholder: { color: 'text-soft' },
++      _disabled: {
++        color: 'text-disabled',
++        _placeholder: { color: 'text-disabled' },
++      },
++    },
++    button: {
++      display: 'flex',
++      alignItems: 'center',
++      justifyContent: 'center',
++      flexShrink: '0',
++      padding: '0',
++      border: 'none',
++      outline: 'none',
++      cursor: 'pointer',
++      backgroundColor: 'transparent',
++      transitionProperty: 'background-color',
++      transitionDuration: '150ms',
++      transitionTimingFunction: 'ease-out',
++      _motionReduce: { transitionProperty: 'none' },
++      _hovered: { backgroundColor: 'hover' },
++      _pressing: { backgroundColor: 'pressed' },
++      _disabled: { cursor: 'default' },
++    },
++    icon: {
++      color: 'text-soft',
++      transitionProperty: 'transform',
++      transitionDuration: '150ms',
++      transitionTimingFunction: 'ease-out',
++      _motionReduce: { transitionProperty: 'none' },
++      _rootOpen: { transform: 'rotate(180deg)' },
++      _rootDisabled: { color: 'text-disabled' },
++    },
++    description: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'text-soft',
++    },
++    error: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'danger-text',
++    },
++    popover: {
++      display: 'flex',
++      flexDirection: 'column',
++      width: 'var(--trigger-width)',
++      padding: '4px',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      backgroundColor: 'popover',
++      boxShadow: '0 8px 24px 0 {colors.shadow}',
++      _entering: {
++        animationName: 'comboBoxIn',
++        animationDuration: '150ms',
++        animationTimingFunction: 'ease-out',
++        _placementTop: { animationName: 'comboBoxInTop' },
++        _motionReduce: { animationName: 'none' },
++      },
++      _exiting: {
++        animationName: 'comboBoxOut',
++        animationDuration: '100ms',
++        animationTimingFunction: 'ease-in',
++        animationFillMode: 'forwards',
++        _placementTop: { animationName: 'comboBoxOutTop' },
++        _motionReduce: { animationName: 'none' },
++      },
++    },
++    listbox: {
++      flex: '1',
++      minHeight: '0',
++      overflow: 'auto',
++      outline: 'none',
++    },
++    option: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '8px',
++      paddingInline: '8px',
++      cursor: 'default',
++      outline: 'none',
++      backgroundColor: 'transparent',
++      _hovered: { backgroundColor: 'hover' },
++      // Same color as `_hovered`, so their order doesn't matter.
++      // eslint-disable-next-line @pandacss/extraction-diagnostics
++      _focused: { backgroundColor: 'hover' },
++    },
++    check: {
++      flexShrink: '0',
++      visibility: 'hidden',
++      color: 'accent',
++      _optionSelectedEnabled: { visibility: 'visible' },
++    },
++    optionLabel: {
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      _optionSelected: { fontWeight: '600' },
++      _optionDisabled: { color: 'text-disabled' },
++    },
++  },
++  variants: {
++    size: {
++      medium: {
++        field: {
++          height: '40px',
++          borderRadius: '8px',
++          paddingInlineStart: '12px',
++        },
++        button: { width: '32px', height: '32px', borderRadius: '6px' },
++        popover: { borderRadius: '10px' },
++        option: { height: '32px', borderRadius: '6px' },
++      },
++      small: {
++        field: {
++          height: '32px',
++          borderRadius: '6px',
++          paddingInlineStart: '10px',
++        },
++        button: { width: '24px', height: '24px', borderRadius: '4px' },
++        popover: { borderRadius: '8px' },
++        option: { height: '28px', borderRadius: '4px' },
++      },
++    },
++  },
++  defaultVariants: { size: 'medium' },
++});
++
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * Custom properties (`--colors-accent` and so on) set in `styles.root` also
++ * apply to the popover, which renders in a portal outside the root.
++ */
++function pickCustomProperties(style: SystemStyleObject | undefined) {
++  const picked: Record<string, unknown> = {};
++  for (const [key, value] of Object.entries(style ?? {})) {
++    if (key.startsWith('--')) {
++      picked[key] = value;
++    } else if (value && typeof value === 'object') {
++      const nested = pickCustomProperties(value as SystemStyleObject);
++      if (Object.keys(nested).length > 0) picked[key] = nested;
++    }
++  }
++  return picked as SystemStyleObject;
++}
++
++/**
++ * A ComboBox built on React Aria Components, styled with Panda CSS.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+- * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ * `data-size` attribute.
++ *
++ * Customize it with `styles`: Panda style objects (`css.raw({ ... })`) for the
++ * root and for every part, merged over the defaults. Conditions work as usual,
++ * so one state can be changed (`_hovered: { borderColor: 'brand' }`). Custom
++ * properties in `styles.root` (`'--colors-accent': ...`) re-define a color
++ * token for this ComboBox only, popover included.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  styles,
++  className,
+   ...props
+ }: ComboBoxProps) {
++  // `styles` comes from the user's own `css.raw()` calls, which Panda extracts
++  // where they are written. Merging them here is meant to be done at runtime.
++  /* eslint-disable @pandacss/no-dynamic-styling */
++  const slots = comboBox.raw({ size });
++  const cls = (slot: Slot) => css(slots[slot], styles?.[slot]);
++  const rootClass = cls('root');
++  const popoverClass = css(
++    slots.popover,
++    pickCustomProperties(styles?.root),
++    styles?.popover,
++  );
++  /* eslint-enable @pandacss/no-dynamic-styling */
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(renderProps) =>
++        cx(
++          rootClass,
++          typeof className === 'function' ? className(renderProps) : className,
++        )
++      }
++    >
++      <Label data-part="label" className={cls('label')}>
++        {label}
++      </Label>
++      <Group data-part="field" className={cls('field')}>
++        <Input
++          data-part="input"
++          className={cls('input')}
++          placeholder={placeholder}
++        />
++        <Button data-part="button" className={cls('button')}>
++          <ChevronIcon data-part="icon" className={cls('icon')} />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={cls('description')}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError data-part="error" className={cls('error')}>
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        className={popoverClass}
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++      >
++        <ListBox data-part="listbox" className={cls('listbox')}>
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={cls('option')}
++            >
++              <CheckIcon data-part="check" className={cls('check')} />
++              <span data-part="option-label" className={cls('optionLabel')}>
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

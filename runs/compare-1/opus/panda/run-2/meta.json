@@ -1,0 +1,32 @@
+{
+  "engine": "panda",
+  "run": 2,
+  "label": "compare-1",
+  "model": "opus",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "822f314e0545eb46569b5d0a4cbbc8e647706e17",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-1-opus-panda-2/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T12:35:35.044Z",
+      "durationMs": 229391,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "05b8bc3fd86fc3e6c6d4c1937332ebb22cdbc997"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T12:39:24.440Z",
+      "durationMs": 65891,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "478cbd7444e923ea72ce98af41f7661e02db11fc"
+    }
+  ]
+}

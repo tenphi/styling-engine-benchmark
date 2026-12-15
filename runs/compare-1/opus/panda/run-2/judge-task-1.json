@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 2,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "9f0fda80382d828afd52ceebd8e434a1f4d13706",
+  "inputHash": "076f6f31726e85af747a9747d8cba207850181e0c72c6b60532bfc88399c434f",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:43 `classNames?: Partial<Record<ComboBoxSlot, string>>` and :67 `cx(classes[name], classNames[name])` applied to every part, plus className on root (:75-80)",
+      "reason": "Every data-part (all 13 slots) gets a recipe class merged with a user-supplied class per slot, and the recipe can also be extended via theme.extend.slotRecipes in the config."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/recipes/combo-box.ts:65 field hover selector; summary example `classNames={{ field: css({ '&[data-hovered]': { borderColor: 'brand' } }) }}`",
+      "reason": "States are React Aria data attributes on the slot elements, so a css() class with '&[data-hovered]' passed via classNames.field restyles the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:40-41 'to change a color token for one ComboBox, set it on both `root` and `popover`'; recipe uses token names like `borderColor: 'accent'`",
+      "reason": "Recipe styles resolve to var(--colors-*), so css({'--colors-accent': ...}) on one instance's root and popover classNames overrides values locally without affecting others."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/recipes/combo-box.ts:199-216 only `size` variant; ComboBoxProps adds only `classNames`",
+      "reason": "No boolean or variant props exist only for looks; size is the spec's own and classNames is a general hook."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "panda.config.ts:44-46 `slotRecipes: { comboBox: comboBoxRecipe }`; src/ComboBox.tsx:65-66 `comboBox.splitVariantProps`/`comboBox(variants)`",
+      "reason": "Styling and customization go through a Panda slot recipe, config extension and css(); no inline style or separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:38-39 'they land in Panda's `utilities` layer, so they win over the recipe'",
+      "reason": "css() classes sit in the utilities cascade layer, which outranks the recipes layer regardless of specificity, so no !important or boosted selectors are needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1380754,
+    "turns": 2,
+    "durationMs": 15063
+  },
+  "reviewed": null
+}

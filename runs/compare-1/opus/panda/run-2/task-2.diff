@@ -1,0 +1,71 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..91c6cc2 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,63 @@
++import { css } from '../styled-system/css';
++import { cq } from '../styled-system/patterns';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * Point the accent tokens at the brand tokens. The popover is rendered in a
++ * portal, so this goes on both the root and the popover.
++ */
++const brandAccent = {
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++} as const;
++
++const wide = '@container (min-width: 640px)';
++
++const classNames = {
++  root: css(brandAccent, {
++    width: '100%',
++    '@container (480px <= width < 640px)': { width: '320px' },
++    [wide]: {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      rowGap: '6px',
++      width: 'fit-content',
++    },
++  }),
++  label: css({
++    [wide]: { gridColumn: '1', gridRow: '1', alignSelf: 'center' },
++  }),
++  field: css({
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    '&[data-hovered]:not([data-disabled], [data-invalid])': {
++      borderColor: 'accent',
++    },
++    [wide]: { gridColumn: '2', gridRow: '1' },
++  }),
++  button: css({ borderRadius: '50%' }),
++  description: css({ [wide]: { gridColumn: '2' } }),
++  error: css({ [wide]: { gridColumn: '2' } }),
++  popover: css(brandAccent, { borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-focused], [data-hovered], [data-disabled])': {
++      background: 'accent-soft',
++    },
++  }),
++  optionLabel: css({ fontWeight: '400' }),
++};
++
++/**
++ * The customized ComboBox: a pill field in the brand colors, laid out by the
++ * width of its container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={cq({ width: '100%' })}>
++      <ComboBox {...props} classNames={classNames} />
++    </div>
++  );
+ }

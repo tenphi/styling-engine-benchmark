@@ -1,0 +1,365 @@
+{
+  "engine": "tasty-zero",
+  "run": 2,
+  "label": "compare-1/opus",
+  "measuredAt": "2026-12-15T12:35:14.434Z",
+  "benchmarkCommit": "045a7469767485cbaa9d4acb616c339fcab3df4c",
+  "baseline": {
+    "build": true,
+    "typecheck": true,
+    "lint": true
+  },
+  "tasks": {
+    "1": {
+      "timedOut": false,
+      "wallMs": 317499,
+      "conformance": {
+        "score": 100,
+        "passed": 207,
+        "total": 207,
+        "regressions": null
+      },
+      "codeSize": {
+        "code": 6066,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/ComboBox.tsx",
+            "status": "M",
+            "before": 1542,
+            "after": 7088,
+            "delta": 5546,
+            "kind": "code"
+          },
+          {
+            "path": "tasty-zero.config.ts",
+            "status": "M",
+            "before": 397,
+            "after": 841,
+            "delta": 444,
+            "kind": "code"
+          },
+          {
+            "path": "tasty.config.ts",
+            "status": "M",
+            "before": 465,
+            "after": 541,
+            "delta": 76,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 17415,
+          "gzip": 3008
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 3789,
+          "gzip": 1025,
+          "declarations": 83,
+          "blocks": 15
+        },
+        "bytes": 13032,
+        "gzip": 1805,
+        "rules": 86,
+        "selectors": 87,
+        "declarations": 206,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,3,1",
+        "unused": 0,
+        "blocks": 0,
+        "conflicts": 0
+      },
+      "cssChange": {
+        "bytes": 13032,
+        "gzip": 1805,
+        "rules": 86,
+        "selectors": 87,
+        "declarations": 206,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 0,
+        "blocks": 0,
+        "conflicts": 0,
+        "globalBytes": 3789
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 23,
+        "toolCalls": 35,
+        "toolErrors": 2,
+        "byTool": {
+          "Bash": 30,
+          "Write": 3,
+          "Read": 2
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [
+          ".harnesspm/docs/tasty/llms.txt",
+          ".harnesspm/docs/tasty",
+          ".harnesspm/docs/tasty/tasty-static-setup.md",
+          ".harnesspm/docs/tasty/methodology.md",
+          ".harnesspm/docs/tasty/styles.md",
+          ".harnesspm/docs/tasty/typography.md",
+          ".harnesspm/docs/tasty/configuration.md",
+          ".harnesspm/docs/tasty/",
+          ".harnesspm/docs/tasty/ai-agents.md",
+          ".harnesspm/docs/tasty/tasty-static.md"
+        ],
+        "docsReadChars": 64079,
+        "docsPageChars": 48574,
+        "docsPages": {
+          ".harnesspm/docs/tasty/styles.md": 14247,
+          ".harnesspm/docs/tasty/ai-agents.md": 8334,
+          ".harnesspm/docs/tasty/tasty-static-setup.md": 5972,
+          ".harnesspm/docs/tasty/tasty-static.md": 5958,
+          ".harnesspm/docs/tasty/methodology.md": 5692,
+          ".harnesspm/docs/tasty/llms.txt": 3338,
+          ".harnesspm/docs/tasty/typography.md": 2624,
+          ".harnesspm/docs/tasty/configuration.md": 1715,
+          ".harnesspm/docs/tasty/dsl.md": 415,
+          ".harnesspm/docs/tasty/react-api.md": 279
+        },
+        "docsSearches": 8,
+        "skillFilesRead": [],
+        "screenshotsViewed": 2,
+        "commands": {
+          "build": 3,
+          "typecheck": 4,
+          "lint": 7,
+          "format": 1,
+          "screenshot": 3
+        },
+        "hookEvents": 4,
+        "cliRuns": {
+          "tasty:scripts/styles": 2,
+          "tasty:scripts/config": 1,
+          "tasty:scripts/config-sync": 1,
+          "tasty-lint:scripts/check": 1
+        },
+        "cliHelp": 3,
+        "hookRuns": 3,
+        "hookReports": 1
+      },
+      "cost": {
+        "ok": true,
+        "usd": 1.9276392,
+        "turns": 37,
+        "durationMs": 316828,
+        "apiMs": 283538,
+        "usage": {
+          "input_tokens": 67,
+          "cache_creation_input_tokens": 106894,
+          "cache_read_input_tokens": 2622496,
+          "output_tokens": 27386,
+          "output_tokens_details": {
+            "thinking_tokens": 13886
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 106894,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 1242,
+              "cache_read_input_tokens": 118948,
+              "cache_creation_input_tokens": 212,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 212
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    },
+    "2": {
+      "timedOut": false,
+      "wallMs": 80793,
+      "conformance": {
+        "score": 100,
+        "passed": 61,
+        "total": 61,
+        "regressions": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "codeSize": {
+        "code": 1864,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/CustomizedDemo.tsx",
+            "status": "M",
+            "before": 227,
+            "after": 2091,
+            "delta": 1864,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 25487,
+          "gzip": 3630
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 4021,
+          "gzip": 1046,
+          "declarations": 83,
+          "blocks": 18
+        },
+        "bytes": 20872,
+        "gzip": 2403,
+        "rules": 138,
+        "selectors": 140,
+        "declarations": 329,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,3,1",
+        "unused": 7,
+        "blocks": 0,
+        "conflicts": 0
+      },
+      "cssChange": {
+        "bytes": 7840,
+        "gzip": 598,
+        "rules": 52,
+        "selectors": 53,
+        "declarations": 123,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 7,
+        "blocks": 0,
+        "conflicts": 0,
+        "globalBytes": 232
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 24,
+        "toolCalls": 11,
+        "toolErrors": 0,
+        "byTool": {
+          "Bash": 7,
+          "Write": 1,
+          "Edit": 1,
+          "Read": 2
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [
+          ".harnesspm/docs/tasty/llms.txt",
+          ".harnesspm/docs/tasty/ai-agents.md",
+          ".harnesspm/docs/tasty/dsl.md",
+          ".harnesspm/docs/tasty/styles.md",
+          ".harnesspm/docs/tasty/tasty-static.md"
+        ],
+        "docsReadChars": 28991,
+        "docsPageChars": 25130,
+        "docsPages": {
+          ".harnesspm/docs/tasty/ai-agents.md": 8065,
+          ".harnesspm/docs/tasty/dsl.md": 5651,
+          ".harnesspm/docs/tasty/styles.md": 4706,
+          ".harnesspm/docs/tasty/tasty-static.md": 3370,
+          ".harnesspm/docs/tasty/llms.txt": 3338
+        },
+        "docsSearches": 3,
+        "skillFilesRead": [],
+        "screenshotsViewed": 2,
+        "commands": {
+          "build": 2,
+          "typecheck": 2,
+          "lint": 3,
+          "format": 0,
+          "screenshot": 1
+        },
+        "hookEvents": 4,
+        "cliRuns": {},
+        "cliHelp": 2,
+        "hookRuns": 2,
+        "hookReports": 1
+      },
+      "cost": {
+        "ok": true,
+        "usd": 0.5912315999999999,
+        "turns": 13,
+        "durationMs": 80418,
+        "apiMs": 67147,
+        "usage": {
+          "input_tokens": 22,
+          "cache_creation_input_tokens": 47896,
+          "cache_read_input_tokens": 416478,
+          "output_tokens": 6234,
+          "output_tokens_details": {
+            "thinking_tokens": 2628
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 47896,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 4,
+              "output_tokens": 794,
+              "cache_read_input_tokens": 58268,
+              "cache_creation_input_tokens": 3752,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3752
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..f2f3961 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,96 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The outermost element: fills its parent's width and is the size container
++ * the customized ComboBox's layout follows.
++ */
++const Container = tasty({
++  styles: {
++    display: 'block',
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/**
++ * The customized ComboBox: a pill field and a round button, brand accent
++ * colors, a 14px popover radius and a tinted selected option.
++ *
++ * Its width and layout follow the container's width:
++ * - < 480px: as wide as the container;
++ * - >= 480px: 320px wide;
++ * - >= 640px: the label sits left of the 320px field, 12px from it.
++ */
++const CustomizedComboBox = tasty(ComboBox, {
++  tokens: {
++    '#accent': '#brand',
++    '#accent-soft': '#brand-soft',
++    '#focus': '#brand-focus',
++  },
++  styles: {
++    display: 'grid',
++    // On a grid, `flow` is `grid-auto-flow`: place the parts in rows.
++    flow: 'row',
++    gridColumns: { '': '1fr', '@(w >= 640px)': 'max-content 40x' },
++    gap: { '': '.75x', '@(w >= 640px)': '.75x 1.5x' },
++    width: {
++      '': '100%',
++      '@(w >= 480px)': '40x',
++      '@(w >= 640px)': 'max-content',
++    },
++
++    Label: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '1' },
++      alignSelf: { '': 'auto', '@(w >= 640px)': 'center' },
++    },
++    Description: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    },
++    Error: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    },
++  },
++  fieldStyles: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    radius: 'round',
++    border: {
++      '': '2bw #border',
++      hovered: '2bw #accent',
++      'focus-within': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++  buttonStyles: {
++    radius: 'round',
++  },
++  popoverStyles: {
++    radius: '1.75x',
++  },
++  optionStyles: {
++    fill: {
++      '': '#clear',
++      selected: '#accent-soft',
++      'focused | hovered': '#hover',
++      disabled: '#clear',
++    },
++
++    Label: {
++      preset: 't2',
++    },
++  },
++});
++
++/**
++ * The customized ComboBox of Task 2, inside its size container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container data-part="container">
++      <CustomizedComboBox {...props} />
++    </Container>
++  );
+ }

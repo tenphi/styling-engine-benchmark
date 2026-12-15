@@ -164,6 +164,21 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 
 ## Changes
 
+### 2026-12-15: each run in its own sandbox; compare-2 on Tasty 3.24.2
+
+**Why.** compare-1 ran up to three agents at once in one container. An agent's shell could reach the network, see the other runs' folders under `/tmp/bench`, and see the benchmark repository (checks, other runs' records) under `/home/user`. Nothing showed an agent used that, but nothing stopped it either.
+
+**The sandbox** (`scripts/sandbox/`, set up by `run-agent.ts` for every run):
+
+- Claude Code starts in its own mount and PID namespace (`unshare`). `/home/user`, `/root`, `/tmp` and `/run` are empty there, except for this run's own folder. It sees only its own processes.
+- Every Bash command runs through `CLAUDE_CODE_SHELL_PREFIX` in a network namespace with only loopback, with no capabilities and no new privileges, so it can't leave the sandbox. Claude Code itself keeps the network, to reach the API.
+- Local servers work across commands (loopback), and the fixture's tools (lint, typecheck, build, screenshots, the harness tools) run offline, since everything is installed when the project is assembled.
+- The agent's web tools stay off, as before.
+
+**One agent at a time.** `runs/compare-2/run.sh` runs the agents one after another. Each finished run is measured and judged in a second queue while the next agent works, so a run's duration is not inflated by other agents.
+
+**Tasty 3.24.2.** Tasty's composition page now teaches with a menu button instead of a combo box (tenphi/tasty#532): the old example was the benchmark's own component, so it could hand an agent the answer's structure. Both Tasty fixtures move to 3.24.2; the other engines are unchanged. compare-2 repeats compare-1 (5 stands × Opus and Sonnet × 3 runs) to see what removing the example and isolating the runs change.
+
 ### 2026-12-15: a second model, and a comparison round on Tasty 3.24.0
 
 The benchmark can run any model, and a round of three runs per engine compares Opus 5.5 with Sonnet 5.5, ahead of the counted runs.

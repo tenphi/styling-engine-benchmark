@@ -25,6 +25,8 @@
 import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
 import {
+  chmodSync,
+  copyFileSync,
   createWriteStream,
   existsSync,
   mkdirSync,
@@ -153,6 +155,56 @@ function servedModel(file: string): string | null {
   return null;
 }
 
+// Each run gets its own sandbox (see METHODOLOGY.md → Changes): a mount and
+// PID namespace where only this run's folder is visible under /home, /root,
+// /tmp and /run, and Bash commands that run with no network and no
+// capabilities. Claude Code itself keeps the network to reach the API.
+const sandbox = join(base, 'sandbox');
+const netns = join(sandbox, 'netns');
+
+function sandboxUp(): void {
+  mkdirSync(sandbox, { recursive: true });
+  copyFileSync(
+    join(ROOT, 'scripts', 'sandbox', 'no-network.sh'),
+    join(sandbox, 'no-network.sh'),
+  );
+  chmodSync(join(sandbox, 'no-network.sh'), 0o755);
+  const ca = process.env.NODE_EXTRA_CA_CERTS;
+  if (ca && existsSync(ca)) copyFileSync(ca, join(sandbox, 'ca.crt'));
+  execFileSync('sh', [
+    join(ROOT, 'scripts', 'sandbox', 'netns.sh'),
+    'up',
+    netns,
+  ]);
+}
+
+function sandboxDown(): void {
+  execFileSync('sh', [
+    join(ROOT, 'scripts', 'sandbox', 'netns.sh'),
+    'down',
+    netns,
+  ]);
+}
+
+function sandboxEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = {
+    ...claudeEnv(home),
+    CLAUDE_CODE_SHELL_PREFIX: join(sandbox, 'no-network.sh'),
+    BENCH_NETNS: netns,
+  };
+  if (existsSync(join(sandbox, 'ca.crt'))) {
+    for (const key of [
+      'NODE_EXTRA_CA_CERTS',
+      'SSL_CERT_FILE',
+      'REQUESTS_CA_BUNDLE',
+      'GIT_SSL_CAINFO',
+      'CURL_CA_BUNDLE',
+    ])
+      env[key] = join(sandbox, 'ca.crt');
+  }
+  return env;
+}
+
 async function runTask(task: number): Promise<TaskRecord> {
   const eventsBefore = eventLines().length;
   const template = readFileSync(join(ROOT, 'spec', `TASK-${task}.md`), 'utf8');
@@ -170,8 +222,19 @@ async function runTask(task: number): Promise<TaskRecord> {
   const stderr = createWriteStream(join(records, `task-${task}.stderr.log`));
   const startedAt = new Date();
   const child = spawn(
-    'claude',
+    'unshare',
     [
+      '--mount',
+      '--propagation',
+      'private',
+      '--pid',
+      '--fork',
+      '--mount-proc',
+      '--',
+      'sh',
+      join(ROOT, 'scripts', 'sandbox', 'enter.sh'),
+      base,
+      'claude',
       '-p',
       prompt,
       '--model',
@@ -185,7 +248,7 @@ async function runTask(task: number): Promise<TaskRecord> {
       'WebFetch',
       'WebSearch',
     ],
-    { cwd: project, env: claudeEnv(home), stdio: ['ignore', 'pipe', 'pipe'] },
+    { cwd: project, env: sandboxEnv(), stdio: ['ignore', 'pipe', 'pipe'] },
   );
   child.stdout.pipe(transcript);
   child.stderr.pipe(stderr);
@@ -258,6 +321,7 @@ if (tasks.includes(1)) {
   ).tasks.filter((record) => !tasks.includes(record.task));
 }
 
+sandboxUp();
 for (const task of tasks) {
   console.log(`[${name}] task ${task}: running`);
   const record = await runTask(task);
@@ -270,4 +334,5 @@ for (const task of tasks) {
     `[${name}] task ${task}: exit ${record.exitCode}${record.timedOut ? ' (timed out)' : ''}, ${Math.round(record.durationMs / 60000)} min`,
   );
 }
+sandboxDown();
 writeFileSync(join(records, 'meta.json'), `${JSON.stringify(meta, null, 2)}\n`);

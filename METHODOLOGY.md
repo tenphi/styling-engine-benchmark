@@ -32,8 +32,8 @@ Each engine gets one project in `fixtures/<engine>/`: the base fixture set up th
 
 | Engine       | Version                   | Variant                                                                                                                                                  |
 | ------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tasty        | `@tenphi/tasty` 3.23.1    | Runtime: styles injected in the browser                                                                                                                  |
-| Tasty        | `@tenphi/tasty` 3.23.1    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
+| Tasty        | `@tenphi/tasty` 3.24.2    | Runtime: styles injected in the browser                                                                                                                  |
+| Tasty        | `@tenphi/tasty` 3.24.2    | Zero-runtime: `tastyStatic` and the Babel plugin, CSS extracted at build time. Vite runs the plugin through `@rolldown/plugin-babel` 0.3.2 and Babel 8.1 |
 | Tailwind CSS | `tailwindcss` 4.3.5       | `@tailwindcss/vite`                                                                                                                                      |
 | Panda CSS    | `@pandacss/dev` 2.7.0     | PostCSS, `styled-system` generated at build time                                                                                                         |
 | StyleX       | `@stylexjs/stylex` 0.19.2 | `@stylexjs/unplugin` for Vite                                                                                                                            |
@@ -46,7 +46,7 @@ Every run uses every harness its engine ships. Nothing is turned off to measure 
 
 | Engine       | Rules and docs                                                                                                                                                   | Tools and hooks                                                                                                                              | Lint                                                                | Companion packages                                                  |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Tasty        | harnesspm 0.24.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.23.1                                | —                                                                   |
+| Tasty        | harnesspm 0.24.0: the rules of Tasty, its ESLint plugin and harnesspm in `AGENTS.md`, their docs copied into `.harnesspm/docs/`, and harnesspm's three skills    | Tasty's CLI: `tasty:config`, `tasty:styles`, `tasty:config-sync`, `tasty-lint:check`; the lint-on-edit hook of `@tenphi/eslint-plugin-tasty` | `@tenphi/eslint-plugin-tasty` 1.24.0                                | —                                                                   |
 | Tailwind CSS | The official docs, all 198 pages saved as Markdown: Tailwind publishes no `llms.txt`                                                                             | `prettier-plugin-tailwindcss` 0.8.1                                                                                                          | `eslint-plugin-better-tailwindcss` 4.12.0                           | `tailwindcss-react-aria-components` 2.2.0, `clsx`, `tailwind-merge` |
 | Panda CSS    | The official `llms-full.txt`, and the three official skills (`panda-css`, `panda-css-theming`, `panda-css-migrate`) with the `AGENTS.md` line the docs recommend | `@pandacss/mcp` 2.7.0, through the project's `.mcp.json`                                                                                     | `@pandacss/eslint-plugin` 2.7.0                                     | —                                                                   |
 | StyleX       | The official `llms-full.txt` and the two agent guides (`stylex-installation.md`, `stylex-authoring.md`)                                                          | —                                                                                                                                            | `@stylexjs/eslint-plugin` 0.19.2, the rules its install guide lists | —                                                                   |
@@ -163,6 +163,19 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-15: the results are published from compare-2
+
+The maintainer chose to publish the results now, from the compare-2 round ([`RESULTS.md`](RESULTS.md)), instead of waiting for the counted runs this file describes. What differs from the plan above:
+
+- **3 runs per engine and model, not 5.** The report shows each median with its range, and the results call no difference significant.
+- **Two models.** Opus 5.5, as planned, and Sonnet 5.5, which the comparison rounds added.
+- **A sandbox per run, not a fresh container** (see the entry below). One container ran all 30 runs, one agent at a time.
+- **No expert reference ports yet.** No engine has an expert line; the plain-CSS reference shows the checks can be passed in full.
+- **The judge's verdicts are not reviewed yet.** The customization flags are the judge's alone.
+- **The engines' maintainers have not reviewed the setups.**
+
+Everything else holds: the same spec, prompts, checks, metrics and fixtures as the comparison rounds, and every run's records published. The engine tables above now name the versions compare-2 ran.
 
 ### 2026-12-15: each run in its own sandbox; compare-2 on Tasty 3.24.2
 

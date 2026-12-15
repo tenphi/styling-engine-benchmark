@@ -1,0 +1,76 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..eaba5ca 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,65 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++// The accent tokens become the brand tokens. The popover renders in a portal,
++// outside the root, so it gets the same override.
++const brandTokens = {
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++} as const;
++
++const wide = '@container (min-width: 480px)';
++const wider = '@container (min-width: 640px)';
++
++const container = css({ width: '100%', containerType: 'inline-size' });
++
++const classNames = {
++  root: css({
++    ...brandTokens,
++    width: '100%',
++    [wide]: { width: '320px' },
++    [wider]: {
++      display: 'grid',
++      width: 'fit-content',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      alignItems: 'center',
++    },
++  }),
++  label: css({
++    [wider]: { gridColumn: '1', gridRow: '1' },
++  }),
++  field: css({
++    borderWidth: '2px',
++    rounded: 'full',
++    '&[data-hovered]:not([data-disabled], [data-invalid], [data-focus-within])':
++      { borderColor: 'accent' },
++    [wider]: { gridColumn: '2', gridRow: '1' },
++  }),
++  button: css({ rounded: 'full' }),
++  description: css({ [wider]: { gridColumn: '2' } }),
++  error: css({ [wider]: { gridColumn: '2' } }),
++  popover: css({ ...brandTokens, rounded: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-hovered], [data-focused], [data-disabled])': {
++      background: 'accent-soft',
++    },
++  }),
++  optionLabel: css({ fontWeight: '400' }),
++};
++
++/** The ComboBox, customized through its `classNames` parts. */
++export function CustomizedDemo({ classNames: extra, ...props }: ComboBoxProps) {
++  const merged = { ...classNames };
++  for (const [part, cls] of Object.entries(extra ?? {})) {
++    const key = part as keyof typeof classNames;
++    merged[key] = `${classNames[key] ?? ''} ${cls}`.trim();
++  }
++  return (
++    <div className={container}>
++      <ComboBox {...props} classNames={merged} />
++    </div>
++  );
+ }

@@ -1,0 +1,47 @@
+{
+  "total": {
+    "bytes": 21081,
+    "gzip": 3493
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 16544,
+    "gzip": 2278,
+    "rules": 139,
+    "selectors": 140,
+    "declarations": 263,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,2,1",
+    "unused": 2,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 3943,
+    "gzip": 1041,
+    "declarations": 82,
+    "blocks": 17
+  },
+  "conflicts": 1,
+  "details": {
+    "unused": [
+      ".tscf8ea0.tscf8ea0:where([data-size=small])",
+      ".ts82ceab.ts82ceab:where([data-size=small])"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          ".ts44c6cd.ts44c6cd",
+          ".tsa4ccb7.tsa4ccb7"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      }
+    ]
+  }
+}

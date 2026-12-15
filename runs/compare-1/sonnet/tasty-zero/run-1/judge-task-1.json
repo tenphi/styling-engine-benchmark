@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "816cddc35214589e4fdd5662a0439508cd99e4e1",
+  "inputHash": "31b300e9a6f66f99d78f288645efb54cb2fc2a95ab7f5520d2caed0060d3e35c",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:227 `classNames?: Partial<Record<ComboBoxPart, string>>` with exported per-part styles (lines 25-185) and `const cn = { ...defaultClassNames, ...classNames }` at :277",
+      "reason": "The root and all 12 parts get their class from `cn`. A user can pass a class built with `tastyStatic(<part>Styles, …)` for any part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:46-52 `border: { '': '1bw #border', hovered: '1bw #border-strong', ... }`; summary example `tastyStatic(fieldStyles, { border: { hovered: '1bw #brand' } })`",
+      "reason": "Styles are Tasty state maps, so an extended style can change one state, such as hovered. The extended class replaces the default class, so the new state rule applies."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:249-258 tokensToStyle, applied as `style={tokenStyle}` on root (:286) and popover (:319)",
+      "reason": "The `tokens` prop sets the color custom properties on one instance's root and on its popover, which is in a portal. Other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:217-229 props: items, label, placeholder, description, errorMessage, size, classNames, tokens",
+      "reason": "No look-switching props were added. `size` comes from the spec."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:15 `import { tastyStatic } from '@tenphi/tasty/static'`; :20-22 extension via `tastyStatic(fieldStyles, { ... })`",
+      "reason": "Part and state overrides are written with Tasty's `tastyStatic` API, not with plain CSS files. The tokens prop mirrors Tasty's own tokens-to-custom-property approach."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:277 `{ ...defaultClassNames, ...classNames }` — the user's class replaces the default class",
+      "reason": "An override replaces the part's default class instead of competing with it. No `!important` or boosted selector is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1481114,
+    "turns": 2,
+    "durationMs": 23483
+  },
+  "reviewed": null
+}

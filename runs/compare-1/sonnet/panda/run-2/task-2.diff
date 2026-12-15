@@ -1,0 +1,68 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..a09d7c1 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,57 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const wide = '@container (min-width: 480px)';
++const wider = '@container (min-width: 640px)';
++
++const tokens = css.raw({
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++});
++
++const styles: ComboBoxStyles = {
++  root: css.raw({
++    width: '100%',
++    [wide]: { width: '320px' },
++    [wider]: {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      width: 'fit-content',
++      '& > [data-part=label]': {
++        gridColumn: '1',
++        alignSelf: 'center',
++      },
++      '& > :not([data-part=label])': { gridColumn: '2' },
++      '& > [data-part=label], & > [data-part=field]': { gridRow: '1' },
++    },
++  }),
++  field: css.raw({
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    _hover: { borderColor: 'accent' },
++  }),
++  button: css.raw({ borderRadius: '9999px' }),
++  popover: css.raw({ borderRadius: '14px' }),
++  option: css.raw({
++    _selected: {
++      bg: 'accent-soft',
++      fontWeight: '400',
++      '&:hover:not([data-disabled])': { bg: 'hover' },
++      '&[data-hovered]:not([data-disabled]), &[data-focused]:not([data-disabled])':
++        { bg: 'hover' },
++      '&[data-disabled]': { bg: 'transparent' },
++    },
++  }),
++};
++
++/** A ComboBox in the brand colors: a pill field, a round button, a wider popover radius. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={css({ width: '100%', containerType: 'inline-size' })}>
++      <ComboBox {...props} tokens={tokens} styles={styles} />
++    </div>
++  );
+ }

@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 2,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "271e4012f3b4776e7cfaf497ebb1a2ef88d408a3",
+  "inputHash": "8a21b41259d573f342b33fbaab766b9a03136232d94d7b6e2c8d4969e2395a51",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:299-300 `css(base[slot], extra, styles?.[slot])`, used on all 13 parts (lines 311-359)",
+      "reason": "Every `data-part` element, root included, gets a class from `cls(slot)`. That class merges the caller's `styles[slot]` object, so a user can restyle any part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:300 merges `styles?.[slot]` as a full SystemStyleObject; the example is `styles={{ field: css.raw({ _hover: { borderColor: 'accent' } }) }}`",
+      "reason": "The override is a full Panda style object merged deeply into the recipe's styles, so conditions like `_hover` on the field replace the recipe's value for that state."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:311 `cls('root', tokens)` and :348 `cls('popover', tokens)`",
+      "reason": "The `tokens` prop sets `--colors-*` variables on this instance's root and on its portaled popover, so the token values change for one ComboBox and not for the others."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:257-275: the props added are only `styles` and `tokens`, plus the spec's `size`",
+      "reason": "There are no boolean or variant props that only switch a look on or off. `styles` and `tokens` are general override channels."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:15 `import { css, cx, sva } from '../styled-system/css'`; overrides are `css.raw` objects merged with `css()`",
+      "reason": "Customization goes through Panda's `sva` recipe and its `css`/`css.raw` merging. It uses no inline `style` and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:300 `css(base[slot], extra, styles?.[slot])`",
+      "reason": "Panda's `css()` merges the style objects before creating the atomic classes, so the caller's value replaces the recipe's value for the same property and condition. No `!important` or extra-specific selector is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1297714,
+    "turns": 2,
+    "durationMs": 15162
+  },
+  "reviewed": null
+}

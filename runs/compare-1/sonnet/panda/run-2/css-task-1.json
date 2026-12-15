@@ -1,0 +1,635 @@
+{
+  "total": {
+    "bytes": 31205,
+    "gzip": 8246
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 7458,
+    "gzip": 1629,
+    "rules": 100,
+    "selectors": 108,
+    "declarations": 100,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,5,0",
+    "unused": 5,
+    "blocks": 2
+  },
+  "global": {
+    "bytes": 0,
+    "gzip": 20,
+    "declarations": 0,
+    "blocks": 0
+  },
+  "conflicts": 43,
+  "details": {
+    "unused": [
+      "@layer utilities > .disabled\\:\\[\\&\\[data-hovered\\]\\]\\:bg_transparent[data-hovered]:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])",
+      "@layer utilities > .disabled\\:\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_transparent[data-hovered]:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]),.disabled\\:\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_transparent[data-focused]:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])",
+      "@layer utilities > .disabled\\:\\[\\&\\[data-pressed\\]\\]\\:bg_transparent[data-pressed]:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])",
+      "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:focusWithin\\:bd-c_border:focus-within",
+      "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:focusWithin\\:ring-c_transparent:focus-within"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > .hover\\:bd-c_border-strong:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > .focusWithin\\:bd-c_accent:focus-within"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focusWithin\\:ring-c_focus:focus-within",
+          "@layer utilities > .ring-c_transparent"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus\\:ring_none:is(:focus,[data-focus])",
+          "@layer utilities > .ring_none"
+        ],
+        "properties": [
+          "outline-color",
+          "outline-style",
+          "outline-width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"input\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:bd-c_danger,[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:bd-c_danger:focus-within"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:hover\\:bd-c_danger:focus-within:is(:hover,[data-hover]),[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:hover\\:bd-c_danger:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .hover\\:bd-c_border-strong:is(:hover,[data-hover])",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:bd-c_danger,[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:bd-c_danger:focus-within"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .hover\\:bd-c_border-strong:is(:hover,[data-hover])",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:hover\\:bd-c_danger:focus-within:is(:hover,[data-hover]),[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:hover\\:bd-c_danger:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:bd-c_danger,[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:bd-c_danger:focus-within",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:hover\\:bd-c_danger:focus-within:is(:hover,[data-hover]),[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:hover\\:bd-c_danger:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ring-c_transparent",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:ring-c_danger-focus:focus-within"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focusWithin\\:bd-c_accent:focus-within",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:bd-c_danger,[data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:bd-c_danger:focus-within"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focusWithin\\:ring-c_focus:focus-within",
+          "@layer utilities > [data-invalid]:not([data-disabled]) .\\[\\[data-invalid\\]\\:not\\(\\[data-disabled\\]\\)_\\&\\]\\:focusWithin\\:ring-c_danger-focus:focus-within"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg_field",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:bg_field-disabled"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:bd-c_border"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ring-c_transparent",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:ring-c_transparent"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .c_text",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:c_text-disabled"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"input\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .c_text-soft",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:c_text-disabled"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"icon\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg_transparent",
+          "@layer utilities > .disabled\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .cursor_pointer",
+          "@layer utilities > .disabled\\:cursor_default:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])"
+        ],
+        "properties": [
+          "cursor"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bd-c_border",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:hover\\:bd-c_border:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .hover\\:bd-c_border-strong:is(:hover,[data-hover])",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:bd-c_border"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:bd-c_border",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:hover\\:bd-c_border:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .hover\\:bd-c_border-strong:is(:hover,[data-hover])",
+          "@layer utilities > [data-disabled] .\\[\\[data-disabled\\]_\\&\\]\\:hover\\:bd-c_border:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg_transparent",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg_transparent",
+          "@layer utilities > .disabled\\:hover\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:hover,[data-hover]),.disabled\\:active\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:active,[data-active])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])",
+          "@layer utilities > .disabled\\:hover\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:hover,[data-hover]),.disabled\\:active\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:active,[data-active])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:hover\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:hover,[data-hover]),.disabled\\:active\\:bg_transparent:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]):is(:active,[data-active])",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-hovered\\]\\]\\:bg_hover[data-hovered]",
+          "@layer utilities > .bg_transparent"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-hovered\\]\\]\\:bg_hover[data-hovered]",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-pressed\\]\\]\\:bg_pressed[data-pressed]",
+          "@layer utilities > .bg_transparent"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-hovered\\]\\]\\:bg_hover[data-hovered]",
+          "@layer utilities > .\\[\\&\\[data-pressed\\]\\]\\:bg_pressed[data-pressed]"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-pressed\\]\\]\\:bg_pressed[data-pressed]",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_hover[data-hovered],.\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_hover[data-focused]",
+          "@layer utilities > .bg_transparent"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .fw_400",
+          "@layer utilities > .selected\\:fw_600:is([aria-selected=true],[data-selected])"
+        ],
+        "properties": [
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .selected\\:\\[\\&_\\[data-part\\=check\\]\\]\\:vis_visible:is([aria-selected=true],[data-selected]) [data-part=check]",
+          "@layer utilities > .vis_hidden"
+        ],
+        "properties": [
+          "visibility"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">check\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_hover[data-hovered],.\\[\\&\\[data-hovered\\]\\,_\\&\\[data-focused\\]\\]\\:bg_hover[data-focused]",
+          "@layer utilities > .hover\\:bg_hover:is(:hover,[data-hover])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Qwik\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .c_text",
+          "@layer utilities > .disabled\\:c_text-disabled:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Angular\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:\\[\\&_\\[data-part\\=check\\]\\]\\:vis_hidden:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]) [data-part=check]",
+          "@layer utilities > .vis_hidden"
+        ],
+        "properties": [
+          "visibility"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":4,\"text\":\">check\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .--combo-box-slide_-4px",
+          "@layer utilities > .\\[\\&\\[data-placement\\=top\\]\\]\\:--combo-box-slide_4px[data-placement=top]"
+        ],
+        "properties": [
+          "--combo-box-slide"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .trs_border-color_150ms_ease-out\\,_outline-color_150ms_ease-out",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motionReduce\\:trs_none"
+        ],
+        "properties": [
+          "transition-behavior",
+          "transition-delay",
+          "transition-duration",
+          "transition-property",
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .trs_background-color_150ms_ease-out",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motionReduce\\:trs_none"
+        ],
+        "properties": [
+          "transition-behavior",
+          "transition-delay",
+          "transition-duration",
+          "transition-property",
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .trs_transform_150ms_ease-out",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motionReduce\\:trs_none"
+        ],
+        "properties": [
+          "transition-behavior",
+          "transition-delay",
+          "transition-duration",
+          "transition-property",
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      }
+    ]
+  }
+}

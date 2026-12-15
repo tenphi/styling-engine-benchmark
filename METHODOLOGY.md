@@ -68,7 +68,7 @@ Each engine also gets a reference implementation of both tasks, written by hand 
 
 ## Running the agent
 
-- **Agent.** Claude Code 2.1.346, headless (`claude -p --output-format stream-json`), with model Opus 5.5 at its default settings.
+- **Agent.** Claude Code 2.1.347, headless (`claude -p --output-format stream-json`), with model Opus 5.5 at its default settings. The comparison round also runs Sonnet 5.5 ([Changes](#2026-12-15-a-second-model-and-a-comparison-round-on-tasty-3240)).
 - **Runs.** 5 runs per engine variant and task. Each Task 2 run continues the Task 1 run with the same number.
 - **Isolation.** Each run copies only its engine's fixture into a fresh folder, in a fresh container. The agent never sees `checks/`, `reference/`, another engine or another run.
 - **Clean home.** No user-level instructions, memory, settings or plugins. The project's own files, its harness included, are the only instructions.
@@ -163,6 +163,37 @@ Tokens (input, output, cache read, cache write), dollar cost, wall time, turns a
 - **Everything is published:** every transcript, diff, screenshot, check result and measurement, failed runs included. No run is dropped or re-run, except for an infrastructure failure outside the agent, which is logged.
 
 ## Changes
+
+### 2026-12-15: a second model, and a comparison round on Tasty 3.24.0
+
+The benchmark can run any model, and a round of three runs per engine compares Opus 5.5 with Sonnet 5.5, ahead of the counted runs.
+
+**The model is an option.**
+
+- `run-agent.ts --model <name>` runs the agent with a Claude Code model name or alias (`sonnet`). Without it, the agent runs Opus 5.5, as before.
+- With it, a run's records go to `runs/<label>/<model>/<engine>/run-<n>/`, and `measure.ts`, `judge.ts` and `report.ts` take `--label <label>/<model>`.
+- Each task records the model its transcript names (`model` in `meta.json`), so a run says what served it, whatever the alias meant that day.
+- A label with several models gets one report: a headline table per task, one row per engine and model, then each model's full tables.
+- The judge stays Opus 5.5 for every run, so its verdicts don't depend on the agent's model.
+
+**The fixtures move:**
+
+- Both Tasty fixtures move to `@tenphi/tasty` 3.24.0:
+  - the `mods` and `tokens` options merge under an instance's, key by key ([tenphi/tasty#524](https://github.com/tenphi/tasty/pull/524));
+  - each style has one handler, and `overflow` has its own ([tenphi/tasty#526](https://github.com/tenphi/tasty/pull/526));
+  - `tasty({ theme })` sets a `theme` mod, and the `className` and `style` options are kept ([tenphi/tasty#527](https://github.com/tenphi/tasty/pull/527)).
+- Both move to `@tenphi/eslint-plugin-tasty` 1.24.0:
+  - `no-classname-prop` and `no-style-prop` also report the `className` and `style` options of `tasty()` ([tenphi/eslint-plugin-tasty#199](https://github.com/tenphi/eslint-plugin-tasty/pull/199));
+  - the harness rule says to read a rule's page only when the rule reports ([tenphi/eslint-plugin-tasty#201](https://github.com/tenphi/eslint-plugin-tasty/pull/201)).
+- Both projects still start clean, and `tasty:config-sync` reports them in sync. The lockfiles also move two dependencies of these packages, `ignore` and `electron-to-chromium`, by a patch each.
+- Claude Code is 2.1.347 (was 2.1.346).
+
+**The round** is `runs/compare-1/`: 3 runs per engine and model, each Task 1 then Task 2, 30 runs in all.
+
+- [`run.sh`](runs/compare-1/run.sh) ran them three at a time in one container, round by round, so a stop part-way would leave every cell with the same number of runs.
+- Each job measured its run, then had the judge read its Task 1.
+- It isn't counted: the counted runs are 5 per cell, each in a fresh container. Like the pilots, the round shared a container and left the shell's network on.
+- **A run's `benchmarkDirty` ignores `runs/`.** Before, a run recorded the benchmark as dirty whenever another run's records weren't committed yet: 3 of pilot-5's 4 runs did.
 
 ### 2026-12-14: a metric for the docs pages read
 

@@ -3,19 +3,24 @@
  * session on the same project.
  *
  *   node scripts/run-agent.ts --engine <engine> --run <n> [--tasks 1,2]
- *     [--label pilot] [--timeout 60] [--projects /tmp/bench]
+ *     [--label pilot] [--model <name>] [--timeout 60] [--projects /tmp/bench]
  *
- * - The project is assembled in `<projects>/<label>-<engine>-<n>/project`,
- *   outside this repository, so the agent sees neither the checks nor any
- *   instructions above its folder.
+ * - The project is assembled in `<projects>/<label>-<engine>-<n>/project`
+ *   (`<label>-<model>-<engine>-<n>` with `--model`), outside this repository,
+ *   so the agent sees neither the checks nor any instructions above its
+ *   folder.
  * - The agent gets a fresh home and Claude Code config folder: no user
  *   instructions, memory, settings or plugins.
- * - Claude Code runs headless with Opus 5.5, permissions bypassed and the
- *   web tools off. Its stream-json transcript is saved for each task.
+ * - Claude Code runs headless with Opus 5.5, or the model `--model` names (a
+ *   Claude Code model name or alias, such as `sonnet`), permissions bypassed
+ *   and the web tools off. Its stream-json transcript is saved for each task,
+ *   and each task records the model the transcript names.
  * - After each task the project is committed (`task-1`, `task-2`), so the
  *   diffs are exact. `scripts/measure.ts` measures them.
  *
- * Records go to `runs/<label>/<engine>/run-<n>/` in this repository.
+ * Records go to `runs/<label>/<engine>/run-<n>/` in this repository, or to
+ * `runs/<label>/<model>/<engine>/run-<n>/` with `--model`: then
+ * `measure.ts`, `judge.ts` and `report.ts` take `--label <label>/<model>`.
  */
 import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
@@ -43,6 +48,7 @@ const { values } = parseArgs({
     run: { type: 'string', default: '1' },
     tasks: { type: 'string', default: '1,2' },
     label: { type: 'string', default: 'pilot' },
+    model: { type: 'string' },
     timeout: { type: 'string', default: '60' },
     projects: { type: 'string', default: '/tmp/bench' },
   },
@@ -56,17 +62,16 @@ if (!engine) {
   process.exit(2);
 }
 const tasks = (values.tasks ?? '1,2').split(',').map(Number);
-const name = `${values.label}-${engine}-${values.run}`;
+const model = values.model ?? MODEL;
+// With `--model`, each model's runs of a label get their own folder.
+const group = values.model
+  ? `${values.label ?? 'pilot'}/${values.model}`
+  : (values.label ?? 'pilot');
+const name = `${group.replaceAll('/', '-')}-${engine}-${values.run}`;
 const base = join(values.projects ?? '/tmp/bench', name);
 const project = join(base, 'project');
 const home = join(base, 'home');
-const records = join(
-  ROOT,
-  'runs',
-  values.label ?? 'pilot',
-  engine,
-  `run-${values.run}`,
-);
+const records = join(ROOT, 'runs', group, engine, `run-${values.run}`);
 mkdirSync(records, { recursive: true });
 
 function git(...args: string[]): string {
@@ -110,6 +115,8 @@ interface TaskRecord {
   timedOut: boolean;
   /** Processes the agent left running in the project, killed after it. */
   leftovers: number;
+  /** The model the transcript's init event names: what served the task. */
+  model: string | null;
   commit: string;
 }
 
@@ -125,6 +132,25 @@ function eventLines(): string[] {
   return existsSync(file)
     ? readFileSync(file, 'utf8').split('\n').filter(Boolean)
     : [];
+}
+
+/** The model a stream-json transcript's init event names, if any. */
+function servedModel(file: string): string | null {
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (!line.includes('"init"')) continue;
+    try {
+      const event = JSON.parse(line) as {
+        type?: string;
+        subtype?: string;
+        model?: string;
+      };
+      if (event.type === 'system' && event.subtype === 'init')
+        return event.model ?? null;
+    } catch {
+      // Not a whole JSON line.
+    }
+  }
+  return null;
 }
 
 async function runTask(task: number): Promise<TaskRecord> {
@@ -149,7 +175,7 @@ async function runTask(task: number): Promise<TaskRecord> {
       '-p',
       prompt,
       '--model',
-      MODEL,
+      model,
       '--output-format',
       'stream-json',
       '--verbose',
@@ -183,6 +209,8 @@ async function runTask(task: number): Promise<TaskRecord> {
       `${events.join('\n')}\n`,
     );
 
+  const served = servedModel(join(records, `task-${task}.jsonl`));
+
   git('add', '-A');
   git('commit', '-q', '--no-gpg-sign', '--allow-empty', '-m', `task-${task}`);
   git('tag', '-f', `task-${task}`);
@@ -193,6 +221,7 @@ async function runTask(task: number): Promise<TaskRecord> {
     exitCode,
     timedOut,
     leftovers,
+    model: served,
     commit: git('rev-parse', 'HEAD'),
   };
 }
@@ -201,7 +230,7 @@ const meta = {
   engine,
   run: Number(values.run),
   label: values.label,
-  model: MODEL,
+  model,
   claudeCode: execFileSync('claude', ['--version'], {
     encoding: 'utf8',
   }).trim(),
@@ -209,8 +238,9 @@ const meta = {
     cwd: ROOT,
     encoding: 'utf8',
   }).trim(),
+  // Records of other runs under `runs/` don't change what an agent gets.
   benchmarkDirty:
-    execFileSync('git', ['status', '--porcelain'], {
+    execFileSync('git', ['status', '--porcelain', '--', '.', ':!runs'], {
       cwd: ROOT,
       encoding: 'utf8',
     }).trim() !== '',

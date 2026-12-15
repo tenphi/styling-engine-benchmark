@@ -412,7 +412,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (values['dry-run']) {
     const out =
       values.out ??
-      mkdtempSync(join(tmpdir(), `bench-judge-${label}-${engine}-`));
+      mkdtempSync(
+        join(tmpdir(), `bench-judge-${label.replaceAll('/', '-')}-${engine}-`),
+      );
     mkdirSync(out, { recursive: true });
     writeFileSync(join(out, `judge-task-${TASK}.prompt.md`), input.prompt);
     writeFileSync(

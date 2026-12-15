@@ -7,9 +7,14 @@
  * `judge-task-1.json` where there is one, and writes `runs/<label>/REPORT.md`.
  * A number shows the median over the runs, with the range when runs differ; a
  * flag shows how many runs passed it.
+ *
+ * A label run with several models (`run-agent.ts --model`) holds one folder
+ * per model: `runs/<label>/<model>/<engine>/run-<n>/`. Its report starts with
+ * a headline table per task, one row per engine and model, then the full
+ * tables of each model.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -35,38 +40,65 @@ const NAMES: Record<string, string> = {
   stylex: 'StyleX',
 };
 
-// An engine is a folder with a measured run. Others, such as `analysis/`,
-// hold work on the runs.
-const engines = readdirSync(dir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .filter((name) =>
-    readdirSync(join(dir, name)).some(
-      (run) =>
-        run.startsWith('run-') &&
-        existsSync(join(dir, name, run, 'measure.json')),
-    ),
-  )
-  .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+const MODEL_NAMES: Record<string, string> = {
+  opus: 'Opus',
+  sonnet: 'Sonnet',
+};
 
-const runs = new Map<string, { task: Record<string, Task> }[]>();
-for (const engine of engines) {
-  const list: { task: Record<string, Task> }[] = [];
-  for (const run of readdirSync(join(dir, engine)).sort()) {
-    const file = join(dir, engine, run, 'measure.json');
-    if (!existsSync(file)) continue;
-    const task = JSON.parse(readFileSync(file, 'utf8')).tasks as Record<
-      string,
-      Task
-    >;
-    // The customization judge's verdict on Task 1, when the run has one.
-    const judge = join(dir, engine, run, 'judge-task-1.json');
-    if (task['1'] && existsSync(judge))
-      task['1'].judge = JSON.parse(readFileSync(judge, 'utf8')) as JudgeFile;
-    list.push({ task });
-  }
-  runs.set(engine, list);
+interface Group {
+  /** The model's folder, or the label for a label with one model. */
+  name: string;
+  engines: string[];
+  runs: Map<string, { task: Record<string, Task> }[]>;
 }
+
+/** A folder with a measured run is an engine's. */
+function hasRuns(path: string): boolean {
+  return readdirSync(path).some(
+    (run) =>
+      run.startsWith('run-') && existsSync(join(path, run, 'measure.json')),
+  );
+}
+
+function subfolders(path: string): string[] {
+  return readdirSync(path, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+}
+
+// Folders without runs, such as `analysis/`, hold work on the runs.
+function loadGroup(path: string, name: string): Group {
+  const engines = subfolders(path)
+    .filter((engine) => hasRuns(join(path, engine)))
+    .sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const runs = new Map<string, { task: Record<string, Task> }[]>();
+  for (const engine of engines) {
+    const list: { task: Record<string, Task> }[] = [];
+    for (const run of readdirSync(join(path, engine)).sort()) {
+      const file = join(path, engine, run, 'measure.json');
+      if (!existsSync(file)) continue;
+      const task = JSON.parse(readFileSync(file, 'utf8')).tasks as Record<
+        string,
+        Task
+      >;
+      // The customization judge's verdict on Task 1, when the run has one.
+      const judge = join(path, engine, run, 'judge-task-1.json');
+      if (task['1'] && existsSync(judge))
+        task['1'].judge = JSON.parse(readFileSync(judge, 'utf8')) as JudgeFile;
+      list.push({ task });
+    }
+    runs.set(engine, list);
+  }
+  return { name, engines, runs };
+}
+
+// One group for a label with one model, else one per model folder.
+const own = loadGroup(dir, label);
+const groups: Group[] = own.engines.length
+  ? [own]
+  : subfolders(dir)
+      .map((name) => loadGroup(join(dir, name), name))
+      .filter((group) => group.engines.length);
 
 function median(numbers: number[]): number {
   const sorted = [...numbers].sort((a, b) => a - b);
@@ -236,35 +268,116 @@ const ROWS: [string, (list: Task[]) => string, number?][] = [
   ['Timed out', flag((t) => t.timedOut)],
 ];
 
+/** Customization flags passed per judged run, after the maintainer's review. */
+const flagsPassed = (judge: JudgeFile | undefined) =>
+  judge
+    ? readRubric(ROOT).filter((flag) => passedAfterReview(judge, flag.id))
+        .length
+    : null;
+
+const HEADLINE: [string, (list: Task[]) => string, number?][] = [
+  ['Score', num((t) => t.conformance.score, 1, '%')],
+  ['Code size', num((t) => t.codeSize.code)],
+  [
+    `Customization flags (of ${readRubric(ROOT).length})`,
+    num((t) => flagsPassed(t.judge as JudgeFile | undefined)),
+    1,
+  ],
+  ['CSS, gzip bytes', num((t) => t.css?.gzip)],
+  ['CSS change, gzip bytes', change((t) => t.cssChange?.gzip), 2],
+  [
+    'Build, types and lint pass',
+    flag((t) => t.final.build && t.final.typecheck && t.final.lint),
+  ],
+  ['Dollars', num((t) => t.cost.usd, 2, ' $')],
+  ['Turns', num((t) => t.cost.turns)],
+  ['Minutes', num((t) => t.wallMs / 60000, 1)],
+];
+
+const modelName = (group: Group) => MODEL_NAMES[group.name] ?? group.name;
+const several = groups.length > 1;
+
+function taskTable(task: string, group: Group): string[] {
+  const header = group.engines.map((engine) => NAMES[engine] ?? engine);
+  const out = [
+    `| Metric | ${header.join(' | ')} |`,
+    `| --- | ${header.map(() => '---').join(' | ')} |`,
+  ];
+  for (const [name, cell, only] of ROWS) {
+    if (only && String(only) !== task) continue;
+    const cells = group.engines.map((engine) => {
+      const list = (group.runs.get(engine) ?? [])
+        .map((run) => run.task[task])
+        .filter(Boolean);
+      return list.length ? cell(list) : '—';
+    });
+    out.push(`| ${name} | ${cells.join(' | ')} |`);
+  }
+  return out;
+}
+
+/** One row per engine and model: the numbers to compare first. */
+function headline(task: string): string[] {
+  const columns = HEADLINE.filter(
+    ([, , only]) => !only || String(only) === task,
+  );
+  const out = [
+    `| Engine | Model | ${columns.map(([name]) => name).join(' | ')} |`,
+    `| --- | --- | ${columns.map(() => '---').join(' | ')} |`,
+  ];
+  const engines = [...new Set(groups.flatMap((group) => group.engines))].sort(
+    (a, b) => ORDER.indexOf(a) - ORDER.indexOf(b),
+  );
+  for (const engine of engines)
+    for (const group of groups) {
+      const list = (group.runs.get(engine) ?? [])
+        .map((run) => run.task[task])
+        .filter(Boolean);
+      if (!list.length) continue;
+      const cells = columns.map(([, cell]) => cell(list));
+      out.push(
+        `| ${NAMES[engine] ?? engine} | ${modelName(group)} | ${cells.join(' | ')} |`,
+      );
+    }
+  return out;
+}
+
+const runCounts = (group: Group) =>
+  group.engines
+    .map(
+      (engine) =>
+        `${NAMES[engine] ?? engine} ${group.runs.get(engine)?.length ?? 0}`,
+    )
+    .join(', ');
+
+const methodology = relative(dir, join(ROOT, 'METHODOLOGY.md'));
 const lines: string[] = [
   `# Results: ${label}`,
   '',
   `Generated by \`node scripts/report.ts --label ${label}\` from each run's \`measure.json\`. ` +
     'A number is the median over the runs, with the range when they differ; a flag is how many runs passed it. ' +
-    'See [METHODOLOGY.md](../../METHODOLOGY.md) for what each row measures.',
+    `See [METHODOLOGY.md](${methodology}) for what each row measures.`,
   '',
-  `Runs: ${engines.map((engine) => `${NAMES[engine] ?? engine} ${runs.get(engine)?.length ?? 0}`).join(', ')}.`,
+  several
+    ? `Runs: ${groups.map((group) => `${modelName(group)}: ${runCounts(group)}`).join('. ')}.`
+    : `Runs: ${runCounts(groups[0])}.`,
 ];
 
-for (const task of ['1', '2']) {
-  const header = engines.map((engine) => NAMES[engine] ?? engine);
-  lines.push(
-    '',
-    `## Task ${task}`,
-    '',
-    `| Metric | ${header.join(' | ')} |`,
-    `| --- | ${header.map(() => '---').join(' | ')} |`,
-  );
-  for (const [name, cell, only] of ROWS) {
-    if (only && String(only) !== task) continue;
-    const cells = engines.map((engine) => {
-      const list = (runs.get(engine) ?? [])
-        .map((run) => run.task[task])
-        .filter(Boolean);
-      return list.length ? cell(list) : '—';
-    });
-    lines.push(`| ${name} | ${cells.join(' | ')} |`);
-  }
+if (several) {
+  lines.push('', '## Headline');
+  for (const task of ['1', '2'])
+    lines.push('', `### Task ${task}`, '', ...headline(task));
+  for (const group of groups)
+    for (const task of ['1', '2'])
+      lines.push(
+        '',
+        `## ${modelName(group)}: Task ${task}`,
+        '',
+        ...taskTable(task, group),
+      );
+} else {
+  for (const task of ['1', '2'])
+    lines.push('', `## Task ${task}`, '', ...taskTable(task, groups[0]));
 }
 
 writeFileSync(join(dir, 'REPORT.md'), `${lines.join('\n')}\n`);

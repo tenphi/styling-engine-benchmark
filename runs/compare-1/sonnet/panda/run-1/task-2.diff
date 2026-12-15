@@ -1,0 +1,78 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..99664bf 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,70 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++// Remap the accent tokens to the brand ones. Set on the root (for the field)
++// and on the popover (which is rendered in a portal, outside the root).
++const brandAccent = {
++  '--colors-accent': 'var(--colors-brand)',
++  '--colors-accent-soft': 'var(--colors-brand-soft)',
++  '--colors-focus': 'var(--colors-brand-focus)',
++} as const;
++
++const container = css({ width: '100%', containerType: 'inline-size' });
++
++const classNames: NonNullable<ComboBoxProps['classNames']> = {
++  root: css({
++    ...brandAccent,
++    width: '100%',
++    '@container (min-width: 480px)': { width: '320px' },
++    '@container (min-width: 640px)': {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      width: 'fit-content',
++    },
++  }),
++  label: css({
++    '@container (min-width: 640px)': {
++      gridColumn: '1',
++      gridRow: '1',
++      alignSelf: 'center',
++    },
++  }),
++  field: css({
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    '@container (min-width: 640px)': { gridColumn: '2', gridRow: '1' },
++    '&[data-hovered]:not([data-invalid]):not([data-disabled])': {
++      borderColor: 'accent',
++    },
++  }),
++  button: css({ borderRadius: '9999px' }),
++  description: css({
++    '@container (min-width: 640px)': { gridColumn: '2' },
++  }),
++  error: css({
++    '@container (min-width: 640px)': { gridColumn: '2' },
++  }),
++  popover: css({ ...brandAccent, borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-hovered]):not([data-focused]):not([data-disabled])':
++      { backgroundColor: 'accent-soft' },
++  }),
++  optionLabel: css({ '[data-selected] &': { fontWeight: '400' } }),
++};
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: Panda classes passed through `classNames`.
++ * The wrapper is the size container its layout follows.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox
++        {...props}
++        classNames={{ ...classNames, ...props.classNames }}
++      />
++    </div>
++  );
+ }

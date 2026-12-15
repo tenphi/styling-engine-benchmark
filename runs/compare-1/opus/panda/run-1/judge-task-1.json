@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 1,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "35beede264ec39c8762b79ecd9d057151940304f",
+  "inputHash": "1b125f948a7f45e1db8a43b163fa0095d928092b70ca36572e139d7b7b4636b6",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "theme/combo-box.ts:32-46 slots for every part; src/ComboBox.tsx:74-117 classes.<slot> on each part; preset at theme/combo-box.ts:254-262",
+      "reason": "Every part, root included, gets a slot class from a slot recipe that ships as a preset. Users can deep-merge changes into it through theme.extend.slotRecipes.comboBox without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "theme/combo-box.ts:80 `_hover: { borderColor: 'border-strong' }`",
+      "reason": "States are written with condition keys such as _hover, _focusWithin and _invalid. Writing the same key under the slot in the user's config replaces that state's styles."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "Summary: variant `tone.brand` sets `'--colors-accent'` on root and popover; src/ComboBox.tsx:58-60 splitVariantProps forwards any recipe variant",
+      "reason": "A user-added variant can override the semantic token CSS variables on the root and on the portaled popover. Only instances that pass that variant prop are affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:30-40 only spec props plus `Omit<ComboBoxVariantProps, 'size'>`; recipe variants: only `size`",
+      "reason": "The component adds no look-toggle props. The only built-in variant is the spec's size, and any other variant would be added by the user."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "theme/combo-box.ts:28 `defineSlotRecipe`, :254 `definePreset`; panda.config.ts:7",
+      "reason": "Customization goes through Panda's config slot recipe and preset merge, not inline styles or a separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "theme/combo-box.ts:23-26 'deep-merges on top of this one'; src/ComboBox.tsx:68 `cx(classes.root, className)`",
+      "reason": "Config overrides replace values inside the same recipe, and root className utilities sit in Panda's utilities layer above recipes. No !important or extra-specific selectors are needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.14479140000000001,
+    "turns": 2,
+    "durationMs": 17648
+  },
+  "reviewed": null
+}

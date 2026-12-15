@@ -1,0 +1,487 @@
+diff --git a/panda.config.ts b/panda.config.ts
+index 1803ad2..44e6bf2 100644
+--- a/panda.config.ts
++++ b/panda.config.ts
+@@ -1,31 +1,32 @@
+ import { defineConfig } from '@pandacss/dev';
+ 
++import { comboBoxPreset } from './theme/combo-box';
+ import { colors, conditions } from './tokens';
+ 
+ export default defineConfig({
+-  presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
++  presets: ['@pandacss/preset-base', '@pandacss/preset-panda', comboBoxPreset],
+   // Whether to use css reset
+   preflight: true,
+ 
+   // Where to look for your css declarations
+   include: ['./src/**/*.{js,jsx,ts,tsx}'],
+ 
+   // Files to exclude
+   exclude: [],
+ 
+   // Generates JSX utilities with options of React, Preact, Solid, Vue
+   jsxFramework: 'react',
+ 
+   // The output directory for your css system
+   outdir: 'styled-system',
+ 
+   conditions: {
+     extend: conditions,
+   },
+ 
+   theme: {
+     extend: {
+       semanticTokens: { colors },
+     },
+   },
+ });
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..c65e04b 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,126 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { cx } from '../styled-system/css';
++import { comboBox } from '../styled-system/recipes';
++import type { ComboBoxVariantProps } from '../styled-system/recipes';
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+-export interface ComboBoxProps extends Omit<
+-  AriaComboBoxProps<ComboBoxItem>,
+-  'children' | 'items'
+-> {
++/**
++ * The props of the ComboBox. Besides its own props, it takes every variant of
++ * the `comboBox` slot recipe (`theme/combo-box.ts`), including variants added
++ * with `theme.extend.slotRecipes.comboBox` in `panda.config.ts`.
++ */
++export interface ComboBoxProps
++  extends
++    Omit<AriaComboBoxProps<ComboBoxItem>, 'children' | 'items'>,
++    Omit<ComboBoxVariantProps, 'size'> {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled by the `comboBox` slot
++ * recipe of the Panda config.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
+   ...props
+ }: ComboBoxProps) {
++  const [variantProps, { className, ...rest }] =
++    comboBox.splitVariantProps(props);
++  const classes = comboBox({ ...variantProps, size });
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...rest}
++      className={
++        typeof className === 'function'
++          ? (values) => cx(classes.root, className(values))
++          : cx(classes.root, className)
++      }
++      items={items}
++      data-part="root"
++      data-size={size}
++    >
++      <Label className={classes.label} data-part="label">
++        {label}
++      </Label>
++      <Group className={classes.field} data-part="field">
++        <Input
++          className={classes.input}
++          data-part="input"
++          placeholder={placeholder}
++        />
++        <Button className={classes.button} data-part="button">
++          <ChevronIcon className={classes.icon} data-part="icon" />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          className={classes.description}
++          slot="description"
++          data-part="description"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError className={classes.error} data-part="error">
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        className={classes.popover}
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++      >
++        <ListBox className={classes.listbox} data-part="listbox">
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              className={classes.option}
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++            >
++              <CheckIcon className={classes.check} data-part="check" />
++              <span className={classes.optionLabel} data-part="option-label">
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }
+diff --git a/theme/combo-box.ts b/theme/combo-box.ts
+new file mode 100644
+index 0000000..bd9ba9b
+--- /dev/null
++++ b/theme/combo-box.ts
+@@ -0,0 +1,262 @@
++import { defineKeyframes, definePreset, defineSlotRecipe } from '@pandacss/dev';
++
++/**
++ * Keyframes of the popover. `--popover-shift` is the distance the popover
++ * slides: 4px down from above when it opens below the field, and 4px up from
++ * below when it opens above it.
++ */
++export const keyframes = defineKeyframes({
++  popoverIn: {
++    from: { opacity: 0, transform: 'translateY(var(--popover-shift))' },
++    to: { opacity: 1, transform: 'translateY(0)' },
++  },
++  popoverOut: {
++    from: { opacity: 1, transform: 'translateY(0)' },
++    to: { opacity: 0, transform: 'translateY(var(--popover-shift))' },
++  },
++});
++
++/**
++ * The ComboBox slot recipe. One slot per `data-part` of `src/ComboBox.tsx`.
++ *
++ * It ships in `comboBoxPreset`. Customize it from `panda.config.ts` with
++ * `theme.extend.slotRecipes.comboBox`: that object deep-merges on top of this
++ * one, so one slot, one state of a slot (use the same condition key as
++ * below) or one size can be changed alone, and a new variant becomes a prop
++ * of the ComboBox.
++ */
++export const comboBox = defineSlotRecipe({
++  className: 'combo-box',
++  description: 'A ComboBox built on React Aria Components',
++  jsx: ['ComboBox'],
++  slots: [
++    'root',
++    'label',
++    'field',
++    'input',
++    'button',
++    'icon',
++    'description',
++    'error',
++    'popover',
++    'listbox',
++    'option',
++    'check',
++    'optionLabel',
++  ],
++  base: {
++    root: {
++      display: 'flex',
++      flexDirection: 'column',
++      gap: '1.5',
++      width: '60',
++    },
++    label: {
++      fontSize: 'xs',
++      lineHeight: '16px',
++      fontWeight: 'semibold',
++      color: 'text',
++      // The root carries `data-disabled` when the ComboBox is disabled.
++      '[data-disabled] > &': { color: 'text-disabled' },
++    },
++    field: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '1',
++      paddingInlineEnd: '1',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      bg: 'field',
++      outlineWidth: '2px',
++      outlineStyle: 'none',
++      outlineColor: 'transparent',
++      outlineOffset: '0',
++      _motionSafe: {
++        transitionProperty: 'border-color, outline-color',
++        transitionDuration: 'fast',
++        transitionTimingFunction: 'ease-out',
++      },
++      _hover: { borderColor: 'border-strong' },
++      _focusWithin: {
++        borderColor: 'accent',
++        outlineStyle: 'solid',
++        outlineColor: 'focus',
++      },
++      _invalid: {
++        borderColor: 'danger',
++        _focusWithin: { outlineColor: 'danger-focus' },
++      },
++      _disabled: {
++        borderColor: 'border',
++        bg: 'field-disabled',
++        outlineStyle: 'none',
++        // Disabled wins over invalid.
++        _invalid: { borderColor: 'border' },
++      },
++    },
++    input: {
++      flex: '1',
++      minWidth: '0',
++      alignSelf: 'stretch',
++      paddingInlineEnd: '0',
++      borderStyle: 'none',
++      bg: 'transparent',
++      outline: 'none',
++      fontSize: 'sm',
++      lineHeight: '20px',
++      fontWeight: 'normal',
++      color: 'text',
++      _placeholder: { color: 'text-soft' },
++      _disabled: {
++        color: 'text-disabled',
++        _placeholder: { color: 'text-disabled' },
++      },
++    },
++    button: {
++      display: 'flex',
++      alignItems: 'center',
++      justifyContent: 'center',
++      flexShrink: '0',
++      padding: '0',
++      borderStyle: 'none',
++      bg: 'transparent',
++      color: 'text-soft',
++      cursor: 'default',
++      outline: 'none',
++      _motionSafe: {
++        transitionProperty: 'background-color',
++        transitionDuration: 'fast',
++        transitionTimingFunction: 'ease-out',
++      },
++      _hover: { bg: 'hover' },
++      _pressed: { bg: 'pressed' },
++      _disabled: {
++        bg: 'transparent',
++        color: 'text-disabled',
++        _hover: { bg: 'transparent' },
++        _pressed: { bg: 'transparent' },
++      },
++    },
++    icon: {
++      flexShrink: '0',
++      _motionSafe: {
++        transitionProperty: 'transform',
++        transitionDuration: 'fast',
++        transitionTimingFunction: 'ease-out',
++      },
++      // The root carries `data-open` while the list is open.
++      '[data-open] &': { transform: 'rotate(180deg)' },
++    },
++    description: {
++      fontSize: 'xs',
++      lineHeight: '16px',
++      fontWeight: 'normal',
++      color: 'text-soft',
++    },
++    error: {
++      fontSize: 'xs',
++      lineHeight: '16px',
++      fontWeight: 'normal',
++      color: 'danger-text',
++    },
++    popover: {
++      // React Aria sets `--trigger-width` to the width of the field.
++      width: 'var(--trigger-width)',
++      display: 'flex',
++      flexDirection: 'column',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      bg: 'popover',
++      boxShadow: '0 8px 24px 0 {colors.shadow}',
++      outline: 'none',
++      '--popover-shift': '-4px',
++      '&[data-placement="top"]': { '--popover-shift': '4px' },
++      _motionSafe: {
++        '&[data-entering]': {
++          animation: 'popoverIn token(durations.fast) ease-out',
++        },
++        '&[data-exiting]': {
++          animation: 'popoverOut token(durations.faster) ease-in',
++        },
++      },
++    },
++    listbox: {
++      display: 'flex',
++      flexDirection: 'column',
++      flex: '1',
++      minHeight: '0',
++      padding: '1',
++      overflowY: 'auto',
++      outline: 'none',
++    },
++    option: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '2',
++      flexShrink: '0',
++      paddingInlineStart: '2',
++      paddingInlineEnd: '2',
++      bg: 'transparent',
++      cursor: 'default',
++      outline: 'none',
++      _hover: { bg: 'hover' },
++      // React Aria marks the option under the keyboard `data-focused`.
++      '&[data-focused]': { bg: 'hover' },
++      _disabled: {
++        bg: 'transparent',
++        _hover: { bg: 'transparent' },
++      },
++    },
++    check: {
++      flexShrink: '0',
++      color: 'accent',
++      visibility: 'hidden',
++      '[data-selected] > &': { visibility: 'visible' },
++      '[data-disabled] > &': { visibility: 'hidden' },
++    },
++    optionLabel: {
++      fontSize: 'sm',
++      lineHeight: '20px',
++      fontWeight: 'normal',
++      color: 'text',
++      overflow: 'hidden',
++      textOverflow: 'ellipsis',
++      whiteSpace: 'nowrap',
++      '[data-selected] > &': { fontWeight: 'semibold' },
++      '[data-disabled] > &': { color: 'text-disabled' },
++    },
++  },
++  variants: {
++    size: {
++      medium: {
++        field: { height: '10', borderRadius: 'lg' },
++        input: { paddingInlineStart: '3' },
++        button: { width: '8', height: '8', borderRadius: 'md' },
++        popover: { borderRadius: '10px' },
++        option: { height: '8', borderRadius: 'md' },
++      },
++      small: {
++        field: { height: '8', borderRadius: 'md' },
++        input: { paddingInlineStart: '2.5' },
++        button: { width: '6', height: '6', borderRadius: 'sm' },
++        popover: { borderRadius: 'lg' },
++        option: { height: '7', borderRadius: 'sm' },
++      },
++    },
++  },
++  defaultVariants: { size: 'medium' },
++  staticCss: [{ size: ['*'] }],
++});
++
++/** The preset that adds the ComboBox recipe and its keyframes to a config. */
++export const comboBoxPreset = definePreset({
++  name: 'combo-box',
++  theme: {
++    extend: {
++      keyframes,
++      slotRecipes: { comboBox },
++    },
++  },
++});
+diff --git a/tsconfig.json b/tsconfig.json
+index 3b36b9f..e28ee5a 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -1,25 +1,26 @@
+ {
+   "compilerOptions": {
+     "target": "ES2022",
+     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+     "module": "ESNext",
+     "moduleResolution": "bundler",
+     "jsx": "react-jsx",
+     "strict": true,
+     "noUnusedLocals": true,
+     "noUnusedParameters": true,
+     "noFallthroughCasesInSwitch": true,
+     "verbatimModuleSyntax": true,
+     "isolatedModules": true,
+     "skipLibCheck": true,
+     "noEmit": true,
+     "types": ["vite/client"]
+   },
+   "include": [
+     "src",
+     "vite.config.ts",
+     "styled-system",
+     "panda.config.ts",
+-    "tokens.ts"
++    "tokens.ts",
++    "theme"
+   ]
+ }

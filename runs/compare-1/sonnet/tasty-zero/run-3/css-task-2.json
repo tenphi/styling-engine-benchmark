@@ -1,0 +1,56 @@
+{
+  "total": {
+    "bytes": 33604,
+    "gzip": 3760
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 28706,
+    "gzip": 2505,
+    "rules": 153,
+    "selectors": 175,
+    "declarations": 400,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 11,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4304,
+    "gzip": 1081,
+    "declarations": 86,
+    "blocks": 20
+  },
+  "conflicts": 1,
+  "details": {
+    "unused": [
+      ".ts0a5ac8.ts0a5ac8 [data-element=Description]",
+      "@container not (width>=640px) > .ts0a5ac8.ts0a5ac8 [data-element=Description]",
+      ".ts0a5ac8.ts0a5ac8 [data-element=Error]",
+      "@container not (width>=640px) > .ts0a5ac8.ts0a5ac8 [data-element=Error]",
+      ".ts0a5ac8.ts0a5ac8:where([data-size=small]) [data-element=Button]",
+      "@container (width>=640px) > .ts0a5ac8.ts0a5ac8 [data-element=Description],.ts0a5ac8.ts0a5ac8 [data-element=Error]",
+      ".ts0a5ac8.ts0a5ac8:where([data-size=small]) [data-element=Field]",
+      ".ts0a5ac8.ts0a5ac8:where([data-size=small]) [data-element=Option]",
+      ".ts0a5ac8.ts0a5ac8 [data-element=Option]:where([data-disabled])",
+      "@media (prefers-reduced-motion:reduce) > .ts0a5ac8.ts0a5ac8 [data-element=Popover]",
+      ".ts0a5ac8.ts0a5ac8 [data-element=Popover]:where([data-entering][data-placement=top]),.ts0a5ac8.ts0a5ac8 [data-element=Popover]:where(:not([data-entering][data-placement=top])[data-exiting][data-placement=top])"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          ".ts7a4289.ts7a4289",
+          ".tsc6f1a8.tsc6f1a8"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      }
+    ]
+  }
+}

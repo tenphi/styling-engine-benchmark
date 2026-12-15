@@ -1,0 +1,93 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..2223058 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,83 @@
++import { tastyStatic } from '@tenphi/tasty/static';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import { comboBoxStyles } from './comboBoxStyles';
++
++const container = tastyStatic({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const customStyles = tastyStatic(comboBoxStyles, {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++
++  width: {
++    '': '100%',
++    '@(w >= 480px)': '40x',
++    '@(w >= 640px)': 'fit-content',
++  },
++  display: { '': 'flex', '@(w >= 640px)': 'grid' },
++  gridColumns: { '': 'none', '@(w >= 640px)': 'auto 40x' },
++  columnGap: '1.5x',
++  alignItems: { '': 'stretch', '@(w >= 640px)': 'center' },
++
++  Label: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '1' },
++    gridRow: { '': 'auto', '@(w >= 640px)': '1' },
++  },
++
++  Field: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    gridRow: { '': 'auto', '@(w >= 640px)': '1' },
++    radius: '5x',
++    padding: {
++      '': '(1.5x - 1bw) left, (.5x - 1bw) right',
++      'size=small': '(1.25x - 1bw) left, (.5x - 1bw) right',
++    },
++    border: {
++      '': '2bw #border',
++      '@own(hovered)': '2bw #accent',
++      '@own(focus-within)': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++
++  Description: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++  },
++  Error: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++  },
++
++  Button: {
++    radius: 'round',
++  },
++
++  Popover: {
++    radius: '1.75x',
++  },
++
++  Option: {
++    preset: 'body',
++    fill: {
++      '': '#clear',
++      '@own(selected)': '#accent-soft',
++      '@own(hovered)': '#hover',
++      '@own(focused)': '#hover',
++      '@own(disabled)': '#clear',
++    },
++  },
++});
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++/** The customized ComboBox: pill field, round button, brand accent. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container.className}>
++      <ComboBox {...props} className={customStyles.className} />
++    </div>
++  );
+ }

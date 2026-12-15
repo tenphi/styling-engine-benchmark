@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 3,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "bc39b5f32c14d3b9d52a608302e60b8f1d2804a3",
+  "inputHash": "4d7616dd81be2720f7726f7304a7571d134ae1cacbce7d69309ba309e83af497",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:38 `ComboBoxClassNames = Partial<Record<ComboBoxSlot, string>>`; lines 83-152 merge `classNames?.<slot>` onto every part, plus `className` on the root",
+      "reason": "Every spec part has a slot in the recipe, and each one accepts an outside class through `classNames`. The root also takes `className`. None of this needs an edit to ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:94 `cx(styles.field, classNames?.field)`; the documented usage is `field: css({ '&[data-hovered]': { borderColor: 'brand' } })`",
+      "reason": "React Aria puts state data attributes on the parts. A user can target them with a Panda `css()` condition passed through `classNames`, and that class lands in the utilities layer, above the recipe."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:132 `UNSTABLE_portalContainer={root ?? undefined}`; root takes `css({ '--colors-accent': '{colors.brand}' })`",
+      "reason": "The recipe reads semantic tokens as `var(--colors-*)`. Setting those variables on one root changes only that instance, and the popover gets them too because it now renders inside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:44-52: the only new prop is `classNames`, next to the spec's `size`",
+      "reason": "There are no boolean or variant props that only switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.recipe.ts:28 `defineSlotRecipe`, registered in panda.config.ts:31; overrides go through `css()` class names",
+      "reason": "Styling uses a Panda slot recipe, and overrides use Panda `css()` classes or `theme.extend.slotRecipes`. There is no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "Recipe styles are in Panda's `recipes` layer; user `css()` classes are in the `utilities` layer, which comes later. Caveat: the unlayered `font: inherit; color: inherit` in gallery.css",
+      "reason": "User overrides win through cascade layer order, with no `!important` and no extra-specific selectors. The exception is the input's text: an input override of `color` or `font` loses to the unlayered rule in the fixture's gallery.css, so the user sets those on the field instead. That comes from the demo page, not the component's mechanism."
+    }
+  ],
+  "cost": {
+    "usd": 0.1486074,
+    "turns": 2,
+    "durationMs": 18272
+  },
+  "reviewed": null
+}

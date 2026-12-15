@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "stylex",
+  "run": 3,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "bc39b5f32c14d3b9d52a608302e60b8f1d2804a3",
+  "inputHash": "a17bb2e7454d08dc4bad377ea0c05461fbb7c5a0370aa072efc7d8ee2cb4a21e",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:34-82 ComboBoxStyles has root, label, field, input, button, icon, description, error, popover, listbox, option, check, optionLabel; each is applied after the base style, e.g. :412 `custom.root`, :436 `custom.field`, :528 `custom.listbox`, :576 `custom.optionLabel`",
+      "reason": "The root and all 12 parts each have their own key in the `styles` prop. Each key is merged into that element's styles, so a user can restyle any of them without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:437 `isHovered && [styles.fieldHovered, custom.fieldHovered]`; also :467 buttonPressed, :477 iconOpen, :548 optionSelected",
+      "reason": "Each state has its own key (`fieldHovered`, `buttonPressed`, `iconOpen`, `optionSelected` and others). The key applies only while the component's state flag is true, so a user can restyle one state, such as the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:100 `theme?: Theme<typeof colors>`; applied at :410 (root) and :510 (popover)",
+      "reason": "A theme made with `stylex.createTheme` is passed through `stylex.props` on this instance's root and on its popover. That changes the color tokens for one ComboBox only, and it still reaches the popover, which renders outside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:84-101 only adds `styles` and `theme` beyond the spec's props",
+      "reason": "The only new props are general style and theme inputs. There are no props that switch a look on or off; `size` is the spec's own."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:108-113 sx helper uses `stylex.props(...)`; overrides are `StyleXStyles` from `stylex.create()` and themes from `stylex.createTheme()`",
+      "reason": "Customization goes through StyleX's own API (`stylex.create`, `stylex.createTheme` and `stylex.props`). There is no inline `style` override and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:434-446 `styles.field, fieldSizes[size], custom.field, isHovered && [styles.fieldHovered, custom.fieldHovered]`",
+      "reason": "User styles come after the component's own styles in the `stylex.props` call, and StyleX's merge lets the last one win. The code needs no `!important` and no selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1704194,
+    "turns": 2,
+    "durationMs": 12860
+  },
+  "reviewed": null
+}

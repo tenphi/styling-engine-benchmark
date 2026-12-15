@@ -1,0 +1,2 @@
+{"schema":"harnesspm.event/1","type":"session","time":"2026-12-15T12:10:18.833Z","project":"combobox-tasty-zero","workspace":".","harnesspm":"0.24.0","caller":"agent","agent":"claude","session":"2a4f999a-548a-43c3-8281-4f0bbe0e0815","source":"startup"}
+{"schema":"harnesspm.event/1","type":"help","time":"2026-12-15T12:10:20.840Z","project":"combobox-tasty-zero","workspace":".","harnesspm":"0.24.0","caller":"agent","agent":"claude","session":"2a4f999a-548a-43c3-8281-4f0bbe0e0815","package":"@tenphi/tasty","version":"3.24.0"}

@@ -1,0 +1,97 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5534c34 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,89 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * A size container that fills its parent's width. The customized ComboBox
++ * sizes and lays itself out by this container's width.
++ */
++const Container = tasty({
++  styles: {
++    display: 'block',
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/**
++ * The ComboBox restyled through its `*Styles` props and `tokens`: a pill
++ * field with a round button, the brand colors as its accent, and a layout
++ * that follows the container's width.
+  */
++const CustomComboBox = tasty(ComboBox, {
++  styles: {
++    '@narrow': '@(w < 480px)',
++    '@wide': '@(w >= 640px)',
++
++    // Below 480px it fills the container; from 480px it is 320px wide.
++    // From 640px the label sits left of the field, in a grid.
++    display: { '': 'flex', '@wide': 'grid' },
++    flow: { '': 'column', '@wide': 'row' },
++    gridColumns: { '': 'none', '@wide': 'max-content 40x' },
++    gap: { '': '.75x', '@wide': '.75x 1.5x' },
++    width: { '': '40x', '@narrow': '100%', '@wide': 'max-content' },
++
++    Label: {
++      gridColumn: { '': 'auto', '@wide': '1' },
++      alignSelf: { '': 'auto', '@wide': 'center' },
++    },
++    Description: {
++      gridColumn: { '': 'auto', '@wide': '2' },
++    },
++    Error: {
++      gridColumn: { '': 'auto', '@wide': '2' },
++    },
++  },
++  fieldStyles: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    radius: 'round',
++    border: {
++      '': '2bw #border',
++      hovered: '2bw #accent',
++      'focus-within': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++  buttonStyles: {
++    radius: 'round',
++  },
++  popoverStyles: {
++    radius: '1.75x',
++  },
++  optionStyles: {
++    fill: {
++      '': '#clear',
++      selected: '#accent-soft',
++      'focused | hovered': '#hover',
++      disabled: '#clear',
++    },
++    Label: {
++      preset: 't2',
++    },
++  },
++  tokens: {
++    '#accent': '#brand',
++    '#accent-soft': '#brand-soft',
++    '#focus': '#brand-focus',
++  },
++});
++
++/** The customized ComboBox, in its size container. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container data-part="container">
++      <CustomComboBox {...props} />
++    </Container>
++  );
+ }

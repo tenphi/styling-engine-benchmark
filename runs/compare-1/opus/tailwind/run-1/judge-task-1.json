@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "07e9fa58f8739ac1b666e75d7c0247cfef3b2506",
+  "inputHash": "ac45d936ff0f45b4f07a41078c571ce89d1c706380632191969b3a7ccbe0d3d4",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:55 `classNames?: Partial<Record<ComboBoxPart, string>>`; root className merged at :91-96; each part appends classNames.<part> (e.g. :103, :127, :137, :248)",
+      "reason": "The root takes `className` and all 12 parts take `classNames`. Each one is merged with twMerge, so every part can be restyled from outside."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/index.css:14 `@custom-variant field-hovered (&:where([data-hovered]))`; ComboBox.tsx:119 `field-hovered:border-border-strong`",
+      "reason": "The default field states use zero-specificity `:where()` variants, so a user's `hover:border-brand` in `classNames.field` wins. Other parts' states (e.g. `focus:`) are deduplicated by twMerge."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "ComboBox.tsx:196 `UNSTABLE_portalContainer={root ?? undefined}`; root className accepts `[--color-accent:var(--color-brand)]`",
+      "reason": "A user can set token custom properties on one instance's root through arbitrary properties. Because the popover renders inside the root, the override reaches the list too and leaves other instances alone."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:43-55: only items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "There are no props that only switch a look on or off. `classNames` is a general styling hook, and `size` comes from the spec."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "twMerge class props in ComboBox.tsx; `@custom-variant` in src/index.css:14-17",
+      "reason": "Customization goes through Tailwind utility classes and Tailwind's own `@custom-variant`. It uses no inline styles and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "ComboBox.tsx:92 `twMerge(... className)`; index.css:9 \"`:where()` adds no specificity\"",
+      "reason": "twMerge drops the default classes a user's class conflicts with, and the default state variants add no specificity. Overrides apply without `!important` and without selectors built to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1209114,
+    "turns": 2,
+    "durationMs": 17504
+  },
+  "reviewed": null
+}

@@ -1,0 +1,95 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..7c222bf 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,84 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type {
++  ComboBoxProps,
++  ComboBoxStyles,
++  FieldState,
++  OptionState,
++} from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const MID = '@container (min-width: 480px)';
++const WIDE = '@container (min-width: 640px)';
++
++const theme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const s = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    alignItems: 'center',
++    columnGap: 12,
++    display: 'grid',
++    gridTemplateColumns: {
++      [WIDE]: 'auto 320px',
++      default: 'minmax(0, 1fr)',
++    },
++    justifyContent: 'start',
++    width: {
++      [MID]: 320,
++      [WIDE]: 'fit-content',
++      default: '100%',
++    },
++  },
++  label: {
++    gridColumn: '1',
++    gridRow: '1',
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDE]: '2', default: '1' },
++    gridRow: '1',
++  },
++  fieldHovered: { borderColor: colors.accent },
++  below: { gridColumn: { [WIDE]: '2', default: '1' } },
++  button: { borderRadius: 9999 },
++  popover: { borderRadius: 14 },
++  optionSelected: { backgroundColor: colors.accentSoft },
++  optionActive: { backgroundColor: colors.hover },
++  optionLabelSelected: { fontWeight: 400 },
++});
++
++const styles: ComboBoxStyles = {
++  root: s.root,
++  label: s.label,
++  field: ({ isHovered, isInvalid, isDisabled }: FieldState) => [
++    s.field,
++    isHovered && !isInvalid && !isDisabled && s.fieldHovered,
++  ],
++  button: s.button,
++  description: s.below,
++  error: s.below,
++  popover: s.popover,
++  option: ({ isSelected, isFocused, isHovered, isDisabled }: OptionState) =>
++    !isDisabled &&
++    (isFocused || isHovered ? s.optionActive : isSelected && s.optionSelected),
++  optionLabel: ({ isSelected }: OptionState) =>
++    isSelected && s.optionLabelSelected,
++};
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox {...props} styles={styles} theme={theme} />
++    </div>
++  );
+ }

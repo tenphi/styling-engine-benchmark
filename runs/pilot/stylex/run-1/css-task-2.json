@@ -1,0 +1,94 @@
+{
+  "total": {
+    "bytes": 9204,
+    "gzip": 2679
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 4200,
+    "gzip": 1651,
+    "rules": 109,
+    "selectors": 110,
+    "declarations": 111,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
+  },
+  "conflicts": 6,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (480px <= width < 640px) > .xj8582c.xj8582c"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x78zum5",
+          "@layer priority4 > @container (width >= 640px) > .x1p82rok.x1p82rok"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 640px) > .xyt1sbc.xyt1sbc"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1yrepcr",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x15406qy",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x11xpdln",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      }
+    ]
+  }
+}

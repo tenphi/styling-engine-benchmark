@@ -1,0 +1,310 @@
+{
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-2/sonnet",
+  "measuredAt": "2026-12-15T14:16:40.938Z",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "baseline": {
+    "build": true,
+    "typecheck": true,
+    "lint": true
+  },
+  "tasks": {
+    "1": {
+      "timedOut": false,
+      "wallMs": 91860,
+      "conformance": {
+        "score": 87.9,
+        "passed": 182,
+        "total": 207,
+        "regressions": null
+      },
+      "codeSize": {
+        "code": 3754,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/ComboBox.tsx",
+            "status": "M",
+            "before": 1542,
+            "after": 5296,
+            "delta": 3754,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 17205,
+          "gzip": 4157
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2219,
+          "gzip": 555,
+          "declarations": 26,
+          "blocks": 22
+        },
+        "bytes": 8487,
+        "gzip": 1850,
+        "rules": 92,
+        "selectors": 96,
+        "declarations": 143,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,3,0",
+        "unused": 4,
+        "blocks": 0,
+        "conflicts": 32
+      },
+      "cssChange": {
+        "bytes": 8487,
+        "gzip": 1850,
+        "rules": 92,
+        "selectors": 96,
+        "declarations": 143,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 4,
+        "blocks": 0,
+        "conflicts": 32,
+        "globalBytes": 2219
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 20,
+        "toolCalls": 9,
+        "toolErrors": 0,
+        "byTool": {
+          "Bash": 6,
+          "Read": 3
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [
+          "docs/tailwind"
+        ],
+        "docsReadChars": 16404,
+        "docsPageChars": 0,
+        "docsPages": {},
+        "docsSearches": 1,
+        "skillFilesRead": [],
+        "screenshotsViewed": 3,
+        "commands": {
+          "build": 0,
+          "typecheck": 2,
+          "lint": 3,
+          "format": 3,
+          "screenshot": 3
+        },
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
+      },
+      "cost": {
+        "ok": true,
+        "usd": 0.2345893,
+        "turns": 11,
+        "durationMs": 91118,
+        "apiMs": 75433,
+        "usage": {
+          "input_tokens": 18,
+          "cache_creation_input_tokens": 27853,
+          "cache_read_input_tokens": 246713,
+          "output_tokens": 9847,
+          "output_tokens_details": {
+            "thinking_tokens": 5342
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 27853,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 644,
+              "cache_read_input_tokens": 40071,
+              "cache_creation_input_tokens": 164,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 164
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    },
+    "2": {
+      "timedOut": false,
+      "wallMs": 67209,
+      "conformance": {
+        "score": 86.9,
+        "passed": 53,
+        "total": 61,
+        "regressions": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "codeSize": {
+        "code": 1017,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/CustomizedDemo.tsx",
+            "status": "M",
+            "before": 227,
+            "after": 1244,
+            "delta": 1017,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 18389,
+          "gzip": 4406
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2326,
+          "gzip": 585,
+          "declarations": 30,
+          "blocks": 22
+        },
+        "bytes": 9564,
+        "gzip": 2106,
+        "rules": 108,
+        "selectors": 112,
+        "declarations": 161,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,3,0",
+        "unused": 5,
+        "blocks": 0,
+        "conflicts": 39
+      },
+      "cssChange": {
+        "bytes": 1077,
+        "gzip": 256,
+        "rules": 16,
+        "selectors": 16,
+        "declarations": 18,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 1,
+        "blocks": 0,
+        "conflicts": 7,
+        "globalBytes": 107
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 21,
+        "toolCalls": 9,
+        "toolErrors": 0,
+        "byTool": {
+          "Read": 5,
+          "Write": 1,
+          "Bash": 3
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [],
+        "docsReadChars": 0,
+        "docsPageChars": 0,
+        "docsPages": {},
+        "docsSearches": 0,
+        "skillFilesRead": [],
+        "screenshotsViewed": 1,
+        "commands": {
+          "build": 2,
+          "typecheck": 2,
+          "lint": 3,
+          "format": 3,
+          "screenshot": 2
+        },
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
+      },
+      "cost": {
+        "ok": true,
+        "usd": 0.1520688,
+        "turns": 10,
+        "durationMs": 66834,
+        "apiMs": 39579,
+        "usage": {
+          "input_tokens": 10,
+          "cache_creation_input_tokens": 21054,
+          "cache_read_input_tokens": 131528,
+          "output_tokens": 5468,
+          "output_tokens_details": {
+            "thinking_tokens": 2989
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 21054,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 604,
+              "cache_read_input_tokens": 34630,
+              "cache_creation_input_tokens": 588,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 588
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    }
+  }
+}

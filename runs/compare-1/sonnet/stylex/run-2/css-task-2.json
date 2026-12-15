@@ -1,0 +1,177 @@
+{
+  "total": {
+    "bytes": 9408,
+    "gzip": 2711
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 4337,
+    "gzip": 1680,
+    "rules": 113,
+    "selectors": 114,
+    "declarations": 115,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
+  },
+  "conflicts": 14,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 480px) > .xte4qko.xte4qko"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1o1pmfc",
+          "@layer priority4 > @container (width >= 640px) > .xewschk.xewschk"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x78zum5",
+          "@layer priority4 > @container (width >= 640px) > .x1xjxdom.x1xjxdom"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1noms9b",
+          "@layer priority4 > @container (width >= 640px) > .x19ty2us.x19ty2us"
+        ],
+        "properties": [
+          "grid-template-columns"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 640px) > .x83f9ye.x83f9ye"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > @container (width >= 480px) > .xte4qko.xte4qko",
+          "@layer priority5 > @container (width >= 640px) > .x83f9ye.x83f9ye"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .xm5moh1",
+          "@layer priority3 > @container (width >= 640px) > .x1j11rt.x1j11rt"
+        ],
+        "properties": [
+          "grid-column-end",
+          "grid-column-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .x15daork",
+          "@layer priority3 > @container (width >= 640px) > .x1ela3y.x1ela3y"
+        ],
+        "properties": [
+          "grid-row-end",
+          "grid-row-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1oa3qoh",
+          "@layer priority4 > @container (width >= 640px) > .x5padxf.x5padxf"
+        ],
+        "properties": [
+          "align-self"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .xm5moh1",
+          "@layer priority3 > @container (width >= 640px) > .x1ya39ey.x1ya39ey"
+        ],
+        "properties": [
+          "grid-column-end",
+          "grid-column-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1fw7m8y",
+          "@layer priority4 > .xu4o1hq:is([data-focused], [data-hovered])"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1yrepcr",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x15406qy",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x11xpdln",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x4wkmsb.x4wkmsb"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      }
+    ]
+  }
+}

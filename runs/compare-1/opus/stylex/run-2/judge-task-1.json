@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "stylex",
+  "run": 2,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "18811752cf1220d85cc9cc47ed1b1031e42f6726",
+  "inputHash": "2207b1b5b7ab0fcaeb8b95525dc13690e196db993a9a8711587015f312aa1855",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:55-79 `ComboBoxPartStates` covers root…optionLabel; each part spreads `custom(userStyles.<part>, …)` (e.g. :459, :472, :488, :498, :511, :521, :532, :541, :561, :569, :585, :600, :609)",
+      "reason": "The root and all 12 parts in the spec's table take user StyleX styles through the `styles` prop. They are applied last, so no edit to ComboBox.tsx is needed."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:51-52 `PartStyle = StyleXStyles | ((state) => StyleXStyles)`; :480-488 field receives `{ ...rp, ...state }` including isHovered",
+      "reason": "Each part's style can be a function of the ComboBox state and the part's React Aria render props. That lets a user style one state, such as the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:94 `theme?: Theme<typeof colors>`; applied at :457 (root) and :554 (popover)",
+      "reason": "A `stylex.createTheme` passed to one instance changes the token values only inside that instance's root and its popover, which renders outside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:81-95 props add only `styles` and `theme` besides the spec's own",
+      "reason": "The component has no props that only switch a look on or off. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:406-421 `stylex.props(getStyles(renderProps))`; `className`/`style` omitted from props at :83",
+      "reason": "Customization goes through `stylex.create` styles and `stylex.createTheme` themes, merged by `stylex.props`. It does not use inline style or a plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:488 `custom(userStyles.field, s)` is the last entry in the stylex.props array",
+      "reason": "StyleX merges styles so the last one wins for each property, and user styles come last. They override the built-in styles without `!important` or extra selector specificity."
+    }
+  ],
+  "cost": {
+    "usd": 0.1772194,
+    "turns": 2,
+    "durationMs": 15770
+  },
+  "reviewed": null
+}

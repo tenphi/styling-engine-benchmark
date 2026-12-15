@@ -1,0 +1,71 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..66e5f13 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,61 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const container = css({ width: '100%', containerType: 'inline-size' });
++
++// Re-point the accent tokens at the brand ones, for this ComboBox only.
++// `classNames.tokens` reaches both the root and the popover.
++const tokens = css({
++  '--colors-accent': 'var(--colors-brand)',
++  '--colors-accent-soft': 'var(--colors-brand-soft)',
++  '--colors-focus': 'var(--colors-brand-focus)',
++});
++
++const root = css({
++  width: '100%',
++  '@container (min-width: 480px)': { width: '320px' },
++  '@container (min-width: 640px)': {
++    width: 'fit-content',
++    display: 'grid',
++    gridTemplateColumns: 'auto 320px',
++    columnGap: '12px',
++    rowGap: '6px',
++    alignItems: 'center',
++  },
++});
++
++const classNames: NonNullable<ComboBoxProps['classNames']> = {
++  tokens,
++  label: css({
++    '@container (min-width: 640px)': { gridColumn: '1', gridRow: '1' },
++  }),
++  description: css({ '@container (min-width: 640px)': { gridColumn: '2' } }),
++  error: css({ '@container (min-width: 640px)': { gridColumn: '2' } }),
++  field: css({
++    '@container (min-width: 640px)': { gridColumn: '2', gridRow: '1' },
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    '&[data-hovered]:not([data-invalid]):not([data-disabled])': {
++      borderColor: 'accent',
++    },
++  }),
++  button: css({ borderRadius: '9999px' }),
++  popover: css({ borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-disabled])': { backgroundColor: 'accent-soft' },
++    '&[data-selected][data-focused], &[data-selected][data-hovered]': {
++      backgroundColor: 'hover',
++    },
++  }),
++  optionLabel: css({ '[data-selected] > &': { fontWeight: '400' } }),
++};
++
++/** The ComboBox, customized through `className` and `classNames`. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox {...props} className={root} classNames={classNames} />
++    </div>
++  );
+ }

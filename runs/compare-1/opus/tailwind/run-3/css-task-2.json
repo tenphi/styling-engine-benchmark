@@ -1,0 +1,571 @@
+{
+  "total": {
+    "bytes": 18662,
+    "gzip": 4398
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 9783,
+    "gzip": 2084,
+    "rules": 112,
+    "selectors": 115,
+    "declarations": 170,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,4,0",
+    "unused": 2,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 2380,
+    "gzip": 602,
+    "declarations": 32,
+    "blocks": 22
+  },
+  "conflicts": 50,
+  "details": {
+    "unused": [
+      "@layer properties > @supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))) > *,:before,:after,::backdrop",
+      "@layer utilities > @container (width>=640px) > .\\@min-\\[640px\\]\\:col-start-2"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer utilities > .border-2",
+          "@layer utilities > .border-solid"
+        ],
+        "properties": [
+          "border-bottom-style",
+          "border-left-style",
+          "border-right-style",
+          "border-top-style"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .outline-0",
+          "@layer utilities > .outline-solid"
+        ],
+        "properties": [
+          "outline-style"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .duration-150",
+          "@layer utilities > .transition-\\[border-color\\,outline-color\\]"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ease-out",
+          "@layer utilities > .transition-\\[border-color\\,outline-color\\]"
+        ],
+        "properties": [
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .w-full",
+          "@layer utilities > @container (width>=480px) > .\\@min-\\[480px\\]\\:w-80"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .flex",
+          "@layer utilities > @container (width>=640px) > .\\@min-\\[640px\\]\\:grid"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .w-full",
+          "@layer utilities > @container (width>=640px) > .\\@min-\\[640px\\]\\:w-fit"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .gap-1\\.5",
+          "@layer utilities > @container (width>=640px) > .\\@min-\\[640px\\]\\:gap-x-3"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > @container (width>=480px) > .\\@min-\\[480px\\]\\:w-80",
+          "@layer utilities > @container (width>=640px) > .\\@min-\\[640px\\]\\:w-fit"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .duration-150",
+          "@layer utilities > .transition-\\[background-color\\]"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ease-out",
+          "@layer utilities > .transition-\\[background-color\\]"
+        ],
+        "properties": [
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border-border",
+          "@layer utilities > .data-hovered\\:border-accent[data-hovered]"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-transparent",
+          "@layer utilities > .data-hovered\\:bg-hover[data-hovered]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border-border",
+          "@layer utilities > .focus-within\\:border-accent:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus-within\\:outline-2:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .outline-0"
+        ],
+        "properties": [
+          "outline-style",
+          "outline-width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus-within\\:outline-focus:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .outline-transparent"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus-within\\:outline-2:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .outline-solid"
+        ],
+        "properties": [
+          "outline-style"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border-border",
+          "@layer utilities > .invalid\\:not-disabled\\:border-danger:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):not(:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled))"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .data-hovered\\:border-accent[data-hovered]",
+          "@layer utilities > .invalid\\:not-disabled\\:border-danger:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):not(:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled))"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .invalid\\:focus-within\\:outline-danger-focus:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .outline-transparent"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus-within\\:border-accent:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .invalid\\:not-disabled\\:border-danger:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):not(:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled))"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .focus-within\\:outline-focus:is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)",
+          "@layer utilities > .invalid\\:focus-within\\:outline-danger-focus:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):is(:where([data-rac])[data-focus-within],:where(:not([data-rac])):focus-within)"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border-border",
+          "@layer utilities > .disabled\\:border-border:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-field",
+          "@layer utilities > .disabled\\:bg-field-disabled:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:text-text-disabled:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)",
+          "@layer utilities > .text-text"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:outline-0:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)",
+          "@layer utilities > .outline-0"
+        ],
+        "properties": [
+          "outline-style",
+          "outline-width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .disabled\\:outline-0:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)",
+          "@layer utilities > .outline-solid"
+        ],
+        "properties": [
+          "outline-style"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border",
+          "@layer utilities > .border-solid"
+        ],
+        "properties": [
+          "border-bottom-style",
+          "border-left-style",
+          "border-right-style",
+          "border-top-style"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .duration-150",
+          "@layer utilities > .transition-\\[opacity\\,translate\\]"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ease-out",
+          "@layer utilities > .transition-\\[opacity\\,translate\\]"
+        ],
+        "properties": [
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-transparent",
+          "@layer utilities > .data-focused\\:bg-hover[data-focused]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .font-normal",
+          "@layer utilities > :is(:where(.group\\/option)[data-selected] .group-selected\\/option\\:font-normal)"
+        ],
+        "properties": [
+          "--tw-font-weight",
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-transparent",
+          "@layer utilities > .selected\\:not-data-focused\\:not-data-hovered\\:bg-accent-soft[data-selected]:not([data-focused]):not([data-hovered])"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .invisible",
+          "@layer utilities > :is(:where(.group\\/option)[data-selected] .group-selected\\/option\\:visible)"
+        ],
+        "properties": [
+          "visibility"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">check\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .data-focused\\:bg-hover[data-focused]",
+          "@layer utilities > .data-hovered\\:bg-hover[data-hovered]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .duration-150",
+          "@layer utilities > .transition-\\[rotate\\]"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .ease-out",
+          "@layer utilities > .transition-\\[rotate\\]"
+        ],
+        "properties": [
+          "transition-timing-function"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .border-border",
+          "@layer utilities > .data-hovered\\:border-border-strong[data-hovered]"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .data-hovered\\:border-border-strong[data-hovered]",
+          "@layer utilities > .invalid\\:not-disabled\\:border-danger:is(:where([data-rac])[data-invalid],:where(:not([data-rac])):invalid):not(:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled))"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .text-text",
+          "@layer utilities > :is(:where(.group\\/combobox):is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled) .group-disabled\\/combobox\\:text-text-disabled)"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .text-text-soft",
+          "@layer utilities > :is(:where(.group\\/combobox):is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled) .group-disabled\\/combobox\\:text-text-disabled)"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"icon\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-transparent",
+          "@layer utilities > .disabled\\:bg-transparent:is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled)"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .bg-transparent",
+          "@layer utilities > .pressed\\:bg-pressed[data-pressed]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .data-hovered\\:bg-hover[data-hovered]",
+          "@layer utilities > .pressed\\:bg-pressed[data-pressed]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .font-normal",
+          "@layer utilities > :is(:where(.group\\/option)[data-selected] .group-selected\\/option\\:font-semibold)"
+        ],
+        "properties": [
+          "--tw-font-weight",
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .text-text",
+          "@layer utilities > :is(:where(.group\\/option):is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled) .group-disabled\\/option\\:text-text-disabled)"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":4,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .invisible",
+          "@layer utilities > :is(:where(.group\\/option):is(:where([data-rac])[data-disabled],:where(:not([data-rac])):disabled) .group-disabled\\/option\\:invisible)"
+        ],
+        "properties": [
+          "visibility"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":4,\"text\":\">check\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .transition-\\[border-color\\,outline-color\\]",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motion-reduce\\:transition-none"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .transition-\\[background-color\\]",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motion-reduce\\:transition-none"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .transition-\\[rotate\\]",
+          "@layer utilities > @media (prefers-reduced-motion:reduce) > .motion-reduce\\:transition-none"
+        ],
+        "properties": [
+          "transition-property"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"icon\\\"]\"}"
+      }
+    ]
+  }
+}

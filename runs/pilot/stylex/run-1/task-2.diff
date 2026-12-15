@@ -1,0 +1,99 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..dc5972a 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,90 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const WIDE = '@container (480px <= width < 640px)';
++const WIDER = '@container (width >= 640px)';
++
++/** The accent tokens take the brand values, in the field and the popover. */
++const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a pill field with a round button and brand
++ * accents, sized by the width of its own size container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(styles.container)}>
++      <ComboBox {...props} theme={brandTheme} styles={custom} />
++    </div>
++  );
+ }
++
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  // From 640px, the root is a grid: the label on the left, then the field
++  // and the text under it.
++  root: {
++    alignItems: { [WIDER]: 'center', default: null },
++    columnGap: { [WIDER]: 12, default: null },
++    display: { [WIDER]: 'grid', default: 'flex' },
++    gridTemplateColumns: { [WIDER]: 'auto 320px', default: null },
++    width: { [WIDE]: 320, [WIDER]: 'fit-content', default: '100%' },
++  },
++  label: {
++    gridColumn: { [WIDER]: '1', default: null },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDER]: '2', default: null },
++  },
++  fieldHovered: {
++    borderColor: colors.accent,
++  },
++  belowField: {
++    gridColumn: { [WIDER]: '2', default: null },
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  optionSelected: {
++    backgroundColor: colors.accentSoft,
++  },
++  optionLabel: {
++    fontWeight: 400,
++  },
++});
++
++const custom: ComboBoxStyles = {
++  root: styles.root,
++  label: styles.label,
++  field: (f) => [
++    styles.field,
++    f.isHovered && !f.isInvalid && !f.isDisabled && styles.fieldHovered,
++  ],
++  button: styles.button,
++  description: styles.belowField,
++  error: styles.belowField,
++  popover: styles.popover,
++  option: (o) => [
++    o.isSelected &&
++      !o.isFocused &&
++      !o.isHovered &&
++      !o.isDisabled &&
++      styles.optionSelected,
++  ],
++  optionLabel: styles.optionLabel,
++};

@@ -1,0 +1,42 @@
+{
+  "total": {
+    "bytes": 31400,
+    "gzip": 4275
+  },
+  "runtime": {
+    "bytes": 30821
+  },
+  "component": {
+    "bytes": 20923,
+    "gzip": 2402,
+    "rules": 133,
+    "selectors": 133,
+    "declarations": 316,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 8,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 8066,
+    "gzip": 1621,
+    "declarations": 87,
+    "blocks": 49
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".t5ymdsr.t5ymdsr [data-element=\"Description\"]",
+      "@container (not (width >= 640px)) > .t5ymdsr.t5ymdsr [data-element=\"Description\"]",
+      ".t5ymdsr.t5ymdsr [data-element=\"Error\"]",
+      "@container (not (width >= 640px)) > .t5ymdsr.t5ymdsr [data-element=\"Error\"]",
+      "@container (width >= 640px) > .t5ymdsr.t5ymdsr [data-element=\"Description\"]",
+      "@container (width >= 640px) > .t5ymdsr.t5ymdsr [data-element=\"Error\"]",
+      ".t1qzqwpx.t1qzqwpx:where([data-size=\"small\"])",
+      ".t1lu9zwm.t1lu9zwm:where([data-disabled]) [data-element=\"OptionLabel\"]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "engine": "Panda CSS",
+  "tokens": "tokens.ts",
+  "docs": "docs/panda",
+  "tsconfigInclude": ["styled-system", "panda.config.ts", "tokens.ts"],
+  "copy": [
+    {
+      "from": "node_modules/@pandacss/dev/skills",
+      "to": ".claude/skills"
+    }
+  ]
+}

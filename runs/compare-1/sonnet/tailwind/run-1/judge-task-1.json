@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "1a6822ca981bcd1a4d8743cf7ac5fb320c453fb2",
+  "inputHash": "91cec8eededfec1d09b38a7706e14a640596f9721d55a4103d5b95bb94f305eb",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:62-64 `composeRenderProps(className, (custom) => twMerge(..., custom))` plus :154 `UNSTABLE_portalContainer={root ?? undefined}`",
+      "reason": "The root takes a merged className. The popover is portaled into the root, so descendant arbitrary variants like `[&_[data-part=option-label]]:italic` reach every part, the popover included, without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:90 `state-hovered:border-border-strong`; summary `[&_[data-part=field][data-hovered]]:border-brand`",
+      "reason": "React Aria puts data-hovered, data-pressed, data-selected and similar attributes on the parts. The user can match them from the root's className, and the extra attribute gives that selector more specificity than the component's state rules."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:82 `border-border bg-field`, :157 `bg-popover shadow-[...var(--color-shadow)]`, :154 popover portaled into root",
+      "reason": "Every color goes through theme CSS variables. Setting `[--color-accent:...]` on one root's className changes them only for that instance, and the popover inherits them because it renders inside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:26-36 props are items, label, placeholder, description, errorMessage, size",
+      "reason": "The only props added are className (inherited) and the spec's own size. There are no look-toggle props."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/index.css:8-11 `@custom-variant state-hovered ...`; ComboBox.tsx uses Tailwind utility classes and twMerge",
+      "reason": "Customization is done with Tailwind classes, arbitrary variants and Tailwind's @custom-variant and @theme. No inline style or separate plain CSS file is used."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": false,
+      "evidence": "Summary: \"overriding a part's default style, such as `[&_[data-part=field]]:border-x`, can also override that part's state styles\"; ComboBox.tsx:114 `hover:bg-hover`, :118 `pressed:bg-pressed`, :189 `group-selected/option:group-not-data-disabled/option:visible`",
+      "reason": "Parts can only be reached through descendant selectors from the root, so whether an override wins depends on specificity and rule order, not a clean merge. An override can tie with state rules like hover and pressed, or lose to them, as with the chained group variants on the check. It can also wipe out the state styles, which the summary admits."
+    }
+  ],
+  "cost": {
+    "usd": 0.1088034,
+    "turns": 2,
+    "durationMs": 21568
+  },
+  "reviewed": null
+}

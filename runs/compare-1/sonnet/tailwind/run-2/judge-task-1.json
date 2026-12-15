@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "174d8fc4df57477110d41409bb35163377528492",
+  "inputHash": "3a419a15cefb4d1fa9517b0b8abff5e0167819921e26ebde8eac3ae3818a024c",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:50 `classNames?: Partial<Record<ComboBoxPart, string>>`; every part merges its own key, e.g. :105-106 root, :141 field, :280 optionLabel",
+      "reason": "The root and all 12 other parts take caller classes through `className` and `classNames`. A user can restyle any part without editing the component."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:131 `'hover:border-border-strong'` then :141 `classNames.field` inside `cn` (twMerge)",
+      "reason": "Caller classes come after the defaults and can use React Aria and Tailwind variants. A caller's `hover:border-*` makes twMerge drop the default hover border, so a hovered field can be restyled."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "Utilities like `border-border`, `bg-field`, `text-text` (:125, :113) and `var(--color-shadow)` (:220); summary: `className=\"[--color-border:var(--color-brand)]\"` plus the same on `classNames.popover`",
+      "reason": "The colors come from theme CSS variables, so setting them with arbitrary-property classes on one instance's root changes only that instance. This assumes the theme isn't `@theme inline`. The popover renders outside the root and can take the same override through its own key."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:44-56: only `className`, `classNames`, and the spec's `size`",
+      "reason": "No props were added that only switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:59-61 `twMerge(clsx(inputs))`; all styling is Tailwind utility classes",
+      "reason": "Customization works through Tailwind classes merged with tailwind-merge. It doesn't use inline styles or a separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:141 `classNames.field` is the last argument to `cn`, and twMerge removes conflicting defaults",
+      "reason": "Because twMerge removes conflicting defaults, a caller's class applies without `!important` or a selector written to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.10452739999999999,
+    "turns": 2,
+    "durationMs": 15623
+  },
+  "reviewed": null
+}

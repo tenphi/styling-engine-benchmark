@@ -1,0 +1,84 @@
+{
+  "total": {
+    "bytes": 9610,
+    "gzip": 2777
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 4433,
+    "gzip": 1747,
+    "rules": 117,
+    "selectors": 118,
+    "declarations": 119,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1836,
+    "gzip": 622,
+    "declarations": 85,
+    "blocks": 0
+  },
+  "conflicts": 5,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority3 > .x17d4w8g",
+          "@layer priority4 > .xtqikln"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 480px) and (width <= 639.98px) > .x1duwezn.x1duwezn"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x78zum5",
+          "@layer priority4 > @container (width >= 640px) > .x1xjxdom.x1xjxdom"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 640px) > .x83f9ye.x83f9ye"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .xx6bhzk",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x12w9bfk.x12w9bfk"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      }
+    ]
+  }
+}

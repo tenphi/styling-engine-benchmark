@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 3,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "44d948bb6316558f3d0308bcfbe8fd89ad052445",
+  "inputHash": "489cfe5c5c9e66c7c01f8ba7f566b1072285d47c4b806dac20e06009231a0e36",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:223-236 styles/fieldStyles/buttonStyles/popoverStyles/optionStyles; data-element on Label, Input, Icon, Description, Error, List, Check, Label (273-322)",
+      "reason": "Each part can be styled through a Tasty style prop. The root, field, button, popover and option are Tasty components that take their own `styles`. The label, input, placeholder, icon, description, error, list, check and option label are sub-elements tagged with `data-element`, so they are styled from those same props."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:71-77 border state map on FieldElement; fieldStyles passed at line 276",
+      "reason": "Users can pass `fieldStyles={{ border: { hovered: ... } }}` and the other per-part style props. Tasty's state maps can target React Aria states such as `hovered`, `selected` and `open` from outside the file."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:268 tokens={tokens} on root and :307 on PopoverElement",
+      "reason": "The `tokens` prop is applied to the root and also to the popover, which renders in a portal. Changing token values therefore affects only that one ComboBox instance."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:213-237 props: size, styles, tokens, mods, *Styles",
+      "reason": "No prop exists only to switch a look on or off. Apart from the spec's `size`, the only new props are generic style, token and mod inputs."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:215 omits 'className' | 'style'; styling via tasty() styles/tokens props",
+      "reason": "All customization goes through Tasty's `styles` and `tokens` API. The agent removed `className` and `style` from the props, and there is no plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:267 styles={styles}, 276 styles={fieldStyles}",
+      "reason": "Style props are merged into the Tasty styles that generate the classes. Overrides replace the base values directly, with no `!important` and no selector tuned to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.13715940000000001,
+    "turns": 2,
+    "durationMs": 16685
+  },
+  "reviewed": null
+}

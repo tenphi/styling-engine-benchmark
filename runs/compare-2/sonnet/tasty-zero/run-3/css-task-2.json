@@ -1,0 +1,43 @@
+{
+  "total": {
+    "bytes": 30004,
+    "gzip": 3687
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 25310,
+    "gzip": 2453,
+    "rules": 150,
+    "selectors": 159,
+    "declarations": 376,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 9,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4100,
+    "gzip": 1075,
+    "declarations": 87,
+    "blocks": 16
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tsbba0fa.tsbba0fa [data-element=Description]",
+      "@container not (width>=640px) > .tsbba0fa.tsbba0fa [data-element=Description]",
+      ".tsbba0fa.tsbba0fa [data-element=Error]",
+      "@container not (width>=640px) > .tsbba0fa.tsbba0fa [data-element=Error]",
+      ".tsbba0fa.tsbba0fa:where([data-size=small]) [data-element=Button]",
+      "@container (width>=640px) > .tsbba0fa.tsbba0fa [data-element=Description],.tsbba0fa.tsbba0fa [data-element=Error]",
+      ".tsbba0fa.tsbba0fa:where([data-size=small]) [data-element=Field]",
+      ".ts82ceab.ts82ceab:where([data-size=small])",
+      ".tse706ba.tse706ba:where([data-disabled]) [data-element=OptionLabel]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

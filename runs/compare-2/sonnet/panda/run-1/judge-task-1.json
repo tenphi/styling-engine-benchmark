@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 1,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "93964582664ef530a0ec2a4fadf8d6f004c8662a96398836cce4634f2c082ea3",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:42 `classNames?: Partial<Record<ComboBoxPart | 'theme', string>>`; applied per part e.g. :91 `cx(c.field, classNames.field)`",
+      "reason": "Every slot from the spec table, plus root (which also takes className), accepts an external class without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "Summary example `field: css({ _hover: { borderColor: 'brand' } })`; recipe states at comboBox.recipe.ts:58 `'&[data-hovered]'`",
+      "reason": "Users can pass css() classes with _hover or '&[data-hovered]' conditions per part; these land in the utilities layer and override recipe state styles."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:85 `cx(c.root, classNames.theme, ...)` and :123 `cx(c.popover, classNames.theme, ...)`",
+      "reason": "A per-instance theme class sets --colors-* variables on root and the portaled popover, scoping token changes to one ComboBox."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:29-42 props: items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "Only the spec's size prop and a generic classNames prop were added; no look-toggle props."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "panda.config.ts:31 `slotRecipes: { comboBox: comboBoxRecipe }`; overrides via Panda `css()`",
+      "reason": "Styling and customization use Panda's slot recipe and css() utilities, not inline styles or a plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:37-38 `They land in the utilities layer, so they win over the recipe`",
+      "reason": "Panda places recipes in the recipes layer and css() output in the later utilities layer, so overrides win by layer order without !important or specificity hacks."
+    }
+  ],
+  "cost": {
+    "usd": 0.1370394,
+    "turns": 2,
+    "durationMs": 14852
+  },
+  "reviewed": null
+}

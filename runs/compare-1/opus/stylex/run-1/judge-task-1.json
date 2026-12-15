@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "stylex",
+  "run": 1,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "c31480bb15ed0ff4f07f2f0f81d19637be39d51e",
+  "inputHash": "7d1ed346f0663bc5ebb68ccfe7e98f773016aa83f4d24275dd6e631127e6b09a",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "ComboBox.tsx:72-86 `interface ComboBoxStyles { root?, label?, field?, input?, button?, icon?, description?, error?, popover?, listbox?, option?, check?, optionLabel? }`, each resolved last, e.g. :425, :453, :582",
+      "reason": "Every part in the spec plus the root has a `styles` key. Each one is passed into the part's stylex.props after the built-in styles."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "ComboBox.tsx:64-65 `StyleXStyles | ((state: State) => StyleXStyles)`; :453-457 field gets `{...field, size, isOpen}` including isHovered",
+      "reason": "A part style can be a function of the React Aria render state, so a user can return a hovered-field border only when `isHovered` is true."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "ComboBox.tsx:104 `theme?: Theme<typeof colors>`; :422-428 and :525-536 `ariaProps(..., theme)` on root and popover",
+      "reason": "A stylex.createTheme of the color tokens is applied to this instance's root and its portaled popover only, so other ComboBoxes are unaffected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:92-104 props are items, label, placeholder, description, errorMessage, size, styles, theme",
+      "reason": "No boolean or variant props exist only for looks. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "ComboBox.tsx:383-395 `stylex.props(theme, get(values))`; `styles` takes stylex.create styles and `theme` takes stylex.createTheme",
+      "reason": "Customization goes through StyleX style objects and themes merged by stylex.props, with no plain CSS file or inline-style API."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "ComboBox.tsx:453 / :582 user style is the last argument to stylex.props; comment at :68-70 `applied after the ComboBox's own styles, so they win`",
+      "reason": "stylex.props merges by order, so the user's style replaces the same property without !important. Caveat: the page's gallery.css reset still beats StyleX for the input's color and font."
+    }
+  ],
+  "cost": {
+    "usd": 0.18347940000000001,
+    "turns": 2,
+    "durationMs": 18035
+  },
+  "reviewed": null
+}

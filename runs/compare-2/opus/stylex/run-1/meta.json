@@ -1,0 +1,32 @@
+{
+  "engine": "stylex",
+  "run": 1,
+  "label": "compare-2",
+  "model": "opus",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-opus-stylex-1/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T14:26:50.435Z",
+      "durationMs": 204581,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "990b8267832997111066f2ab57c0f9395ece79c5"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T14:30:15.022Z",
+      "durationMs": 103977,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "918f578b7f6df5deb3e14c39925e6047d53f17ee"
+    }
+  ]
+}

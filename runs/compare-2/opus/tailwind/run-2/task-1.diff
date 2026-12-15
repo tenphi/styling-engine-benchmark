@@ -1,0 +1,286 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..cc8267f 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,266 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
++  composeRenderProps,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
++import { clsx } from 'clsx';
++import type { ClassValue } from 'clsx';
++import { twMerge } from 'tailwind-merge';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
++/**
++ * The parts of the ComboBox that take extra classes, named after their
++ * `data-part` attribute (`option-label` is `optionLabel`). The root takes the
++ * `className` prop.
++ */
++export type ComboBoxPart =
++  | 'label'
++  | 'field'
++  | 'input'
++  | 'button'
++  | 'icon'
++  | 'description'
++  | 'error'
++  | 'popover'
++  | 'listbox'
++  | 'option'
++  | 'check'
++  | 'optionLabel';
++
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /**
++   * Tailwind classes for each part, merged over the default classes with
++   * `tailwind-merge`: a class replaces the default class of the same utility
++   * and the same variants, for example `hover:border-brand` on `field`.
++   */
++  classNames?: Partial<Record<ComboBoxPart, string>>;
++}
++
++/** Joins classes, and lets later classes replace conflicting earlier ones. */
++function cn(...classes: ClassValue[]) {
++  return twMerge(clsx(classes));
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with Tailwind CSS.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+- * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ * `data-size` attribute. Customize it with Tailwind classes: `className` for
++ * the root and `classNames` for the other parts. Color tokens are theme
++ * variables, so an arbitrary property such as
++ * `[--color-accent:var(--color-brand)]` changes a token for one ComboBox (the
++ * popover is rendered in a portal, so give it the same class through
++ * `classNames.popover`).
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
++  classNames = {},
+   ...props
+ }: ComboBoxProps) {
++  const small = size === 'small';
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={composeRenderProps(className, (userClassName) =>
++        cn('group/combobox flex w-60 flex-col gap-1.5', userClassName),
++      )}
++    >
++      <Label
++        data-part="label"
++        className={cn(
++          'text-xs/4 font-semibold text-text',
++          'group-disabled/combobox:text-text-disabled',
++          classNames.label,
++        )}
++      >
++        {label}
++      </Label>
++      <Group
++        data-part="field"
++        className={cn(
++          'flex items-center gap-1 border border-solid border-border bg-field',
++          'pr-1 outline-2 outline-offset-0 outline-transparent',
++          'transition-[border-color,outline-color] duration-150 ease-out',
++          'invalid:border-danger',
++          'focus-within:border-accent focus-within:outline-focus',
++          'invalid:focus-within:border-danger',
++          'invalid:focus-within:outline-danger-focus',
++          'hover:border-border-strong',
++          'invalid:hover:border-danger',
++          'focus-within:hover:border-accent',
++          'disabled:border-border disabled:bg-field-disabled',
++          // The input inherits its text styles too: page styles that set
++          // `font: inherit` on inputs still give it the right ones.
++          'text-sm/5 font-normal text-text',
++          'disabled:text-text-disabled',
++          'motion-reduce:transition-none',
++          small ? 'h-8 rounded-md pl-2.5' : 'h-10 rounded-lg pl-3',
++          classNames.field,
++        )}
++      >
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className={cn(
++            'min-w-0 flex-1 border-0 bg-transparent p-0 text-sm/5 font-normal',
++            'text-text outline-none',
++            'placeholder:text-text-soft',
++            'disabled:text-text-disabled',
++            'disabled:placeholder:text-text-disabled',
++            classNames.input,
++          )}
++        />
++        <Button
++          data-part="button"
++          className={cn(
++            'flex shrink-0 items-center justify-center border-0',
++            'bg-transparent p-0 transition-[background-color] duration-150',
++            'ease-out outline-none',
++            'hover:bg-hover',
++            'disabled:bg-transparent',
++            'motion-reduce:transition-none',
++            'pressed:bg-pressed',
++            small ? 'size-6 rounded-sm' : 'size-8 rounded-md',
++            classNames.button,
++          )}
++        >
++          <ChevronIcon
++            data-part="icon"
++            className={cn(
++              'shrink-0 text-text-soft transition-[rotate] duration-150',
++              'ease-out',
++              'group-open/combobox:rotate-180',
++              'group-disabled/combobox:text-text-disabled',
++              'motion-reduce:transition-none',
++              classNames.icon,
++            )}
++          />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={cn(
++            'text-xs/4 font-normal text-text-soft',
++            classNames.description,
++          )}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className={cn(
++            'text-xs/4 font-normal text-danger-text',
++            classNames.error,
++          )}
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={cn(
++          'flex w-(--trigger-width) flex-col overflow-hidden border',
++          'border-solid border-border bg-popover',
++          'shadow-[0_8px_24px_0_var(--color-shadow)]',
++          'transition-[opacity,translate] duration-150 ease-out',
++          'motion-reduce:transition-none',
++          'entering:-translate-y-1 entering:opacity-0',
++          'placement-top:entering:translate-y-1',
++          'exiting:-translate-y-1 exiting:opacity-0 exiting:duration-100',
++          'exiting:ease-in',
++          'placement-top:exiting:translate-y-1',
++          small ? 'rounded-lg' : 'rounded-[10px]',
++          classNames.popover,
++        )}
++      >
++        <ListBox
++          data-part="listbox"
++          className={cn(
++            'flex min-h-0 flex-1 flex-col overflow-auto p-1 outline-none',
++            classNames.listbox,
++          )}
++        >
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={cn(
++                'group/option flex shrink-0 cursor-default items-center gap-2',
++                'bg-transparent px-2 outline-none',
++                'hover:bg-hover',
++                'focus:bg-hover',
++                'disabled:bg-transparent',
++                small ? 'h-7 rounded-sm' : 'h-8 rounded-md',
++                classNames.option,
++              )}
++            >
++              <CheckIcon
++                data-part="check"
++                className={cn(
++                  'invisible shrink-0 text-accent',
++                  'group-disabled/option:invisible',
++                  'group-selected/option:visible',
++                  'group-selected/option:group-disabled/option:invisible',
++                  classNames.check,
++                )}
++              />
++              <span
++                data-part="option-label"
++                className={cn(
++                  'min-w-0 truncate text-sm/5 font-normal text-text',
++                  'group-disabled/option:text-text-disabled',
++                  'group-selected/option:font-semibold',
++                  classNames.optionLabel,
++                )}
++              >
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

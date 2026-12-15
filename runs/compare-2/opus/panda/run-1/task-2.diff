@@ -1,0 +1,80 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..7063771 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,72 @@
++import { cq } from '../styled-system/patterns';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: sized by the width of its own container, with a
++ * pill field, a round button and the brand colors as accent colors.
++ *
++ * The field and the popover reference the color tokens through their CSS
++ * variables, so pointing `--colors-accent`, `--colors-accent-soft` and
++ * `--colors-focus` at the brand tokens recolors this ComboBox only. The
++ * popover renders in a portal, so it gets the overrides too.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={cq({ width: 'full' })}>
++      <ComboBox
++        {...props}
++        css={{
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          width: 'full',
++          '@container (min-width: 480px)': { width: '80' },
++          '@container (min-width: 640px)': {
++            display: 'grid',
++            gridTemplateColumns: 'auto token(sizes.80)',
++            alignItems: 'center',
++            columnGap: '3',
++            rowGap: '1.5',
++            width: 'fit-content',
++          },
++        }}
++        labelCss={{
++          '@container (min-width: 640px)': {
++            gridColumn: '1',
++            gridRow: '1',
++          },
++        }}
++        fieldCss={{
++          borderWidth: '2px',
++          borderRadius: 'full',
++          '&[data-hovered]:not([data-invalid], [data-disabled])': {
++            borderColor: 'accent',
++          },
++          '@container (min-width: 640px)': {
++            gridColumn: '2',
++            gridRow: '1',
++          },
++        }}
++        buttonCss={{ borderRadius: 'full' }}
++        descriptionCss={{
++          '@container (min-width: 640px)': { gridColumn: '2' },
++        }}
++        errorCss={{
++          '@container (min-width: 640px)': { gridColumn: '2' },
++        }}
++        popoverCss={{
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          borderRadius: '14px',
++        }}
++        optionCss={{
++          '&[data-selected]:not([data-hovered], [data-focused], [data-disabled])':
++            { background: 'accent-soft' },
++        }}
++        optionLabelCss={{ _optionSelected: { fontWeight: 'normal' } }}
++      />
++    </div>
++  );
+ }

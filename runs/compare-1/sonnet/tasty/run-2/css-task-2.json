@@ -1,0 +1,35 @@
+{
+  "total": {
+    "bytes": 23909,
+    "gzip": 3989
+  },
+  "runtime": {
+    "bytes": 23330
+  },
+  "component": {
+    "bytes": 14247,
+    "gzip": 2170,
+    "rules": 115,
+    "selectors": 116,
+    "declarations": 237,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,2,1",
+    "unused": 1,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 7537,
+    "gzip": 1578,
+    "declarations": 83,
+    "blocks": 44
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tkefotl.tkefotl:where([data-size=\"small\"])"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

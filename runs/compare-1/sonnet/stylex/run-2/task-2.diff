@@ -1,0 +1,89 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5778035 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,78 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const NARROW = '@container (min-width: 480px)';
++const WIDE = '@container (min-width: 640px)';
++
++const theme = stylex.createTheme(colors, {
++  // Typed as plain strings: a token is a `var(--x)` reference, a valid value.
++  accent: colors.brand as unknown as string,
++  accentSoft: colors.brandSoft as unknown as string,
++  focus: colors.brandFocus as unknown as string,
++});
++
++const s = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: { [WIDE]: 12, default: 0 },
++    display: { [WIDE]: 'grid', default: 'flex' },
++    gridTemplateColumns: { [WIDE]: 'auto 320px', default: 'none' },
++    width: { [NARROW]: 320, [WIDE]: 'fit-content', default: '100%' },
++  },
++  label: {
++    gridColumn: { [WIDE]: '1', default: 'auto' },
++    gridRow: { [WIDE]: '1', default: 'auto' },
++    alignSelf: { [WIDE]: 'center', default: 'auto' },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDE]: '2', default: 'auto' },
++    gridRow: { [WIDE]: '1', default: 'auto' },
++  },
++  fieldHovered: { borderColor: colors.accent },
++  below: {
++    gridColumn: { [WIDE]: '2', default: 'auto' },
++  },
++  button: { borderRadius: 9999 },
++  popover: { borderRadius: 14 },
++  optionSelected: {
++    backgroundColor: {
++      default: colors.accentSoft,
++      ':is([data-focused], [data-hovered])': colors.hover,
++    },
++  },
++  optionLabelSelected: { fontWeight: 400 },
++});
++
++const styles: ComboBoxStyles = {
++  root: s.root,
++  label: s.label,
++  field: s.field,
++  fieldHovered: s.fieldHovered,
++  description: s.below,
++  error: s.below,
++  button: s.button,
++  popover: s.popover,
++  optionSelected: s.optionSelected,
++  optionLabelSelected: s.optionLabelSelected,
++};
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++/** A ComboBox with a pill field, a brand accent and a responsive layout. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox
++        {...props}
++        styles={styles}
++        theme={theme as unknown as ComboBoxProps['theme']}
++      />
++    </div>
++  );
+ }

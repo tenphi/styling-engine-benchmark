@@ -1,0 +1,191 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5e044f1 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,181 @@
++import { tastyStatic } from '@tenphi/tasty/static';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++// The Babel plugin can't extend `comboBoxParts.x` (a property of an object),
++// so each customized part restates its style from ComboBox.tsx, with changes.
++
++const wrapper = tastyStatic({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const root = tastyStatic({
++  display: 'grid',
++  width: {
++    '': '100%',
++    '@(w >= 480px)': '40x',
++    '@(w >= 640px)': 'max-content',
++  },
++  gridColumns: {
++    '': 'minmax(0, 1fr)',
++    '@(w >= 640px)': 'max-content 40x',
++  },
++  gap: { '': '1r', '@(w >= 640px)': '1r 2r' },
++});
++
++const label = tastyStatic({
++  preset: 'label',
++  color: { '': '#text', '@parent(disabled)': '#text-disabled' },
++  alignSelf: 'center',
++});
++
++const field = tastyStatic({
++  boxSizing: 'border-box',
++  display: 'flex',
++  flow: 'row',
++  placeItems: 'center',
++  gap: '.5x',
++  height: { '': '5x', '@parent(size=small)': '4x' },
++  // the 2px border takes 2px of the 12px (small: 10px) and 4px spacing
++  padding: {
++    '': '0 (.5x - 2bw) 0 (1.5x - 2bw)',
++    '@parent(size=small)': '0 (.5x - 2bw) 0 (1.25x - 2bw)',
++  },
++  radius: '3x',
++  border: {
++    '': '2bw #border',
++    hovered: '2bw #accent',
++    'focus-within': '2bw #accent',
++    invalid: '2bw #danger',
++    disabled: '2bw #border',
++  },
++  fill: { '': '#field', disabled: '#field-disabled' },
++  outline: {
++    '': 'none',
++    // eslint-disable-next-line tasty/consistent-token-usage -- the ring is 2px wide, and no unit is 2px
++    'focus-within': '2px #focus / 0',
++    // eslint-disable-next-line tasty/consistent-token-usage -- the ring is 2px wide, and no unit is 2px
++    'invalid & focus-within': '2px #danger-focus / 0',
++    disabled: 'none',
++  },
++  transition: 'border ease-out, outline ease-out',
++  gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++});
++
++const button = tastyStatic({
++  boxSizing: 'border-box',
++  display: 'flex',
++  placeItems: 'center',
++  flexShrink: 0,
++  padding: 0,
++  border: 'none',
++  cursor: { '': 'pointer', disabled: 'default' },
++  width: { '': '4x', '@parent(size=small)': '3x' },
++  height: { '': '4x', '@parent(size=small)': '3x' },
++  radius: 'round',
++  fill: {
++    '': '#clear',
++    hovered: '#hover',
++    pressed: '#pressed',
++    disabled: '#clear',
++  },
++  transition: 'fill ease-out',
++});
++
++const description = tastyStatic({
++  preset: 'caption',
++  color: '#text-soft',
++  gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++});
++
++const error = tastyStatic({
++  preset: 'caption',
++  color: '#danger-text',
++  gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++});
++
++const popover = tastyStatic({
++  boxSizing: 'border-box',
++  display: 'flex',
++  flow: 'column',
++  width: '$trigger-width',
++  padding: '.5x',
++  border: '1bw #border',
++  // eslint-disable-next-line tasty/consistent-token-usage -- 14px is no unit
++  radius: '14px',
++  fill: '#popover',
++  shadow: '0 1x 3x #shadow',
++  opacity: { '': '1', 'entering | exiting': '0' },
++  translate: {
++    '': '0 0',
++    'placement=bottom & (entering | exiting)': '0 -.5x',
++    'placement=top & (entering | exiting)': '0 .5x',
++  },
++  transition: {
++    '': 'opacity ease-out, translate ease-out',
++    exiting:
++      'opacity $exit-transition ease-in, translate $exit-transition ease-in',
++  },
++});
++
++const option = tastyStatic({
++  boxSizing: 'border-box',
++  display: 'flex',
++  flow: 'row',
++  placeItems: 'center start',
++  flexShrink: 0,
++  gap: '1x',
++  padding: '0 1x',
++  cursor: { '': 'pointer', disabled: 'default' },
++  outline: 'none',
++  height: { '': '4x', '@parent(size=small)': '3.5x' },
++  radius: { '': '1r', '@parent(size=small)': '.5x' },
++  fill: {
++    '': '#clear',
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++});
++
++const optionLabel = tastyStatic({
++  preset: 'default',
++  color: { '': '#text', '@parent(disabled, >)': '#text-disabled' },
++});
++
++const classNames = {
++  root,
++  label,
++  field,
++  button,
++  description,
++  error,
++  popover,
++  option,
++  'option-label': optionLabel,
++};
++
++const brand = {
++  '--accent-color': 'var(--brand-color)',
++  '--accent-soft-color': 'var(--brand-soft-color)',
++  '--focus-color': 'var(--brand-focus-color)',
++};
++
++/** The ComboBox with the brand as its accent, a pill field and a round button. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={wrapper.className}>
++      <ComboBox
++        {...props}
++        classNames={{ ...classNames, ...props.classNames }}
++        style={
++          (typeof props.style === 'object'
++            ? { ...brand, ...props.style }
++            : brand) as React.CSSProperties
++        }
++      />
++    </div>
++  );
+ }

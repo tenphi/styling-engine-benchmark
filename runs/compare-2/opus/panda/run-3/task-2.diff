@@ -1,0 +1,71 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..a9c978a 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,63 @@
++import { cq } from '../styled-system/patterns';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a pill field with the brand accent colors, sized
++ * by the width of its own container (not the viewport).
++ *
++ * Every style is a literal at the call site, so Panda extracts the `css` and
++ * `<slot>Css` props here. They land in the `utilities` layer, over the recipe.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={cq({ width: '100%' })}>
++      <ComboBox
++        {...props}
++        css={{
++          // Accent tokens take the brand values, for this ComboBox only.
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          width: '100%',
++          '@container (min-width: 480px)': { width: '320px' },
++          '@container (min-width: 640px)': {
++            display: 'grid',
++            gridTemplateColumns: 'auto 320px',
++            columnGap: '12px',
++            rowGap: '6px',
++            width: 'fit-content',
++            '& > :not([data-part=label])': { gridColumn: '2' },
++          },
++        }}
++        labelCss={{
++          '@container (min-width: 640px)': {
++            gridColumn: '1',
++            gridRow: '1',
++            alignSelf: 'center',
++          },
++        }}
++        fieldCss={{
++          borderRadius: '9999px',
++          borderWidth: '2px',
++          '&[data-hovered]:not([data-disabled], [data-invalid], [data-focus-within])':
++            { borderColor: 'accent' },
++        }}
++        buttonCss={{ borderRadius: '9999px' }}
++        popoverCss={{
++          // The popover renders in a portal: override the tokens here too.
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          borderRadius: '14px',
++        }}
++        optionCss={{
++          '&[data-selected]:not([data-hovered], [data-focused], [data-disabled])':
++            { background: 'accent-soft' },
++        }}
++        optionLabelCss={{ '[data-selected] > &': { fontWeight: '400' } }}
++      />
++    </div>
++  );
+ }

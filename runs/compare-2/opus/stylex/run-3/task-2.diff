@@ -1,0 +1,131 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..593dfef 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,106 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { optionVars } from './customizedDemo.stylex';
++import { colors } from './tokens.stylex';
++
++const MEDIUM = '@container (480px <= width < 640px)';
++const WIDE = '@container (min-width: 640px)';
++
++/** The brand colors as the accent, in the field and in the popover. */
++const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++
++  root: {
++    columnGap: 12,
++    display: {
++      [WIDE]: 'grid',
++      default: 'flex',
++    },
++    gridTemplateColumns: {
++      [WIDE]: 'auto 320px',
++      default: null,
++    },
++    rowGap: 6,
++    width: {
++      [MEDIUM]: 320,
++      [WIDE]: 'max-content',
++      default: '100%',
++    },
++  },
++  label: {
++    gridColumn: { [WIDE]: '1', default: null },
++    gridRow: { [WIDE]: '1', default: null },
++    alignSelf: { [WIDE]: 'center', default: null },
++  },
++  belowField: {
++    gridColumn: { [WIDE]: '2', default: null },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDE]: '2', default: null },
++    gridRow: { [WIDE]: '1', default: null },
++  },
++  fieldHovered: {
++    borderColor: colors.accent,
++  },
++
++  button: {
++    borderRadius: '50%',
++  },
++
++  popover: {
++    borderRadius: 14,
++  },
++
++  option: {
++    [optionVars.selectedOptionBackground]: colors.accentSoft,
++  },
++  optionFocused: {
++    [optionVars.selectedOptionBackground]: colors.hover,
++  },
++  optionSelected: {
++    backgroundColor: optionVars.selectedOptionBackground,
++  },
++  optionLabelSelected: {
++    fontWeight: 400,
++  },
++});
++
++const comboBoxStyles: ComboBoxStyles = {
++  root: styles.root,
++  label: styles.label,
++  field: styles.field,
++  fieldHovered: styles.fieldHovered,
++  button: styles.button,
++  description: styles.belowField,
++  error: styles.belowField,
++  popover: styles.popover,
++  option: styles.option,
++  optionFocused: styles.optionFocused,
++  optionSelected: styles.optionSelected,
++  optionLabelSelected: styles.optionLabelSelected,
++};
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a size container that fills its parent, a pill
++ * field with a round button, and the brand colors as its accent.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(styles.container)}>
++      <ComboBox {...props} styles={comboBoxStyles} theme={brandTheme} />
++    </div>
++  );
+ }
+diff --git a/src/customizedDemo.stylex.ts b/src/customizedDemo.stylex.ts
+new file mode 100644
+index 0000000..41af77b
+--- /dev/null
++++ b/src/customizedDemo.stylex.ts
+@@ -0,0 +1,10 @@
++import * as stylex from '@stylexjs/stylex';
++
++/**
++ * Local variables of the customized ComboBox. `selectedOptionBackground` is
++ * the background of a selected option: `accent-soft`, or `hover` while the
++ * option is focused or hovered.
++ */
++export const optionVars = stylex.defineVars({
++  selectedOptionBackground: 'transparent',
++});

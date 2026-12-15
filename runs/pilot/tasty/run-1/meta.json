@@ -1,0 +1,30 @@
+{
+  "engine": "tasty",
+  "run": 1,
+  "label": "pilot",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.346 (Claude Code)",
+  "benchmarkCommit": "ff73880b045392e1d43f84e05bb183ed3182bbac",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/pilot-tasty-1/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-14T13:15:45.884Z",
+      "durationMs": 494894,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "commit": "596dcbd6d56ba99c11afec2975020b07f5351748"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-14T13:24:00.784Z",
+      "durationMs": 98930,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "commit": "a9237c4441fec8d440039ed2e2760da512e9b5d0"
+    }
+  ]
+}

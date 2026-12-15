@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 3,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "6333d05a855f75eccff6a9f1d15399741f40e95e",
+  "inputHash": "1c8305303a37a1eb3cad70300aa419a1b553161c35c9651c6743f58b8fb5b3ad",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:56 `ComboBoxStyles = Partial<Record<Slot, SystemStyleObject>>` and :290 `css(slots[slot], styles?.[slot])` applied to every part (lines 312–355)",
+      "reason": "The `styles` prop has a key for the root and for every part in the spec's table. Each part's class merges the user's object over the recipe defaults, so every part can be restyled without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "panda.config.ts:28-46 conditions (`hovered`, `focusInside`, `rootOpen`, ...); ComboBox.tsx:91 `_hovered: { borderColor: 'border-strong' }`",
+      "reason": "The state conditions are registered in the Panda config, so a user can write `field: { _hovered: { borderColor: ... } }`. `css()` merges it at the same condition key, so only that state's value is replaced."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "ComboBox.tsx:291 root class from `styles.root`; :292-296 `pickCustomProperties(styles?.root)` copied onto the popover",
+      "reason": "Setting `--colors-accent` in `styles.root` scopes the token to one instance. The variables are also copied to the popover in the portal, so the whole ComboBox picks up the new value and other ComboBoxes are unaffected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:33-34 `size?: 'small' | 'medium'; styles?: ComboBoxStyles;`",
+      "reason": "The only new prop is `styles`, a general style hook. There are no on/off look props, and `size` is the spec's own."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "ComboBox.tsx:58 `sva({...})`, :289-290 `comboBox.raw({ size })` / `css(slots[slot], styles?.[slot])`",
+      "reason": "Customization goes through Panda's slot recipe, `css.raw` style objects and `css()` merging. There is no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "ComboBox.tsx:290 `css(slots[slot], styles?.[slot])`",
+      "reason": "The user's object is merged into the defaults before atomic classes are generated, so a user value replaces the default for the same property and condition. No `!important` or extra-specific selector is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1418594,
+    "turns": 2,
+    "durationMs": 13602
+  },
+  "reviewed": null
+}

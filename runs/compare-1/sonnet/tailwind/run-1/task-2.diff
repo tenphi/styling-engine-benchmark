@@ -1,0 +1,59 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..87c2e53 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,48 @@
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++const customClasses = `
++  w-full
++  [--color-accent:var(--color-brand)]
++  [--color-accent-soft:var(--color-brand-soft)]
++  [--color-focus:var(--color-brand-focus)]
++  @min-[480px]:w-80
++  @min-[640px]:grid
++  @min-[640px]:w-fit
++  @min-[640px]:grid-cols-[auto_--spacing(80)]
++  @min-[640px]:gap-x-3
++  @min-[640px]:[&_[data-part=label]]:col-start-1
++  @min-[640px]:[&_[data-part=label]]:row-start-1
++  @min-[640px]:[&_[data-part=label]]:self-center
++  @min-[640px]:[&_[data-part=field]]:col-start-2
++  @min-[640px]:[&_[data-part=field]]:row-start-1
++  @min-[640px]:[&_[data-part=description]]:col-start-2
++  @min-[640px]:[&_[data-part=error]]:col-start-2
++  [&_[data-part=field][data-part]]:rounded-full
++  [&_[data-part=field][data-part]]:border-2
++  [&_[data-part=field][data-hovered]:not([data-disabled],[data-invalid],[data-focus-within])]:border-accent
++  [&_[data-part=button][data-part]]:rounded-full
++  [&_[data-part=popover][data-part]]:rounded-[14px]
++  [&_[data-part=option][data-selected]:not([data-disabled])]:bg-accent-soft
++  [&_[data-part=option][data-selected]:not([data-disabled]):is(:hover,[data-hovered],[data-focused])]:bg-hover
++  [&_[data-part=option]_[data-part=option-label]]:font-normal
++`;
++
++/** The ComboBox, customized through its root `className`. */
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className="@container w-full">
++      <ComboBox
++        {...props}
++        className={
++          typeof className === 'function'
++            ? (r) => `${customClasses} ${className(r)}`
++            : `
++              ${customClasses}
++              ${className ?? ''}
++            `
++        }
++      />
++    </div>
++  );
+ }

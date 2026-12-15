@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "5122076b66b86c98dd46bd0fe992088c273fc90fedf797eccf0d461154b4f128",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/comboBoxStyles.ts:15-115 (Label, Field, Input, Button, Icon, Description, Error) and 124-190 (popover top-level, Listbox, Option, Check, OptionLabel); ComboBox.tsx:60-61, 67, 102 `className = comboBoxStyles.className`, `className={popoverClassName}`",
+      "reason": "The root and all 12 parts are styles keys in an exported base, or a base's top-level styles. A user can extend either base with `tastyStatic(base, {...})` and pass the result through `className` or `popoverClassName` without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "comboBoxStyles.ts:43-48 `'@own(hovered)': '1bw #border-strong'`; summary example `Field: { border: { '@own(hovered)': '1bw #brand' } }`",
+      "reason": "States are keys in the same state maps, so an extension can override a single state key, such as the field's own hovered border. This relies on Tasty merging a state map that has no `''` key into the base's states."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "comboBoxStyles.ts:10-13 `tastyStatic(comboBoxStyles, { '#accent': '#brand', ... })`; 121-122 'To change a color token for one ComboBox, set it in both extensions.'",
+      "reason": "A token set in an extension is scoped to the new class, which only the ComboBox given that `className`/`popoverClassName` uses. Other instances are unaffected. Because of the portal, the popover needs its own extension."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:24-44 props: items, label, placeholder, description, errorMessage, size, className, popoverClassName",
+      "reason": "The only added props are the `className` and `popoverClassName` hooks. There are no on/off look props like `isRounded` or `variant`."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "comboBoxStyles.ts:1 `import { tastyStatic } from '@tenphi/tasty/static'`; ComboBox.tsx:35-36 'pass the `className` of `tastyStatic(comboBoxStyles, …)`'",
+      "reason": "Customization goes through Tasty's own base extension (`tastyStatic`), not inline `style` or a separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "ComboBox.tsx:60,67 `className = comboBoxStyles.className` … `className={className}`",
+      "reason": "The extension compiles to one merged class that replaces the default class, so nothing competes with the base styles. No `!important` or selector made to win is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.13269140000000001,
+    "turns": 2,
+    "durationMs": 17750
+  },
+  "reviewed": null
+}

@@ -1,0 +1,564 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..d90d402 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,531 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import * as stylex from '@stylexjs/stylex';
++import type { StyleXStyles, Theme } from '@stylexjs/stylex';
++
+ import { CheckIcon, ChevronIcon } from './icons';
++import { colors } from './tokens.stylex';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
++/**
++ * StyleX styles for the root and for every part. They are merged after the
++ * component's own styles, so they win. The `*Hovered`, `*Focused`, ... keys
++ * apply only in that state, and win over the states that are weaker.
++ */
++export interface ComboBoxStyles {
++  root?: StyleXStyles;
++  label?: StyleXStyles;
++  labelDisabled?: StyleXStyles;
++  field?: StyleXStyles;
++  fieldHovered?: StyleXStyles;
++  fieldFocused?: StyleXStyles;
++  fieldInvalid?: StyleXStyles;
++  fieldInvalidFocused?: StyleXStyles;
++  fieldDisabled?: StyleXStyles;
++  input?: StyleXStyles;
++  inputDisabled?: StyleXStyles;
++  button?: StyleXStyles;
++  buttonHovered?: StyleXStyles;
++  buttonPressed?: StyleXStyles;
++  buttonDisabled?: StyleXStyles;
++  icon?: StyleXStyles;
++  iconOpen?: StyleXStyles;
++  iconDisabled?: StyleXStyles;
++  description?: StyleXStyles;
++  error?: StyleXStyles;
++  popover?: StyleXStyles;
++  popoverEntering?: StyleXStyles;
++  popoverExiting?: StyleXStyles;
++  listbox?: StyleXStyles;
++  option?: StyleXStyles;
++  optionFocused?: StyleXStyles;
++  optionHovered?: StyleXStyles;
++  optionSelected?: StyleXStyles;
++  optionDisabled?: StyleXStyles;
++  check?: StyleXStyles;
++  checkSelected?: StyleXStyles;
++  checkDisabled?: StyleXStyles;
++  optionLabel?: StyleXStyles;
++  optionLabelSelected?: StyleXStyles;
++  optionLabelDisabled?: StyleXStyles;
++}
++
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+-  'children' | 'items'
++  'children' | 'items' | 'className' | 'style'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /** Per-part (and per-state) StyleX styles. */
++  styles?: ComboBoxStyles;
++  /**
++   * A theme made with `stylex.createTheme(colors, {...})`. It is applied to the
++   * root and to the popover (which renders outside the root).
++   */
++  theme?: Theme<typeof colors>;
+ }
+ 
++const enterFromTop = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(-4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++const enterFromBottom = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++const exitToTop = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(-4px)' },
++});
++const exitToBottom = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(4px)' },
++});
++
++const REDUCED = '@media (prefers-reduced-motion: reduce)';
++
++const s = stylex.create({
++  root: {
++    gap: 6,
++    display: 'flex',
++    flexDirection: 'column',
++    width: 240,
++  },
++  label: {
++    color: colors.text,
++    fontSize: 12,
++    fontWeight: 600,
++    lineHeight: '16px',
++  },
++  labelDisabled: { color: colors.textDisabled },
++
++  field: {
++    borderColor: colors.border,
++    borderStyle: 'solid',
++    borderWidth: 1,
++    gap: 4,
++    alignItems: 'center',
++    backgroundColor: colors.field,
++    boxSizing: 'border-box',
++    display: 'flex',
++    outlineColor: colors.focus,
++    outlineOffset: 0,
++    outlineStyle: 'none',
++    outlineWidth: 2,
++    transitionDuration: '150ms',
++    transitionProperty: {
++      [REDUCED]: 'none',
++      default: 'border-color, outline-color',
++    },
++    transitionTimingFunction: 'ease-out',
++    paddingRight: 4,
++  },
++  fieldMedium: { borderRadius: 8, height: 40, paddingLeft: 12 },
++  fieldSmall: { borderRadius: 6, height: 32, paddingLeft: 10 },
++  fieldHovered: { borderColor: colors.borderStrong },
++  fieldFocused: {
++    borderColor: colors.accent,
++    outlineColor: colors.focus,
++    outlineStyle: 'solid',
++  },
++  fieldInvalid: { borderColor: colors.danger },
++  fieldInvalidFocused: {
++    outlineColor: colors.dangerFocus,
++    outlineStyle: 'solid',
++  },
++  fieldDisabled: {
++    borderColor: colors.border,
++    backgroundColor: colors.fieldDisabled,
++    outlineStyle: 'none',
++  },
++
++  input: {
++    padding: 0,
++    borderWidth: 0,
++    backgroundColor: 'transparent',
++    color: colors.text,
++    flexBasis: 0,
++    flexGrow: 1,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++    outlineStyle: 'none',
++    minWidth: 0,
++    '::placeholder': { color: colors.textSoft },
++  },
++  inputDisabled: {
++    color: colors.textDisabled,
++    '::placeholder': { color: colors.textDisabled },
++  },
++
++  button: {
++    padding: 0,
++    borderWidth: 0,
++    alignItems: 'center',
++    backgroundColor: 'transparent',
++    color: colors.textSoft,
++    cursor: 'pointer',
++    display: 'flex',
++    flexShrink: 0,
++    justifyContent: 'center',
++    outlineStyle: 'none',
++    transitionDuration: '150ms',
++    transitionProperty: { [REDUCED]: 'none', default: 'background-color' },
++    transitionTimingFunction: 'ease-out',
++  },
++  buttonMedium: { borderRadius: 6, height: 32, width: 32 },
++  buttonSmall: { borderRadius: 4, height: 24, width: 24 },
++  buttonHovered: { backgroundColor: colors.hover },
++  buttonPressed: { backgroundColor: colors.pressed },
++  buttonDisabled: {
++    backgroundColor: 'transparent',
++    color: colors.textDisabled,
++    cursor: 'default',
++  },
++
++  icon: {
++    display: 'block',
++    transform: 'rotate(0deg)',
++    transitionDuration: '150ms',
++    transitionProperty: { [REDUCED]: 'none', default: 'transform' },
++    transitionTimingFunction: 'ease-out',
++  },
++  iconOpen: { transform: 'rotate(180deg)' },
++
++  description: {
++    color: colors.textSoft,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++  error: {
++    color: colors.dangerText,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++
++  popover: {
++    padding: 4,
++    borderColor: colors.border,
++    borderStyle: 'solid',
++    borderWidth: 1,
++    backgroundColor: colors.popover,
++    boxShadow: `0 8px 24px 0 ${colors.shadow}`,
++    boxSizing: 'border-box',
++    display: 'flex',
++    flexDirection: 'column',
++    outlineStyle: 'none',
++    width: 'var(--trigger-width)',
++  },
++  popoverMedium: { borderRadius: 10 },
++  popoverSmall: { borderRadius: 8 },
++  enterTop: {
++    animationDuration: { [REDUCED]: '0s', default: '150ms' },
++    animationName: { [REDUCED]: 'none', default: enterFromTop },
++    animationTimingFunction: 'ease-out',
++  },
++  enterBottom: {
++    animationDuration: { [REDUCED]: '0s', default: '150ms' },
++    animationName: { [REDUCED]: 'none', default: enterFromBottom },
++    animationTimingFunction: 'ease-out',
++  },
++  exitTop: {
++    animationDuration: { [REDUCED]: '0s', default: '100ms' },
++    animationFillMode: 'forwards',
++    animationName: { [REDUCED]: 'none', default: exitToTop },
++    animationTimingFunction: 'ease-in',
++  },
++  exitBottom: {
++    animationDuration: { [REDUCED]: '0s', default: '100ms' },
++    animationFillMode: 'forwards',
++    animationName: { [REDUCED]: 'none', default: exitToBottom },
++    animationTimingFunction: 'ease-in',
++  },
++
++  listbox: {
++    boxSizing: 'border-box',
++    display: 'flex',
++    flexDirection: 'column',
++    flexGrow: 0,
++    flexShrink: 1,
++    outlineStyle: 'none',
++    minHeight: 0,
++    overflowY: 'auto',
++  },
++
++  option: {
++    gap: 8,
++    alignItems: 'center',
++    backgroundColor: 'transparent',
++    boxSizing: 'border-box',
++    cursor: 'pointer',
++    display: 'flex',
++    flexShrink: 0,
++    outlineStyle: 'none',
++    paddingLeft: 8,
++    paddingRight: 8,
++  },
++  optionMedium: { borderRadius: 6, height: 32 },
++  optionSmall: { borderRadius: 4, height: 28 },
++  optionActive: { backgroundColor: colors.hover },
++  optionDisabled: {
++    backgroundColor: 'transparent',
++    cursor: 'default',
++  },
++
++  check: {
++    color: colors.accent,
++    flexShrink: 0,
++    visibility: 'hidden',
++  },
++  checkSelected: { visibility: 'visible' },
++  checkDisabled: { visibility: 'hidden' },
++
++  optionLabel: {
++    color: colors.text,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++  },
++  optionLabelSelected: { fontWeight: 600 },
++  optionLabelDisabled: { color: colors.textDisabled },
++});
++
++type StyleArg =
++  | StyleXStyles
++  | Theme<typeof colors>
++  | false
++  | null
++  | undefined
++  | readonly StyleArg[];
++
++const cls = (...styles: StyleArg[]): string =>
++  stylex.props(...(styles as StyleXStyles[])).className ?? '';
++
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with StyleX.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+- * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ * `data-size` attribute. Customize it with the `styles` and `theme` props.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  styles = {},
++  theme,
+   ...props
+ }: ComboBoxProps) {
++  const small = size === 'small';
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
+-        </Button>
+-      </Group>
+-      {description && (
+-        <Text slot="description" data-part="description">
+-          {description}
+-        </Text>
+-      )}
+-      {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
+-      )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
+-          {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
+-            </ListBoxItem>
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={cls(s.root, theme, styles.root)}
++    >
++      {({ isOpen, isDisabled, isInvalid }) => (
++        <>
++          <Label
++            data-part="label"
++            className={cls(
++              s.label,
++              styles.label,
++              isDisabled && [s.labelDisabled, styles.labelDisabled],
++            )}
++          >
++            {label}
++          </Label>
++          <Group
++            data-part="field"
++            isInvalid={isInvalid}
++            isDisabled={isDisabled}
++            className={({ isHovered, isFocusWithin }) => {
++              const focused = isFocusWithin && !isDisabled;
++              return cls(
++                s.field,
++                small ? s.fieldSmall : s.fieldMedium,
++                styles.field,
++                isHovered && [s.fieldHovered, styles.fieldHovered],
++                focused && [s.fieldFocused, styles.fieldFocused],
++                isInvalid && [s.fieldInvalid, styles.fieldInvalid],
++                isInvalid &&
++                  focused && [
++                    s.fieldInvalidFocused,
++                    styles.fieldInvalidFocused,
++                  ],
++                isDisabled && [s.fieldDisabled, styles.fieldDisabled],
++              );
++            }}
++          >
++            <Input
++              data-part="input"
++              placeholder={placeholder}
++              className={cls(
++                s.input,
++                styles.input,
++                isDisabled && [s.inputDisabled, styles.inputDisabled],
++              )}
++            />
++            <Button
++              data-part="button"
++              className={({ isHovered, isPressed }) =>
++                cls(
++                  s.button,
++                  small ? s.buttonSmall : s.buttonMedium,
++                  styles.button,
++                  isHovered && [s.buttonHovered, styles.buttonHovered],
++                  isPressed && [s.buttonPressed, styles.buttonPressed],
++                  isDisabled && [s.buttonDisabled, styles.buttonDisabled],
++                )
++              }
++            >
++              <ChevronIcon
++                data-part="icon"
++                {...stylex.props(
++                  s.icon,
++                  styles.icon,
++                  isOpen && [s.iconOpen, styles.iconOpen],
++                  isDisabled && styles.iconDisabled,
++                )}
++              />
++            </Button>
++          </Group>
++          {description && (
++            <Text
++              slot="description"
++              data-part="description"
++              className={cls(s.description, styles.description)}
++            >
++              {description}
++            </Text>
++          )}
++          {errorMessage && (
++            <FieldError
++              data-part="error"
++              className={cls(s.error, styles.error)}
++            >
++              {errorMessage}
++            </FieldError>
+           )}
+-        </ListBox>
+-      </Popover>
++          <Popover
++            data-part="popover"
++            data-size={size}
++            offset={4}
++            maxHeight={280}
++            className={({ placement, isEntering, isExiting }) => {
++              const top = placement === 'top';
++              return cls(
++                s.popover,
++                small ? s.popoverSmall : s.popoverMedium,
++                theme,
++                styles.popover,
++                isEntering && [
++                  top ? s.enterBottom : s.enterTop,
++                  styles.popoverEntering,
++                ],
++                isExiting && [
++                  top ? s.exitBottom : s.exitTop,
++                  styles.popoverExiting,
++                ],
++              );
++            }}
++          >
++            <ListBox
++              data-part="listbox"
++              className={cls(s.listbox, styles.listbox)}
++            >
++              {(item: ComboBoxItem) => (
++                <ListBoxItem
++                  id={item.id}
++                  textValue={item.name}
++                  data-part="option"
++                  className={({
++                    isFocused,
++                    isHovered,
++                    isSelected,
++                    isDisabled: optionDisabled,
++                  }) =>
++                    cls(
++                      s.option,
++                      small ? s.optionSmall : s.optionMedium,
++                      styles.option,
++                      !optionDisabled &&
++                        isFocused && [s.optionActive, styles.optionFocused],
++                      !optionDisabled &&
++                        isHovered && [s.optionActive, styles.optionHovered],
++                      isSelected && styles.optionSelected,
++                      optionDisabled && [
++                        s.optionDisabled,
++                        styles.optionDisabled,
++                      ],
++                    )
++                  }
++                >
++                  {({ isSelected, isDisabled: optionDisabled }) => (
++                    <>
++                      <CheckIcon
++                        data-part="check"
++                        {...stylex.props(
++                          s.check,
++                          styles.check,
++                          isSelected && [s.checkSelected, styles.checkSelected],
++                          optionDisabled && [
++                            s.checkDisabled,
++                            styles.checkDisabled,
++                          ],
++                        )}
++                      />
++                      <span
++                        data-part="option-label"
++                        {...stylex.props(
++                          s.optionLabel,
++                          styles.optionLabel,
++                          isSelected && [
++                            s.optionLabelSelected,
++                            styles.optionLabelSelected,
++                          ],
++                          optionDisabled && [
++                            s.optionLabelDisabled,
++                            styles.optionLabelDisabled,
++                          ],
++                        )}
++                      >
++                        {item.name}
++                      </span>
++                    </>
++                  )}
++                </ListBoxItem>
++              )}
++            </ListBox>
++          </Popover>
++        </>
++      )}
+     </AriaComboBox>
+   );
+ }

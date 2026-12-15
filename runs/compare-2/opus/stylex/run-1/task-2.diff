@@ -1,0 +1,150 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..58138c5 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,125 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { optionVars } from './customOption.stylex';
++import { colors } from './tokens.stylex';
++
++const WIDE = '@container (min-width: 480px) and (max-width: 639.98px)';
++const SIDE_LABEL = '@container (min-width: 640px)';
++
++/** The accent colors take the brand colors, in the field and the popover. */
++const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a pill field with a round button and brand
++ * accents, sized by the width of its container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(styles.container)}>
++      <ComboBox {...props} theme={brandTheme} styles={comboBoxStyles} />
++    </div>
++  );
+ }
++
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++
++  root: {
++    columnGap: 12,
++    display: {
++      [SIDE_LABEL]: 'grid',
++      default: 'flex',
++    },
++    gridTemplateColumns: {
++      [SIDE_LABEL]: 'auto 320px',
++      default: null,
++    },
++    justifyContent: {
++      [SIDE_LABEL]: 'start',
++      default: null,
++    },
++    rowGap: 6,
++    width: {
++      [SIDE_LABEL]: 'auto',
++      [WIDE]: 320,
++      default: '100%',
++    },
++  },
++  label: {
++    gridColumn: {
++      [SIDE_LABEL]: '1',
++      default: null,
++    },
++    gridRow: {
++      [SIDE_LABEL]: '1',
++      default: null,
++    },
++    alignSelf: {
++      [SIDE_LABEL]: 'center',
++      default: null,
++    },
++  },
++  secondColumn: {
++    gridColumn: {
++      [SIDE_LABEL]: '2',
++      default: null,
++    },
++  },
++
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: {
++      [SIDE_LABEL]: '2',
++      default: null,
++    },
++    gridRow: {
++      [SIDE_LABEL]: '1',
++      default: null,
++    },
++  },
++  fieldHovered: {
++    borderColor: colors.accent,
++  },
++
++  button: {
++    borderRadius: '50%',
++  },
++
++  popover: {
++    borderRadius: 14,
++  },
++
++  option: {
++    backgroundColor: optionVars.restingBackground,
++  },
++  optionSelected: {
++    [optionVars.restingBackground]: colors.accentSoft,
++  },
++  optionLabelSelected: {
++    fontWeight: 400,
++  },
++});
++
++const comboBoxStyles: ComboBoxStyles = {
++  root: styles.root,
++  label: styles.label,
++  field: styles.field,
++  fieldHovered: styles.fieldHovered,
++  button: styles.button,
++  description: styles.secondColumn,
++  error: styles.secondColumn,
++  popover: styles.popover,
++  option: styles.option,
++  optionSelected: styles.optionSelected,
++  optionLabelSelected: styles.optionLabelSelected,
++};
+diff --git a/src/customOption.stylex.ts b/src/customOption.stylex.ts
+new file mode 100644
+index 0000000..e866bee
+--- /dev/null
++++ b/src/customOption.stylex.ts
+@@ -0,0 +1,10 @@
++import * as stylex from '@stylexjs/stylex';
++
++/**
++ * The background a customized option has when it is neither focused nor
++ * hovered. A selected option sets it, so that the `hover` background of a
++ * focused or hovered option still wins over it.
++ */
++export const optionVars = stylex.defineVars({
++  restingBackground: 'transparent',
++});

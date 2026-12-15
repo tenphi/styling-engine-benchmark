@@ -1,0 +1,66 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..dc5bc08 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,58 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a brand-colored pill whose layout follows the
++ * width of its own container, not the viewport's.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={css({ width: 'full', containerType: 'inline-size' })}>
++      <ComboBox
++        {...props}
++        css={{
++          // Accent tokens take the brand values, in this ComboBox only.
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          width: 'full',
++          '@container (min-width: 480px)': { width: '320px' },
++          '@container (min-width: 640px)': {
++            display: 'grid',
++            gridTemplateColumns: 'auto 320px',
++            alignItems: 'center',
++            columnGap: '12px',
++            rowGap: '1.5',
++            width: 'fit-content',
++            '& > :not([data-part=label])': { gridColumn: '2' },
++          },
++        }}
++        labelCss={{
++          '@container (min-width: 640px)': { gridColumn: '1', gridRow: '1' },
++        }}
++        fieldCss={{
++          borderRadius: 'full',
++          borderWidth: '2px',
++          '&:hover:not([data-invalid], [data-disabled])': {
++            borderColor: 'accent',
++          },
++        }}
++        buttonCss={{ borderRadius: 'full' }}
++        popoverCss={{
++          '--colors-accent': '{colors.brand}',
++          '--colors-accent-soft': '{colors.brand-soft}',
++          '--colors-focus': '{colors.brand-focus}',
++          borderRadius: '14px',
++        }}
++        optionCss={{
++          '&[data-selected]:not([data-focused], [data-hovered], :hover, [data-disabled])':
++            { bg: 'accent-soft' },
++        }}
++        optionLabelCss={{
++          '[data-selected] &': { fontWeight: 'normal' },
++        }}
++      />
++    </div>
++  );
+ }

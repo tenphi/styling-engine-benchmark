@@ -1,0 +1,5 @@
+/* Classes come from the app's source only, not from the saved docs or the spec. */
+@import 'tailwindcss' source('../src');
+@import './tokens.css';
+
+@plugin 'tailwindcss-react-aria-components';

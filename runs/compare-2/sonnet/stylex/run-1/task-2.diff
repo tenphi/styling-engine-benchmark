@@ -1,0 +1,102 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..632b982 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,91 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const NARROW = '@container (min-width: 480px)';
++const WIDE = '@container (min-width: 640px)';
++
++const theme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const s = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: { [WIDE]: 12, default: null },
++    display: { [WIDE]: 'grid', default: 'flex' },
++    gridTemplateColumns: { [WIDE]: 'auto 320px', default: null },
++    width: {
++      [NARROW]: 320,
++      [WIDE]: 'fit-content',
++      default: '100%',
++    },
++  },
++  label: {
++    gridColumn: { [WIDE]: '1', default: null },
++    gridRow: { [WIDE]: '1', default: null },
++    alignSelf: { [WIDE]: 'center', default: null },
++  },
++  field: {
++    borderColor: {
++      default: colors.border,
++      ':focus-within:not([data-invalid]):not([data-disabled])': colors.accent,
++      ':hover:not(:focus-within):not([data-invalid]):not([data-disabled])':
++        colors.accent,
++      ':is([data-disabled])': colors.border,
++      ':is([data-invalid]):not([data-disabled])': colors.danger,
++    },
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDE]: '2', default: null },
++    gridRow: { [WIDE]: '1', default: null },
++  },
++  button: { borderRadius: '50%' },
++  below: {
++    gridColumn: { [WIDE]: '2', default: null },
++  },
++  popover: { borderRadius: 14 },
++  option: {
++    backgroundColor: {
++      default: 'transparent',
++      ':hover:not([data-disabled])': colors.hover,
++      ':is([data-focused]):not([data-disabled])': colors.hover,
++      ':is([data-selected]):not([data-disabled]):not(:hover):not([data-focused])':
++        colors.accentSoft,
++    },
++  },
++  optionLabel: {
++    fontWeight: {
++      default: 400,
++      [stylex.when.ancestor('[data-selected]')]: 400,
++    },
++  },
++});
++
++const styles: ComboBoxStyles = {
++  root: s.root,
++  label: s.label,
++  field: s.field,
++  button: s.button,
++  description: s.below,
++  error: s.below,
++  popover: s.popover,
++  option: s.option,
++  optionLabel: s.optionLabel,
++};
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++/** The ComboBox with a brand accent, a pill field and a responsive layout. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox {...props} styles={styles} theme={theme} />
++    </div>
++  );
+ }

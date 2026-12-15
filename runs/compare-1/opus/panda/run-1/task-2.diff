@@ -1,0 +1,96 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..f92ffde 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,87 @@
++import { css, cx } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
++import type { SystemStyleObject } from '../styled-system/types';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The accent tokens of the customized ComboBox take the brand values. Set on
++ * the root (label and field) and on the popover, so every other ComboBox on
++ * the page keeps the original values.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++const brandAccent = {
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++} as const;
++
++/** The outermost element: fills its parent and is the size container. */
++const container = css({ width: 'full', containerType: 'inline-size' });
++
++/**
++ * The popover is rendered in a portal, outside of the root, so it is reached
++ * from the root with `:has()`: while this ComboBox is open or has focus, the
++ * open popover is its own. Panda's types only accept selectors that start or
++ * end with `&`, hence the cast.
++ */
++const ownPopover = {
++  ':root:has(&:is([data-open], :focus-within)) [data-part="popover"]': {
++    ...brandAccent,
++    borderRadius: '14px',
++    '& [data-part="option"][data-selected]:not([data-disabled])': {
++      bg: 'accent-soft',
++      _hover: { bg: 'hover' },
++      '&[data-focused]': { bg: 'hover' },
++    },
++    '& [data-selected] > [data-part="option-label"]': {
++      fontWeight: 'normal',
++    },
++  },
++} as SystemStyleObject;
++
++/** The root of the customized ComboBox. */
++const root = css({
++  ...brandAccent,
++  width: 'full',
++
++  '@container (min-width: 480px)': { width: '320px' },
++  '@container (min-width: 640px)': {
++    display: 'grid',
++    gridTemplateColumns: 'max-content 320px',
++    columnGap: '3',
++    rowGap: '1.5',
++    alignItems: 'center',
++    width: 'fit-content',
++    '& > *': { gridColumn: '2' },
++    '& > [data-part="label"]': { gridColumn: '1', gridRow: '1' },
++  },
++
++  '& :is([data-part="field"], [data-part="button"])': {
++    borderRadius: 'full',
++  },
++  '& [data-part="field"]': {
++    borderWidth: '2px',
++    _hover: {
++      borderColor: 'accent',
++      _invalid: { borderColor: 'danger' },
++      _disabled: { borderColor: 'border' },
++    },
++  },
++
++  ...ownPopover,
++});
++
++/** The customized ComboBox: the ComboBox with its props, restyled. */
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className={container}>
++      <ComboBox
++        {...props}
++        className={
++          typeof className === 'function'
++            ? (values) => cx(root, className(values))
++            : cx(root, className)
++        }
++      />
++    </div>
++  );
+ }

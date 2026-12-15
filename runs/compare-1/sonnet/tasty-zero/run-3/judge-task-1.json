@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 3,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "6330463e0749a6fe35b7b887f1ab6734ed21f9e9",
+  "inputHash": "a0a5220b43c71038aa8284ea1edd05541cee1271866bef73ea48f44613a323bc",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:72-118 add data-element on every part; src/comboBoxStyles.ts:27-183 key each part (Label…OptionLabel); ComboBox.tsx:107 UNSTABLE_portalContainer keeps the popover inside the root",
+      "reason": "The root's top-level styles and each part's capitalized key can be overridden in a tastyStatic(comboBoxStyles, {...}) extension passed through className. The popover renders inside the root, so the Popover, Listbox, Option, Check and OptionLabel keys reach it too."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/comboBoxStyles.ts:43-49 `border: { '@own(hovered)': '1bw #border-strong', ... }`",
+      "reason": "States are written as state maps on each part. An extension can override one state, such as Field border '@own(hovered)', from outside, and it merges with the base's states."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/comboBoxStyles.ts:13 \"color tokens: a `'#field': '…'` key at the top level\"; ComboBox.tsx:65 className={className}",
+      "reason": "A token key at the top level of an extension is set on that instance's own root class. The popover lives inside the root, so the change applies to that one ComboBox and no others."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:24-40 adds only `className?: string` beside the spec's `size`",
+      "reason": "No props were added that only switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/comboBoxStyles.ts:6-7 \"extend this base with `tastyStatic(comboBoxStyles, { ... })`\"",
+      "reason": "Customization goes through Tasty's own base extension, with no inline style and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:55 `className = comboBoxStyles.className` is replaced, not combined, by the extension's className",
+      "reason": "The extended class already contains the base and replaces the default class, so there is no cascade fight. No !important or selector made to win is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1228194,
+    "turns": 2,
+    "durationMs": 12040
+  },
+  "reviewed": null
+}

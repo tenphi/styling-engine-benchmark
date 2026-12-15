@@ -1,0 +1,75 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..9784a68 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,67 @@
++import { css, cx } from '../styled-system/css';
++import { cq } from '../styled-system/patterns';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The accent tokens take the brand values. Set on both the root and the
++ * popover, because the popover is rendered in a portal.
++ */
++const brandAccent = css.raw({
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++});
++
++const wide = '@container (min-width: 480px)';
++const wider = '@container (min-width: 640px)';
++
++const classNames = {
++  root: css(brandAccent, {
++    width: '100%',
++    [wide]: { width: '320px' },
++    // The label sits left of the field; the field, description and error
++    // stay in a 320px column.
++    [wider]: {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      rowGap: '6px',
++      width: 'fit-content',
++    },
++  }),
++  label: css({
++    [wider]: { gridColumn: '1', gridRow: '1', alignSelf: 'center' },
++  }),
++  field: css({
++    borderRadius: '9999px',
++    borderWidth: '2px',
++    '&[data-hovered]:not([data-focus-within], [data-invalid], [data-disabled])':
++      { borderColor: 'accent' },
++    [wider]: { gridColumn: '2', gridRow: '1' },
++  }),
++  button: css({ borderRadius: '50%' }),
++  description: css({ [wider]: { gridColumn: '2' } }),
++  error: css({ [wider]: { gridColumn: '2' } }),
++  popover: css(brandAccent, { borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-focused], [data-hovered], [data-disabled])': {
++      background: 'accent-soft',
++    },
++  }),
++  optionLabel: css({ fontWeight: '400' }),
++};
++
++/**
++ * The customized ComboBox: a pill field in the brand colors, in a size
++ * container that sets its width and puts the label beside the field when
++ * there is room.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={cx(cq(), css({ width: '100%' }))}>
++      <ComboBox {...props} classNames={classNames} />
++    </div>
++  );
+ }

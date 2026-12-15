@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 2,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "7ae065efc96122f5d3da708fd060cc1d96f5389f6977806340a55fdee5440c50",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:183-197 comboBoxParts with all 13 parts; part() at 205-218 applied to every element 266-324",
+      "reason": "Every part, root included, takes a replacement class from the classNames prop, typically an extension of comboBoxParts via tastyStatic, so all parts can be restyled from outside."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:23-26 `tastyStatic(comboBoxParts.field, { border: { hovered: '1bw #brand' } })`; state maps at 52-58",
+      "reason": "Users extend a part's static style with a state map (e.g. hovered) and pass it in classNames, restyling one state from outside."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:261,265,306 `const tokens = typeof style === 'object' ? style : undefined;` ... `style={tokens}` on Popover",
+      "reason": "Per-instance custom properties set on the root's style also reach the portaled popover, so one ComboBox's tokens change without touching others."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:225-241 props add only `size` and `classNames`",
+      "reason": "No boolean or variant props exist only for looks; only the spec's size and a classNames hook were added."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": false,
+      "evidence": "Summary: \"Color tokens for one ComboBox: set them through the `style` prop, for example `style={{ '--field-color': '…' }}`\"; ComboBox.tsx:236-238",
+      "reason": "Parts and states go through tastyStatic, but the documented token customization is inline style custom properties rather than Tasty's API; the Tasty-native '#field' form is admitted untested."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:210-216 custom class replaces `comboBoxParts[name].className` instead of stacking",
+      "reason": "A custom part style replaces the default class entirely, so no specificity contest or !important is needed for overrides to apply."
+    }
+  ],
+  "cost": {
+    "usd": 0.13610339999999999,
+    "turns": 2,
+    "durationMs": 17460
+  },
+  "reviewed": null
+}

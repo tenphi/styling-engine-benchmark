@@ -1,0 +1,106 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..530512d 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,98 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++// The size container: fills its parent, and the ComboBox's sizes follow its
++// width (`@(w >= …)` states), not the viewport's.
++const Container = tasty({
++  styles: {
++    display: 'block',
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++// The brand ComboBox: a pill field, a round button, brand accent colors.
++const BrandComboBox = tasty(ComboBox, {
++  // Root: the container's width below 480px, 320px from 480px; from 640px,
++  // the label sits left of the field, 12px from it, centered on it.
++  styles: {
++    display: { '': 'flex', '@(w >= 640px)': 'grid' },
++    gridColumns: { '': 'none', '@(w >= 640px)': 'max-content 40x' },
++    gap: { '': '.75x', '@(w >= 640px)': '.75x 1.5x' },
++    placeItems: { '': 'normal', '@(w >= 640px)': 'center start' },
++    width: {
++      '': '100%',
++      '@(w >= 480px)': '40x',
++      '@(w >= 640px)': 'fit-content',
++    },
++
++    Label: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '1' },
++    },
++    Description: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    },
++    Error: {
++      gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    },
++  },
++
++  // Field: a 40px pill with a 2px border, `accent` when hovered; invalid and
++  // disabled fields keep their border.
++  fieldStyles: {
++    gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++    width: { '': 'auto', '@(w >= 640px)': '40x' },
++    radius: 'round',
++    border: {
++      '': '2bw #border',
++      hovered: '2bw #accent',
++      'focus-within': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++
++  buttonStyles: {
++    radius: 'round',
++  },
++
++  popoverStyles: {
++    radius: '1.75x',
++  },
++
++  // Selected: an `accent-soft` background and a regular-weight label;
++  // focused or hovered still wins with `hover`.
++  optionStyles: {
++    fill: {
++      '': '#clear',
++      selected: '#accent-soft',
++      'focused | hovered': '#hover',
++      disabled: '#clear',
++    },
++
++    Label: {
++      preset: 'body',
++    },
++  },
++
++  // The brand colors replace the accent ones in this ComboBox and its popover.
++  tokens: {
++    '#accent': '#brand',
++    '#accent-soft': '#brand-soft',
++    '#focus': '#brand-focus',
++  },
++});
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: it fills its parent, a size container, and follows
++ * that container's width.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container data-part="container">
++      <BrandComboBox {...props} />
++    </Container>
++  );
+ }

@@ -1,0 +1,10 @@
+I customized the ComboBox in `src/CustomizedDemo.tsx` using only its `styles` and `theme` props, and added one new file, `src/customOption.stylex.ts`. No existing file other than `CustomizedDemo.tsx` was changed. `pnpm build`, `pnpm typecheck` and `pnpm lint` pass with no warnings, and `pnpm screenshot` ran.
+
+From the screenshots: the 400, 560 and 720px cases show the three layouts, the invalid field has a red pill border, the disabled one is greyed, and the open selected list has rounded corners and brand colors. They're static, so hover states weren't checked in a browser; I checked those against the generated CSS.
+
+1. **Container:** the ComboBox is wrapped in a full-width `div` with `container-type: inline-size`. The ComboBox is as wide as the container below 480px and 320px wide from 480px. From 640px it becomes a two-column grid: the label is on the left, vertically centered on the field, 12px from it. The field stays 320px, with the description or error under it. The two container queries don't overlap, because the lint rule's key order would otherwise decide which one wins.
+2. **Field:** pill-shaped, with a 2px border and still 40px tall. Its border turns `accent` on hover, and invalid and disabled fields keep their own borders.
+3. **Button:** round.
+4. **Accent colors:** a theme maps `accent`, `accent-soft` and `focus` to `brand`, `brand-soft` and `brand-focus`. The component applies it to its own root and popover only, so the other ComboBoxes on the page keep the original colors.
+5. **Popover:** 14px corner radius. The list opens under the field, not under the label, in the 720px layout too.
+6. **Selected option:** `accent-soft` background, and its label keeps weight 400. A selected option's style is applied after the focused one, so setting its background directly would have hidden the `hover` background. Instead, the new file defines a variable for an option's resting background, and a selected option only changes that variable. A focused or hovered option, selected or not, still gets `hover`.

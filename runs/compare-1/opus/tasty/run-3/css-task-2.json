@@ -1,0 +1,42 @@
+{
+  "total": {
+    "bytes": 31346,
+    "gzip": 4221
+  },
+  "runtime": {
+    "bytes": 30767
+  },
+  "component": {
+    "bytes": 21496,
+    "gzip": 2401,
+    "rules": 136,
+    "selectors": 136,
+    "declarations": 325,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 8,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 7445,
+    "gzip": 1562,
+    "declarations": 83,
+    "blocks": 44
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".t1tcuwa7.t1tcuwa7 [data-element=\"Description\"]",
+      "@container (not (width >= 640px)) > .t1tcuwa7.t1tcuwa7 [data-element=\"Description\"]",
+      ".t1tcuwa7.t1tcuwa7 [data-element=\"Error\"]",
+      "@container (not (width >= 640px)) > .t1tcuwa7.t1tcuwa7 [data-element=\"Error\"]",
+      "@container (width >= 640px) > .t1tcuwa7.t1tcuwa7 [data-element=\"Description\"]",
+      "@container (width >= 640px) > .t1tcuwa7.t1tcuwa7 [data-element=\"Error\"]",
+      ".t1k5z2ud.t1k5z2ud:where([data-size=\"small\"])",
+      ".t1564xvo.t1564xvo:where([data-disabled]) [data-element=\"Label\"]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

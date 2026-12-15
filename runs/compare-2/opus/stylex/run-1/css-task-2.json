@@ -1,0 +1,94 @@
+{
+  "total": {
+    "bytes": 9475,
+    "gzip": 2757
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 4335,
+    "gzip": 1718,
+    "rules": 114,
+    "selectors": 115,
+    "declarations": 116,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1838,
+    "gzip": 614,
+    "declarations": 85,
+    "blocks": 0
+  },
+  "conflicts": 6,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority3 > .x17d4w8g",
+          "@layer priority4 > .xtqikln"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .x17d4w8g",
+          "@layer priority4 > .xw09woa"
+        ],
+        "properties": [
+          "row-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 480px) and (width <= 639.98px) > .x1duwezn.x1duwezn"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x78zum5",
+          "@layer priority4 > @container (width >= 640px) > .x1xjxdom.x1xjxdom"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 640px) > .x1jothef.x1jothef"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .xx6bhzk",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x12w9bfk.x12w9bfk"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      }
+    ]
+  }
+}

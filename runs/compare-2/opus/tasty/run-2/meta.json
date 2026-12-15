@@ -1,0 +1,32 @@
+{
+  "engine": "tasty",
+  "run": 2,
+  "label": "compare-2",
+  "model": "opus",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-opus-tasty-2/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T14:39:03.822Z",
+      "durationMs": 276914,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "958c622c687ce96c6201b7483bea816a50ce3990"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T14:43:40.740Z",
+      "durationMs": 65661,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "b303e54d1a719c4879c08662d7588be223730ac7"
+    }
+  ]
+}

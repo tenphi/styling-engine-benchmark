@@ -1,0 +1,117 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..fa65250 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,108 @@
+-import { ComboBox } from './ComboBox';
++import { tastyStatic } from '@tenphi/tasty/static';
++
++import {
++  ComboBox,
++  comboBoxButtonStyles,
++  comboBoxFieldStyles,
++  comboBoxOptionStyles,
++  comboBoxPopoverStyles,
++  comboBoxStyles,
++} from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++/*
++ * The customized ComboBox: it lives in a size container that fills its parent,
++ * and its layout follows that container's width.
++ */
++
++/** Fills the parent's width and is the size container the sizes follow. */
++const containerStyles = tastyStatic({
++  display: 'block',
++  width: '100%',
++  containerType: 'inline-size',
++});
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * Narrower than 480px: as wide as the container. From 480px: 320px wide.
++ * From 640px: the label sits left of the field, 12px from it, centered on it.
+  */
++const rootStyles = tastyStatic(comboBoxStyles, {
++  '@md': '@(w >= 480px)',
++  '@lg': '@(w >= 640px)',
++
++  display: { '': 'flex', '@lg': 'grid' },
++  gridColumns: { '': 'none', '@lg': 'max-content 40x' },
++  gap: { '': '.75x', '@lg': '.75x 1.5x' },
++  width: { '': '100%', '@md': '40x', '@lg': 'max-content' },
++
++  Label: {
++    gridColumn: { '': 'auto', '@lg': '1' },
++    alignSelf: { '': 'auto', '@lg': 'center' },
++  },
++  Description: {
++    gridColumn: { '': 'auto', '@lg': '2' },
++  },
++  Error: {
++    gridColumn: { '': 'auto', '@lg': '2' },
++  },
++});
++
++/** A pill with a 2px border, 40px tall in total; hovered, its border is `accent`. */
++const fieldStyles = tastyStatic(comboBoxFieldStyles, {
++  radius: 'round',
++  border: {
++    '': '2bw #border',
++    hovered: '2bw #accent',
++    'focus-within': '2bw #accent',
++    invalid: '2bw #danger',
++    disabled: '2bw #border',
++  },
++});
++
++/** A round button. */
++const buttonStyles = tastyStatic(comboBoxButtonStyles, {
++  radius: 'round',
++});
++
++/** Corner radius 14px. */
++const popoverStyles = tastyStatic(comboBoxPopoverStyles, {
++  radius: '1.75x',
++});
++
++/** Selected: `accent-soft` background, label weight 400. Focused or hovered: `hover`. */
++const optionStyles = tastyStatic(comboBoxOptionStyles, {
++  fill: {
++    '': '#clear',
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++
++  Label: {
++    preset: 'body',
++  },
++});
++
++/** The brand colors as the accent, in the field and in the popover. */
++const tokens = tastyStatic({
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++});
++
++/** The customized ComboBox, in a size container that fills its parent. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={containerStyles.className} data-part="container">
++      <ComboBox
++        {...props}
++        styles={rootStyles}
++        fieldStyles={fieldStyles}
++        buttonStyles={buttonStyles}
++        popoverStyles={popoverStyles}
++        optionStyles={optionStyles}
++        tokens={tokens}
++      />
++    </div>
++  );
+ }

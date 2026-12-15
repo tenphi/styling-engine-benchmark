@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "pilot-5",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.346 (Claude Code)",
+  "benchmarkCommit": "55063d03d1d1fce1c0007cd0bb684070e6aadea0",
+  "inputHash": "96dd5316fbdb9a7af819df4bbfa941ab4a8f8e4db4420af916616032d049e169",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:240-251 props styles/fieldStyles/buttonStyles/popoverStyles/listBoxStyles/optionStyles; sub-elements Label/Description/Error (48-62), Input (95), Icon (141), Check/Label (207-222) with data-element at 305-357",
+      "reason": "The root and every part in the spec's table have a style prop of their own or are a sub-element of a direct parent, so a user can restyle all of them by extending an exported base."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:77-83 border: { hovered: '1bw #border-strong', ... }; summary: tastyStatic(comboBoxFieldStyles, { border: { hovered: '1bw #brand' } })",
+      "reason": "States are written as Tasty state maps in the exported bases. Extending a base with a map that has no '' key changes just that one state, such as the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:286 classNames(styles.className, tokens?.className); :345 classNames(popoverStyles.className, tokens?.className)",
+      "reason": "The `tokens` prop for each instance adds a Tasty class that sets the token values on that ComboBox's root and on its portaled popover, so other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:230-257 ComboBoxProps adds only style/token props and the spec's size",
+      "reason": "There are no boolean or variant props that switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:1 import { tastyStatic } from '@tenphi/tasty/static'; props typed StaticStyle",
+      "reason": "All customization goes through tastyStatic extension and Tasty classes. No inline style or separate plain CSS file is used."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:277-282 styles = comboBoxStyles ... (a passed style replaces the default class)",
+      "reason": "An extended style is one merged class that replaces the default class rather than competing with it, so no !important or extra-specific selector is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1414154,
+    "turns": 2,
+    "durationMs": 14199
+  },
+  "reviewed": null
+}

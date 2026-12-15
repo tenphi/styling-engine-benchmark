@@ -1,0 +1,32 @@
+{
+  "engine": "tasty-zero",
+  "run": 2,
+  "label": "compare-2",
+  "model": "sonnet",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-sonnet-tasty-zero-2/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T14:53:56.513Z",
+      "durationMs": 132462,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "c7992b69864e4ee3e7688869243130b3e2d13e0b"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T14:56:08.982Z",
+      "durationMs": 87849,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "926aab9196f50852019051805137470bf0816cbb"
+    }
+  ]
+}

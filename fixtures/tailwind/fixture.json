@@ -1,0 +1,5 @@
+{
+  "engine": "Tailwind CSS",
+  "tokens": "src/tokens.css",
+  "docs": "docs/tailwind"
+}

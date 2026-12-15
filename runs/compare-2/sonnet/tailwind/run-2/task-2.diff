@@ -1,0 +1,62 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..e45e2cf 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,52 @@
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const BRAND_TOKENS = `
++  [--color-accent:var(--color-brand)]
++  [--color-accent-soft:var(--color-brand-soft)]
++  [--color-focus:var(--color-brand-focus)]
++`;
++
++const CLASS_NAMES: NonNullable<ComboBoxProps['classNames']> = {
++  root: `
++    ${BRAND_TOKENS}
++    w-full
++    @min-[480px]:w-80
++    @min-[640px]:w-auto @min-[640px]:grid @min-[640px]:grid-cols-[auto_20rem]
++    @min-[640px]:gap-x-3
++  `,
++  label:
++    '@min-[640px]:col-start-1 @min-[640px]:row-start-1 @min-[640px]:self-center',
++  field:
++    'rounded-full border-2 hover:border-accent @min-[640px]:col-start-2 @min-[640px]:row-start-1',
++  button: 'rounded-full',
++  description: '@min-[640px]:col-start-2',
++  error: '@min-[640px]:col-start-2',
++  popover: `
++    ${BRAND_TOKENS}
++    rounded-[14px]
++  `,
++  option: `
++    focused:bg-hover
++    selected:bg-accent-soft
++    selected:hover:bg-hover
++    selected:focused:bg-hover
++    selected:disabled:bg-transparent
++  `,
++  'option-label': 'group-selected/option:font-normal',
++};
++
++/** The customized ComboBox, inside a size container. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  const { classNames, ...rest } = props;
++  const merged = { ...CLASS_NAMES };
++  for (const [part, value] of Object.entries(classNames ?? {})) {
++    const key = part as keyof typeof CLASS_NAMES;
++    merged[key] = `${merged[key] ?? ''} ${value}`;
++  }
++  return (
++    <div className="@container w-full">
++      <ComboBox {...rest} classNames={merged} />
++    </div>
++  );
+ }

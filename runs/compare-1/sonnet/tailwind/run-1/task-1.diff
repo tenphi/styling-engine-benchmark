@@ -1,0 +1,263 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..e93cc20 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,208 @@
++import { useState } from 'react';
+ import {
+   Button,
++  composeRenderProps,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { twMerge } from 'tailwind-merge';
++
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with Tailwind CSS.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+- * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ * `data-size` attribute. The popover is rendered inside the root, so the root's
++ * `className` reaches every part, e.g.
++ * `[&_[data-part=field]]:rounded-none`, `[&_[data-part=field][data-hovered]]:border-brand`
++ * or `[--color-border:...]` for the color tokens.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
+   ...props
+ }: ComboBoxProps) {
++  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      ref={setRoot}
++      className={composeRenderProps(className, (custom) =>
++        twMerge('group/root relative flex w-60 flex-col gap-1.5', custom),
++      )}
++      items={items}
++      data-part="root"
++      data-size={size}
++    >
++      <Label
++        data-part="label"
++        className="
++          text-xs/4 font-semibold text-text
++          group-data-disabled/root:text-text-disabled
++        "
++      >
++        {label}
++      </Label>
++      <Group
++        data-part="field"
++        className="
++          flex h-10 items-center gap-1 rounded-lg border border-solid
++          border-border bg-field pr-1 pl-3 outline-2 outline-offset-0
++          outline-transparent outline-solid
++          group-data-[size=small]/root:h-8
++          group-data-[size=small]/root:rounded-md
++          group-data-[size=small]/root:pl-2.5
++          disabled:bg-field-disabled
++          motion-safe:transition-[border-color,outline-color]
++          motion-safe:duration-150 motion-safe:ease-out
++          state-hovered:border-border-strong
++          state-focused:border-accent state-focused:outline-focus
++          state-invalid:border-danger
++          state-focused-invalid:outline-danger-focus
++        "
++      >
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className="
++            h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-sm/5
++            font-normal text-text outline-none
++            placeholder:text-text-soft
++            disabled:text-text-disabled
++            disabled:placeholder:text-text-disabled
++          "
++        />
++        <Button
++          data-part="button"
++          className="
++            flex size-8 shrink-0 items-center justify-center rounded-md border-0
++            bg-transparent p-0 text-text-soft
++            group-data-[size=small]/root:size-6
++            group-data-[size=small]/root:rounded-sm
++            hover:bg-hover
++            disabled:bg-transparent disabled:text-text-disabled
++            motion-safe:transition-colors motion-safe:duration-150
++            motion-safe:ease-out
++            pressed:bg-pressed
++          "
++        >
++          <ChevronIcon
++            data-part="icon"
++            className="
++              shrink-0
++              group-data-open/root:rotate-180
++              motion-safe:transition-transform motion-safe:duration-150
++              motion-safe:ease-out
++            "
++          />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className="text-xs/4 font-normal text-text-soft"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className="text-xs/4 font-normal text-danger-text"
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        UNSTABLE_portalContainer={root ?? undefined}
++        className="
++          flex w-(--trigger-width) flex-col rounded-[10px] border border-solid
++          border-border bg-popover shadow-[0_8px_24px_0_var(--color-shadow)]
++          [--popover-shift:-4px]
++          data-[size=small]:rounded-lg
++          placement-top:[--popover-shift:4px]
++          motion-safe:entering:animate-popover-in
++          motion-safe:exiting:animate-popover-out
++        "
++      >
++        <ListBox
++          data-part="listbox"
++          className="min-h-0 flex-1 overflow-auto p-1 outline-none"
++        >
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className="
++                group/option flex h-8 cursor-default items-center gap-2
++                rounded-md px-2 outline-none
++                group-data-[size=small]/root:h-7
++                group-data-[size=small]/root:rounded-sm
++                hover:bg-hover
++                focus:bg-hover
++                disabled:bg-transparent
++              "
++            >
++              <CheckIcon
++                data-part="check"
++                className="
++                  invisible shrink-0 text-accent
++                  group-data-disabled/option:invisible
++                  group-selected/option:group-not-data-disabled/option:visible
++                "
++              />
++              <span
++                data-part="option-label"
++                className="
++                  text-sm/5 font-normal text-text
++                  group-data-disabled/option:text-text-disabled
++                  group-selected/option:font-semibold
++                "
++              >
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }
+diff --git a/src/index.css b/src/index.css
+index fdc3864..9568535 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,5 +1,30 @@
+ /* Classes come from the app's source only, not from the saved docs or the spec. */
+ @import 'tailwindcss' source('../src');
+ @import './tokens.css';
+ 
+ @plugin 'tailwindcss-react-aria-components';
++
++/* Field states, each excluding the stronger ones (disabled > invalid > focused > hovered). */
++@custom-variant state-hovered (&[data-hovered]:where(:not([data-disabled], [data-invalid], [data-focus-within])));
++@custom-variant state-focused (&[data-focus-within]:where(:not([data-disabled], [data-invalid])));
++@custom-variant state-invalid (&[data-invalid]:where(:not([data-disabled])));
++@custom-variant state-focused-invalid (&[data-invalid][data-focus-within]:where(:not([data-disabled])));
++
++@theme {
++  --animate-popover-in: popover-in 150ms ease-out;
++  --animate-popover-out: popover-out 100ms ease-in forwards;
++
++  @keyframes popover-in {
++    from {
++      opacity: 0;
++      transform: translateY(var(--popover-shift));
++    }
++  }
++
++  @keyframes popover-out {
++    to {
++      opacity: 0;
++      transform: translateY(var(--popover-shift));
++    }
++  }
++}

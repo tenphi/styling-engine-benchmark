@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/@harnesspm/cli/schema/harnesspm.schema.json",
+  "trust": {
+    "@tenphi/eslint-plugin-tasty": true,
+    "@tenphi/tasty": true
+  },
+  "telemetry": {
+    "events": "all",
+    "send": {
+      "file": ".harnesspm/events.jsonl"
+    }
+  }
+}

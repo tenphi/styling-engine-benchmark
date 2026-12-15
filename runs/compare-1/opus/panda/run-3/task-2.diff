@@ -1,0 +1,68 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..60ac2c3 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,59 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxClassNames, ComboBoxProps } from './ComboBox';
++
++/** The size container: fills its parent, and the ComboBox follows its width. */
++const container = css({
++  width: 'full',
++  containerName: 'custom-combo-box',
++  containerType: 'inline-size',
++});
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The root. Below 480px it is as wide as the container, from 480px the field
++ * is 320px wide, and from 640px the label sits left of the field. Setting the
++ * accent tokens here reaches the popover too: it renders inside the root.
+  */
++const root = css({
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++  width: 'full',
++  '@container custom-combo-box (min-width: 480px)': { width: '320px' },
++  '@container custom-combo-box (min-width: 640px)': {
++    display: 'grid',
++    gridTemplateColumns: 'auto 320px',
++    columnGap: '3',
++    rowGap: '1.5',
++    width: 'fit-content',
++    '& > *': { gridColumn: '2' },
++    '& > [data-part=label]': { gridColumn: '1', alignSelf: 'center' },
++  },
++});
++
++const classNames: ComboBoxClassNames = {
++  field: css({
++    borderRadius: 'full',
++    borderWidth: '2px',
++    '&[data-hovered]:not([data-invalid], [data-disabled])': {
++      borderColor: 'accent',
++    },
++  }),
++  button: css({ borderRadius: 'full' }),
++  popover: css({ borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-focused], [data-hovered], [data-disabled])': {
++      bg: 'accent-soft',
++    },
++  }),
++  optionLabel: css({ fontWeight: 'normal' }),
++};
++
++/** The customized ComboBox: a pill field in the brand colors. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox {...props} className={root} classNames={classNames} />
++    </div>
++  );
+ }

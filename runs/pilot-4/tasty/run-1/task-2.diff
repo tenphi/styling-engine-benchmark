@@ -1,0 +1,98 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..e00ce48 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,90 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The outermost element: fills its parent's width and is the size container
++ * the customized ComboBox's layout follows.
++ */
++const Container = tasty({
++  styles: {
++    display: 'block',
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/**
++ * The ComboBox with a pill field, a round button, brand accent colors and a
++ * layout that follows the container's width:
++ * - narrower than 480px: as wide as the container;
++ * - 480px and wider: 320px wide;
++ * - 640px and wider: the label sits left of the 320px field.
++ */
++const BrandComboBox = tasty(ComboBox, {
++  styles: {
++    '@medium': '@(w >= 480px)',
++    '@wide': '@(w >= 640px)',
++
++    display: { '': 'flex', '@wide': 'grid' },
++    gridColumns: 'max-content 40x',
++    gap: { '': '.75x', '@wide': '.75x 1.5x' },
++    width: { '': '100%', '@medium': '40x', '@wide': 'max-content' },
++
++    Label: {
++      gridColumn: '1',
++      alignSelf: { '': 'auto', '@wide': 'center' },
++    },
++    Description: {
++      gridColumn: '2',
++    },
++    Error: {
++      gridColumn: '2',
++    },
++  },
++  fieldStyles: {
++    radius: 'round',
++    border: {
++      '': '2bw #border',
++      hovered: '2bw #accent',
++      'focus-within': '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++  buttonStyles: {
++    radius: 'round',
++  },
++  popoverStyles: {
++    radius: '1.75x',
++  },
++  optionStyles: {
++    fill: {
++      '': '#clear',
++      selected: '#accent-soft',
++      'focused | hovered': '#hover',
++      disabled: '#clear',
++    },
++    OptionLabel: {
++      preset: 'text',
++    },
++  },
++  tokens: {
++    '#accent': '#brand',
++    '#accent-soft': '#brand-soft',
++    '#focus': '#brand-focus',
++  },
++});
++
++/**
++ * The customized ComboBox: it takes the ComboBox's props and renders one
++ * ComboBox with them, inside a size container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <BrandComboBox {...props} />
++    </Container>
++  );
+ }

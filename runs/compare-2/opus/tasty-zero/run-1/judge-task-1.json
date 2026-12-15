@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "c3217ac45231d50743668fa97196464e3713068d293f5cf5e1989748a3f1fff6",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:210-223 props `styles`, `fieldStyles`, `inputStyles`, `buttonStyles`, `popoverStyles`, `listBoxStyles`, `optionStyles`; sub-elements via `data-element` at :267, :286, :293, :299, :323, :324",
+      "reason": "Every part has an exported style that a user can extend and pass in a prop. Label, description and error are styled inside the root style, the icon inside the button style, and the check and option label inside the option style. Their `data-element` attributes are what those keys match."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:76-82 `border: { ... hovered: '1bw #border-strong' ... }`; usage at :36-38 `tastyStatic(comboBoxFieldStyles, { border: { hovered: '1bw #brand' } })`",
+      "reason": "States are keys in Tasty state maps inside the exported styles. Extending a style with a state map that has no `''` key changes only the hovered border, without editing ComboBox.tsx."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:229 `tokens?: StaticStyle`; :263 `className={classNames(styles, tokens)}`; :304 `className={classNames(popoverStyles, tokens)}`",
+      "reason": "The token values in the `tokens` prop become a class on this instance's root and on its portaled popover. Other ComboBoxes keep the global values."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:200-230 props are only items/label/placeholder/description/errorMessage/size plus style and token props",
+      "reason": "No prop exists only to switch a look on or off. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:14 `import { tastyStatic } from '@tenphi/tasty/static'`; `className`/`style` omitted at :202",
+      "reason": "All customization goes through `tastyStatic` styles and their class names. There is no inline `style` and no plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:249-255 defaults replaced by passed styles, e.g. `fieldStyles = comboBoxFieldStyles`",
+      "reason": "An override is a merged `tastyStatic` style that replaces the default class, so it does not have to win the cascade against the default. There is no `!important` and no selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1446154,
+    "turns": 2,
+    "durationMs": 17152
+  },
+  "reviewed": null
+}

@@ -98,11 +98,24 @@ export function inOption(index: number, name: string): Target {
   };
 }
 
+/** Called after each element a check reads: the CSS probe, when it runs. */
+let sampler: ((target: Target) => Promise<void>) | null = null;
+
+export function setSampler(next: typeof sampler): void {
+  sampler = next;
+}
+
 /** Reads one element. Null when it isn't there. */
 export async function snap(
   page: Page,
   target: Target,
 ): Promise<Snapshot | null> {
+  const snapshot = await read(page, target);
+  if (snapshot && sampler) await sampler(target);
+  return snapshot;
+}
+
+function read(page: Page, target: Target): Promise<Snapshot | null> {
   return page.evaluate(
     ({ target, props }) => {
       const all = [...document.querySelectorAll<HTMLElement>(target.sel)];

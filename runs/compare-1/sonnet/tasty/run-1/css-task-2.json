@@ -1,0 +1,35 @@
+{
+  "total": {
+    "bytes": 24296,
+    "gzip": 4004
+  },
+  "runtime": {
+    "bytes": 23717
+  },
+  "component": {
+    "bytes": 14587,
+    "gzip": 2164,
+    "rules": 118,
+    "selectors": 119,
+    "declarations": 237,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,2,1",
+    "unused": 1,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 7566,
+    "gzip": 1585,
+    "declarations": 83,
+    "blocks": 45
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tqrtf5k.tqrtf5k:where([data-size=\"small\"])"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

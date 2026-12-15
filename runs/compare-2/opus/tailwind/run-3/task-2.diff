@@ -1,0 +1,78 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..045cb99 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,69 @@
++import { composeRenderProps } from 'react-aria-components';
++import { twMerge } from 'tailwind-merge';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * Points the accent tokens at the brand tokens. Set on the field and on the
++ * popover (which is rendered in a portal, outside the root), so that every
++ * other ComboBox keeps the original values.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++const brandAccent =
++  '[--color-accent:var(--color-brand)] [--color-accent-soft:var(--color-brand-soft)] [--color-focus:var(--color-brand-focus)]';
++
++/** Layout by the width of the wrapping size container, not the viewport. */
++const root = [
++  'w-full @min-[480px]:w-80',
++  // From 640px: the label on the left, the field and the messages on the right.
++  '@min-[640px]:grid @min-[640px]:w-fit @min-[640px]:grid-cols-[auto_20rem] @min-[640px]:gap-x-3 @min-[640px]:gap-y-1.5',
++].join(' ');
++
++const classNames: ComboBoxProps['classNames'] = {
++  label:
++    '@min-[640px]:col-start-1 @min-[640px]:row-start-1 @min-[640px]:self-center',
++  field: [
++    brandAccent,
++    'rounded-full border-2 hover:border-accent',
++    '@min-[640px]:col-start-2 @min-[640px]:row-start-1',
++  ].join(' '),
++  button: 'rounded-full',
++  description: '@min-[640px]:col-start-2',
++  error: '@min-[640px]:col-start-2',
++  popover: `${brandAccent} rounded-[14px]`,
++  option:
++    'selected:bg-accent-soft selected:hover:bg-hover selected:focus:bg-hover selected:disabled:bg-transparent',
++  optionLabel: 'group-selected/option:font-normal',
++};
++
++/** Adds the caller's classes after ours, part by part. */
++function mergeClassNames(
++  ours: ComboBoxProps['classNames'] = {},
++  theirs: ComboBoxProps['classNames'] = {},
++): ComboBoxProps['classNames'] {
++  const parts = new Set([...Object.keys(ours), ...Object.keys(theirs)]);
++  return Object.fromEntries(
++    [...parts].map((part) => [
++      part,
++      twMerge(
++        ours[part as keyof typeof ours],
++        theirs[part as keyof typeof theirs],
++      ),
++    ]),
++  );
++}
++
++/** The customized ComboBox: a brand-colored pill in a size container. */
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className="@container w-full">
++      <ComboBox
++        {...props}
++        className={composeRenderProps(className, (className) =>
++          twMerge(root, className),
++        )}
++        classNames={mergeClassNames(classNames, props.classNames)}
++      />
++    </div>
++  );
+ }

@@ -1,0 +1,109 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..ce41e40 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,100 @@
+-import { ComboBox } from './ComboBox';
++import { tastyStatic } from '@tenphi/tasty/static';
++
++import {
++  ComboBox,
++  comboBoxButton,
++  comboBoxField,
++  comboBoxLabel,
++  comboBoxOption,
++  comboBoxOptionLabel,
++  comboBoxPopover,
++  comboBoxRoot,
++} from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++const container = tastyStatic({
++  display: 'block',
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++// Tokens go on the root and on the popover.
++const tokens = tastyStatic({
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++});
++
++const root = tastyStatic(comboBoxRoot, {
++  '@narrow': '@(w < 480px)',
++  '@wide': '@(w >= 640px)',
++  width: { '': '40x', '@narrow': '100%' },
++  display: { '': 'flex', '@wide': 'grid' },
++  gridColumns: { '': '1fr', '@wide': 'max-content 40x' },
++  gap: { '': '.75x', '@wide': '.75x 1.5x' },
++});
++
++const label = tastyStatic(comboBoxLabel, {
++  '@wide': '@(w >= 640px)',
++  gridColumn: { '': 'auto', '@wide': '1' },
++  gridRow: { '': 'auto', '@wide': '1' },
++  alignSelf: { '': 'auto', '@wide': 'center' },
++});
++
++/* eslint-disable tasty/consistent-token-usage -- the border is 2px wide */
++const field = tastyStatic(comboBoxField, {
++  '@wide': '@(w >= 640px)',
++  gridColumn: { '': 'auto', '@wide': '2' },
++  gridRow: { '': 'auto', '@wide': '1' },
++  radius: 'round',
++  border: {
++    '': '2px solid #border',
++    hovered: '2px solid #accent',
++    'focus-within': '2px solid #accent',
++    invalid: '2px solid #danger',
++    disabled: '2px solid #border',
++  },
++});
++/* eslint-enable tasty/consistent-token-usage */
++
++const button = tastyStatic(comboBoxButton, { radius: 'round' });
++
++const popover = tastyStatic(comboBoxPopover, {
++  // eslint-disable-next-line tasty/consistent-token-usage -- exactly 14px
++  radius: '14px',
++});
++
++const option = tastyStatic(comboBoxOption, {
++  fill: {
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++});
++
++const optionLabel = tastyStatic(comboBoxOptionLabel, {
++  preset: 'body',
++});
++
++const classNames = {
++  root: root.className,
++  label: label.className,
++  field: field.className,
++  button: button.className,
++  popover: popover.className,
++  option: option.className,
++  optionLabel: optionLabel.className,
++  tokens: tokens.className,
++};
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: a container-sized, pill-shaped ComboBox in brand
++ * colors.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container.className}>
++      <ComboBox {...props} classNames={classNames} />
++    </div>
++  );
+ }

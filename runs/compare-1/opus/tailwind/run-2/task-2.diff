@@ -1,0 +1,70 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5b2aa88 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,59 @@
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxPart, ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++/*
++ * The root takes the brand colors as its accent tokens. The popover renders
++ * inside the root, so the list takes them too, and every other ComboBox keeps
++ * the original values.
++ *
++ * Sizes follow the wrapper's width (a size container), not the viewport's:
++ * full width below 480px, 320px from 480px, and from 640px a two-column grid
++ * with the label left of the 320px field and the description or error under
++ * the field.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++const rootClassName = `
++  w-full
++  [--color-accent-soft:var(--color-brand-soft)]
++  [--color-accent:var(--color-brand)]
++  [--color-focus:var(--color-brand-focus)]
++  @min-[480px]:w-80
++  @min-[640px]:grid @min-[640px]:w-fit @min-[640px]:grid-cols-[auto_20rem]
++  @min-[640px]:items-center @min-[640px]:gap-x-3
++`;
++
++const classNames: Partial<Record<ComboBoxPart, string>> = {
++  label: '@min-[640px]:col-start-1 @min-[640px]:row-start-1',
++  field: `
++    rounded-full border-2
++    hover:border-accent
++    @min-[640px]:col-start-2 @min-[640px]:row-start-1
++  `,
++  button: 'rounded-full',
++  description: '@min-[640px]:col-start-2',
++  error: '@min-[640px]:col-start-2',
++  popover: 'rounded-[14px]',
++  option: `
++    selected:bg-accent-soft
++    selected:hover:bg-hover
++    selected:focus:bg-hover
++    selected:disabled:bg-transparent
++  `,
++  'option-label': 'group-selected/option:font-normal',
++};
++
++/** The customized ComboBox: a pill field in the brand colors. */
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className="@container w-full">
++      <ComboBox
++        {...props}
++        className={(values) => {
++          const extra =
++            typeof className === 'function' ? className(values) : className;
++          return `${rootClassName} ${extra ?? ''}`;
++        }}
++        classNames={{ ...classNames, ...props.classNames }}
++      />
++    </div>
++  );
+ }

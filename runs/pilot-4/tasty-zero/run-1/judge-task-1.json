@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "pilot-4",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.346 (Claude Code)",
+  "benchmarkCommit": "eb1e63aaff5fad0c59da4389290b6f30a976ccce",
+  "inputHash": "69f3ed9c76a77d53521b1e409e2f690cdadd53e68567aa34fa621e96f0e32fc9",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:218-229 `styles`, `fieldStyles`, `inputStyles`, `buttonStyles`, `popoverStyles`, `optionStyles` props, defaults at 259-264; sub-elements via data-element at 278, 298, 305, 311, 322, 331, 332",
+      "reason": "Each `*Styles` prop sets one part. The other parts are sub-element keys of a parent style: Label, Description and Error under root; Icon under button; List under popover; Check and Label under option. That covers the root and every part in the spec's table, so a user can restyle all of them without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:76-82 `border: { '': '1bw #border', hovered: '1bw #border-strong', ... }`, exported base extended with `tastyStatic(base, overrides)`",
+      "reason": "State styles are Tasty state maps in exported bases. A user extends a base with `tastyStatic(comboBoxFieldStyles, { border: { hovered: ... } })` and passes the result to the prop, so one state can be restyled from outside."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:272 `className={classNames(styles, tokens)}` and :316 `className={classNames(popoverStyles, tokens)}`",
+      "reason": "The `tokens` prop takes a tastyStatic style that only sets tokens and adds its class to both the root and the popover, which renders in a portal. The new values reach every part of that one instance and no other ComboBox."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:208-236: only items, label, placeholder, description, errorMessage, size, the *Styles props and tokens",
+      "reason": "There are no props that switch a look on or off. `size` is the spec's own prop, and the style and token props take style objects."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:1 `import { tastyStatic } from '@tenphi/tasty/static'`; props typed `StaticStyle`",
+      "reason": "Customization goes through Tasty's own tastyStatic styles, its sub-elements and its tokens. There is no inline `style` prop and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:259-264 `fieldStyles = comboBoxFieldStyles` and :282 `className={fieldStyles.className}`",
+      "reason": "An override replaces the default class with a merged tastyStatic style, so only one style class sits on each part and there is nothing to fight. The tokens class only sets custom properties. No `!important` or extra-specific selector is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.1422194,
+    "turns": 2,
+    "durationMs": 14651
+  },
+  "reviewed": null
+}

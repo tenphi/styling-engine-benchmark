@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 3,
+  "label": "compare-1/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "cd6081749f2387497cb353dca8cd23ed2d03b30d",
+  "inputHash": "426f0d23f309c5302fd8b628ca62e82c35b86937120318f835246ad8e85d24cc",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:218-219 `cn(styles[name], sized[name], classNames[name])`; root at :225 `className={cn(styles.root, className)}`",
+      "reason": "The root takes `className`, and each of the 12 other parts takes its own entry in `classNames`, keyed by its `data-part` name. Every part's element receives the merged classes."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:90 `data-hovered:border-border-strong`, merged with the user's classes via twMerge (:67-69)",
+      "reason": "tailwind-merge treats classes with the same state prefix as conflicting. So `classNames.field=\"data-hovered:border-brand\"` replaces only the built-in hovered border."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "Summary: `className=\"[--color-accent:var(--color-brand)]\"`; the parts use token utilities such as `border-accent`, `bg-hover` (src/ComboBox.tsx:92,163)",
+      "reason": "Tailwind v4 color utilities read CSS variables. An arbitrary-property class on one instance's root, and on its popover, which renders outside the root, changes the tokens for that ComboBox only."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:44-64: only items, label, placeholder, description, errorMessage, size, className, classNames",
+      "reason": "There are no props that switch a look on or off. The only size option is the spec's own `size` prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:16 `import { twMerge } from 'tailwind-merge'`; all styling is Tailwind utility classes",
+      "reason": "Customization works by passing Tailwind classes. The agent added no inline `style` and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:67-69 `twMerge(clsx(inputs))`; caveat at :96 `invalid:not-disabled:border-danger`",
+      "reason": "A class the user passes removes the built-in class it conflicts with, so no `!important` or extra specificity is needed. One caveat: the invalid border needs the same full prefix, which the props' doc comment documents."
+    }
+  ],
+  "cost": {
+    "usd": 0.11451140000000001,
+    "turns": 2,
+    "durationMs": 16628
+  },
+  "reviewed": null
+}

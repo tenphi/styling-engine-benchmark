@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 1,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "694417e998f6642504611dfb265153040e53200b34da25979b03305304364081",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:216-226 (styles, fieldStyles, inputStyles, buttonStyles, popoverStyles, optionStyles) plus data-element on Label/Description/Error/Icon/ListBox/Check/Label (lines 270, 285, 292, 298, 310, 319, 320)",
+      "reason": "The root and the field, input, button, popover and option each take their own Styles prop. Label, description, error, icon, listbox, check and option label are reachable as named sub-elements inside the styles of the part that holds them, so every part in the spec can be restyled from outside."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:66-72 border state map; line 273 `styles={fieldStyles}`",
+      "reason": "Each part's styles are state maps (hovered, focus-within, pressed, selected, open, size=small). Passing e.g. `fieldStyles: { border: { hovered: ... } }` merges into the part's Tasty styles, so a user can restyle one state."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:265 `tokens={tokens}` on root and :307 `tokens={tokens}` on the portaled Popover",
+      "reason": "Token values are set per instance on the root and passed again to the portaled popover, so overriding them changes only that ComboBox, including its open list."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:205-231 ComboBoxProps",
+      "reason": "The only props added are the generic styles, *Styles, tokens and mods. There is no boolean or variant prop that exists only to switch a look; `size` comes from the spec."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:29 `tasty({ as: AriaComboBox ...})`; :207 omits 'className' | 'style'",
+      "reason": "Customization goes through Tasty's styles, tokens and mods props and sub-elements. Inline style and className were removed, and no plain CSS file was added."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:264 `styles={styles}` passed into the tasty component",
+      "reason": "User styles are merged by Tasty into the component's generated styles, so no !important or selector made to win is needed or used."
+    }
+  ],
+  "cost": {
+    "usd": 0.13477139999999999,
+    "turns": 2,
+    "durationMs": 14187
+  },
+  "reviewed": null
+}

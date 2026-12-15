@@ -1,0 +1,66 @@
+{
+  "total": {
+    "bytes": 30565,
+    "gzip": 3704
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 25865,
+    "gzip": 2478,
+    "rules": 154,
+    "selectors": 169,
+    "declarations": 426,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 11,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4106,
+    "gzip": 1051,
+    "declarations": 81,
+    "blocks": 19
+  },
+  "conflicts": 2,
+  "details": {
+    "unused": [
+      ".tsbc7947.tsbc7947 [data-element=Description]",
+      "@container not (width>=640px) > .tsbc7947.tsbc7947 [data-element=Description]",
+      ".tsbc7947.tsbc7947 [data-element=Error]",
+      "@container not (width>=640px) > .tsbc7947.tsbc7947 [data-element=Error]",
+      ".tsbc7947.tsbc7947:where([data-size=small]) [data-element=Button]",
+      "@container (width>=640px) > .tsbc7947.tsbc7947 [data-element=Description],.tsbc7947.tsbc7947 [data-element=Error]",
+      ".tsbc7947.tsbc7947:where([data-size=small]) [data-element=Field]",
+      "@media (prefers-reduced-motion:reduce) > .ts6876e6.ts6876e6",
+      ".ts6876e6.ts6876e6:where([data-placement=top]:is([data-entering],[data-exiting]))",
+      ".tsf62ca1.tsf62ca1:where([data-size=small]) [data-element=Option]",
+      ".tsf62ca1.tsf62ca1 [data-element=OptionLabel]:where([data-disabled])"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          ".tsa4ccb7.tsa4ccb7",
+          "@container not (width>=640px) > .ts71d14a.ts71d14a"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          ".tsa4ccb7.tsa4ccb7",
+          "@container (width>=640px) > .ts71d14a.ts71d14a"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      }
+    ]
+  }
+}

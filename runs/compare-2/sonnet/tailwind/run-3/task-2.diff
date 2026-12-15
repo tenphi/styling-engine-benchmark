@@ -1,0 +1,42 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..abae58d 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,32 @@
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const root = [
++  // Accent tokens become the brand tokens, for the field and the popover.
++  '[--color-accent:var(--color-brand)] [--color-accent-soft:var(--color-brand-soft)] [--color-focus:var(--color-brand-focus)]',
++  // Container-driven width.
++  'w-full @min-[480px]:w-80',
++  // Label beside the field.
++  '@min-[640px]:grid @min-[640px]:w-fit @min-[640px]:grid-cols-[auto_20rem] @min-[640px]:gap-x-3',
++  '@min-[640px]:*:data-[part=description]:col-start-2 @min-[640px]:*:data-[part=error]:col-start-2',
++  '@min-[640px]:*:data-[part=label]:col-start-1 @min-[640px]:*:data-[part=label]:row-start-1 @min-[640px]:*:data-[part=label]:self-center',
++  '@min-[640px]:*:data-[part=field]:col-start-2 @min-[640px]:*:data-[part=field]:row-start-1',
++].join(' ');
++
++const classNames: NonNullable<ComboBoxProps['classNames']> = {
++  field: 'rounded-full border-2 hovered:border-accent',
++  button: 'rounded-full',
++  popover: 'rounded-[14px]',
++  option:
++    'selected:bg-accent-soft selected:focused:bg-hover selected:hovered:bg-hover selected:disabled:bg-transparent selected:hovered:disabled:bg-transparent selected:focused:disabled:bg-transparent',
++  optionLabel: 'group-selected/option:font-normal',
++};
++
++/** A customized ComboBox, sized by its container. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className="@container w-full">
++      <ComboBox {...props} className={root} classNames={classNames} />
++    </div>
++  );
+ }

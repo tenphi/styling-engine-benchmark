@@ -37,8 +37,10 @@ function srgbFromLinear(channel: number): number {
 
 function fromOklch(l: number, c: number, h: number, a: number): Rgba {
   const hr = (h * Math.PI) / 180;
-  const A = c * Math.cos(hr);
-  const B = c * Math.sin(hr);
+  return fromOklab(l, c * Math.cos(hr), c * Math.sin(hr), a);
+}
+
+function fromOklab(l: number, A: number, B: number, a: number): Rgba {
   const l_ = (l + 0.3963377774 * A + 0.2158037573 * B) ** 3;
   const m_ = (l - 0.1055613458 * A - 0.0638541728 * B) ** 3;
   const s_ = (l - 0.0894841775 * A - 1.291485548 * B) ** 3;
@@ -106,6 +108,24 @@ export function parseColor(value: string | undefined): Rgba | null {
     const h = parts[2] === 'none' ? 0 : Number.parseFloat(parts[2]);
     const a = parts[3] === undefined ? 1 : numbers(parts[3])[0];
     return fromOklch(l, c, h, a);
+  }
+  if (name === 'oklab') {
+    // Chromium computes `color-mix()` with a translucent color, such as
+    // Tailwind's `shadow-black/16`, as `oklab()`.
+    const parts = body.replace('/', ' ').split(/\s+/).filter(Boolean);
+    const read = (part: string, percent: number) =>
+      part === 'none'
+        ? 0
+        : part.endsWith('%')
+          ? (Number.parseFloat(part) / 100) * percent
+          : Number(part);
+    const a = parts[3] === undefined ? 1 : numbers(parts[3])[0];
+    return fromOklab(
+      read(parts[0], 1),
+      read(parts[1], 0.4),
+      read(parts[2], 0.4),
+      a,
+    );
   }
   return null;
 }
@@ -208,7 +228,9 @@ export function parseShadows(value: string | undefined): Shadow[] {
   if (!value || value === 'none') return [];
   return splitList(value).map((shadow) => {
     const colorMatch =
-      /(rgba?\([^)]*\)|color\([^)]*\)|oklch\([^)]*\)|#[0-9a-f]+)/i.exec(shadow);
+      /(rgba?\([^)]*\)|color\([^)]*\)|okl(?:ch|ab)\([^)]*\)|#[0-9a-f]+)/i.exec(
+        shadow,
+      );
     const rest = shadow.replace(colorMatch?.[0] ?? '', ' ');
     const lengths = rest
       .split(/\s+/)

@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "6bd48c4db72b2ca5aec390061ec49a7185e54c668e941611c281725fe252b3bf",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:119-124 styleOf merges base, size extra, then `className` (root) or `classNames[part]`; used on every part, lines 131-180",
+      "reason": "The root takes `className`, and each of the 12 other parts takes its own key in `classNames`. All of them are merged last with `twMerge`, so a user can restyle any part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:78 base field has `hovered:border-border-strong`; summary: `classNames={{ field: 'hovered:border-accent' }}`",
+      "reason": "State variants in a part's string reach the element. `twMerge` sees that a user's `hovered:border-*` conflicts with the default `hovered:border-border-strong` and keeps the user's class."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:131 root className; :166 `UNSTABLE_portalContainer={container ?? undefined}` with ref on root (:132)",
+      "reason": "Arbitrary properties like `[--color-border:...]` set on one root override the theme variables only inside that root. The popover is portaled into the root, so it gets the same values."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:43-55 props: className, classNames, items, label, placeholder, description, errorMessage, size",
+      "reason": "No prop exists only to switch a look on or off. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:2 `import { twMerge } from 'tailwind-merge'`; className strings of Tailwind utilities throughout",
+      "reason": "Customization goes through Tailwind utility classes and variants passed as class strings. There is no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:120-124 `twMerge(base[part], extra, <user classes>)`",
+      "reason": "User classes come last, so `twMerge` drops the conflicting defaults and size classes. Overrides apply without `!important` or extra selector weight."
+    }
+  ],
+  "cost": {
+    "usd": 0.10895540000000001,
+    "turns": 2,
+    "durationMs": 19921
+  },
+  "reviewed": null
+}

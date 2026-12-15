@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "41eb6a267a301e562c07f7e5fffff12dd20cf1de8fcf827758765e3c10ebed04",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:98-100 `composeRenderProps(className, ... cn('group/combobox ...', userClassName))`; classNames.label/field/input/button/icon/description/error/popover/listbox/option/check/optionLabel at lines 107,132,144,158,169,180,191,214,221,236,246,255",
+      "reason": "The root takes `className`. The `classNames` prop has one key for each of the other 12 parts in the spec, and each is merged last with twMerge, so every part can be restyled without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:122 `'hover:border-border-strong'` followed by `classNames.field` at :132, merged with twMerge",
+      "reason": "A user class with a state variant, such as `hover:border-brand`, replaces the default class with the same variant. React Aria's state variants (hover, focus-within, pressed, selected, disabled) are all available."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:74-77 `[--color-accent:var(--color-brand)]` changes a token for one ComboBox (the popover ... give it the same class through `classNames.popover`)",
+      "reason": "The parts use theme utilities such as `text-accent` and `outline-focus`, which read CSS variables. An arbitrary-property class on one instance's root, plus its popover, changes the tokens for that instance only."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:49-60 props are items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "No prop exists only to switch a look on or off. `size` is the spec's own prop, and `classNames` is a way to pass classes, not a look switch."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:64-66 `twMerge(clsx(classes))`; no `style` props, no new CSS file",
+      "reason": "All customization goes through Tailwind utility classes, merged with tailwind-merge. There is no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:63-66 `Joins classes, and lets later classes replace conflicting earlier ones.`",
+      "reason": "twMerge removes a conflicting default class, so the user's class applies without `!important` or a more specific selector. Mixed states need their stacked variants overridden too, but that is still a plain class override."
+    }
+  ],
+  "cost": {
+    "usd": 0.1111154,
+    "turns": 2,
+    "durationMs": 15276
+  },
+  "reviewed": null
+}

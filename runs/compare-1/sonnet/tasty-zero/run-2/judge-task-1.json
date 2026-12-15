@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 2,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "045a7469767485cbaa9d4acb616c339fcab3df4c",
+  "inputHash": "2a64fbf1382a7bea1603a75f4b16f748d7a89d75e2051cb68d31bc6e0a9393f0",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:262-263 `classNames[part] ?? comboBoxParts[part].className`, applied to all 13 parts (lines 271-316); each part style exported (lines 18-185)",
+      "reason": "Users can restyle the root and every part from outside: they extend the exported part style and pass the new class through `classNames`, which replaces the default class for that part."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:42-48 field `border` state map with `hovered`; doc at 191-196 `tastyStatic(comboBoxField, { border: { hovered: '1bw #brand' } })`",
+      "reason": "Extending a part's style with a state map that has no `''` key merges into that part's existing states, so a user can change only the hovered border."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:271 `className={cx(c('root'), classNames.tokens)}` and :305 on Popover",
+      "reason": "The `classNames.tokens` class goes on this instance's root and on its portaled popover. Token values set there apply to that ComboBox only, not to the others."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:233-240 props: items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "There are no props that only switch a look on or off. `size` is the spec's own prop, and `classNames` is the customization hook."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:14 `import { tastyStatic } from '@tenphi/tasty/static'`; ComboBoxProps omits 'className' | 'style' (line 231)",
+      "reason": "All customization goes through `tastyStatic` extension and the classes it generates. It uses no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:263 `classNames[part] ?? comboBoxParts[part].className` (replacement, not stacking)",
+      "reason": "A user's class replaces the default part class instead of competing with it, and the tokens class sets only custom properties. No `!important` or specificity tricks are needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.12213940000000001,
+    "turns": 2,
+    "durationMs": 11021
+  },
+  "reviewed": null
+}

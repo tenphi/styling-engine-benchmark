@@ -1,0 +1,42 @@
+{
+  "total": {
+    "bytes": 27963,
+    "gzip": 3836
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 22895,
+    "gzip": 2571,
+    "rules": 154,
+    "selectors": 155,
+    "declarations": 358,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 8,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4474,
+    "gzip": 1073,
+    "declarations": 81,
+    "blocks": 24
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tsce3b86.tsce3b86 [data-element=Description]",
+      "@container combobox not (width>=640px) > .tsce3b86.tsce3b86 [data-element=Description]",
+      ".tsce3b86.tsce3b86 [data-element=Error]",
+      "@container combobox not (width>=640px) > .tsce3b86.tsce3b86 [data-element=Error]",
+      "@container combobox (width>=640px) > .tsce3b86.tsce3b86 [data-element=Description],.tsce3b86.tsce3b86 [data-element=Error]",
+      ".tse40538.tse40538:where([data-placement=top]:is([data-entering],[data-exiting]))",
+      ".ts82ceab.ts82ceab:where([data-size=small])",
+      ".ts53d386.ts53d386:where([data-disabled]) [data-element=OptionLabel]"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

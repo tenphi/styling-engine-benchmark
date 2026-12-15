@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "stylex",
+  "run": 2,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "ba49ad9fcc86651fc1e7dc8326dbd03b1a646e14",
+  "inputHash": "cad5ed8008d33585d73583fb3bd5c387dd8d8b1acb3c9c972945df9f5b9796c8",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:34-71 ComboBoxStyles keys root…optionLabel; applied e.g. :339, :361, :408, :446, :493",
+      "reason": "Every part in the spec, plus the root, has a `styles` key. Each one is merged after the component's own base style, so a user can restyle any part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": false,
+      "evidence": "src/ComboBox.tsx:463-465 `isHovered && styles.optionHovered, isFocused && styles.optionFocused, (isFocused || isHovered) && s.optionHighlighted`",
+      "reason": "Field hover works (line 362). But the user's optionHovered and optionFocused styles come before the component's own optionHighlighted, so the user can't change the option's hover or focus background. The summary says state overrides win, and here they don't."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:86 `theme?: Theme<typeof colors>`; applied at :339 and :428",
+      "reason": "A `stylex.createTheme` result is applied to this instance's root and its portaled popover. Only that ComboBox gets the new token values."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:73-87 props add only `styles` and `theme`",
+      "reason": "There are no props that switch a look on or off. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:84-86 `styles?: ComboBoxStyles` (StyleXStyles), `theme?: Theme<typeof colors>`; `style` omitted at :75",
+      "reason": "Customization goes through `stylex.create` styles and `stylex.createTheme` themes, merged with `stylex.props`. There is no inline style or plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:310-312 `stylex.props(...styles)`; e.g. :361-362 user style after base",
+      "reason": "Overrides win through the order of StyleX's merge (last one wins), with no `!important` or selector hacks."
+    }
+  ],
+  "cost": {
+    "usd": 0.1690154,
+    "turns": 2,
+    "durationMs": 18869
+  },
+  "reviewed": null
+}

@@ -1,0 +1,44 @@
+{
+  "total": {
+    "bytes": 8146,
+    "gzip": 2399
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 3438,
+    "gzip": 1390,
+    "rules": 94,
+    "selectors": 94,
+    "declarations": 94,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,2,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
+  },
+  "conflicts": 1,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority4 > .xx6bhzk",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x12w9bfk.x12w9bfk"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      }
+    ]
+  }
+}

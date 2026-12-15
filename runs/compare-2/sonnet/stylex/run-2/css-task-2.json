@@ -1,0 +1,147 @@
+{
+  "total": {
+    "bytes": 9471,
+    "gzip": 2730
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 4385,
+    "gzip": 1703,
+    "rules": 115,
+    "selectors": 117,
+    "declarations": 117,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 4
+  },
+  "global": {
+    "bytes": 1799,
+    "gzip": 594,
+    "declarations": 84,
+    "blocks": 0
+  },
+  "conflicts": 11,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 480px) > .xte4qko.xte4qko"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1mkdm3x",
+          "@layer priority4 > @container (width >= 640px) > .x19ty2us.x19ty2us"
+        ],
+        "properties": [
+          "grid-template-columns"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > .xh8yej3",
+          "@layer priority5 > @container (width >= 640px) > .x83f9ye.x83f9ye"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority5 > @container (width >= 480px) > .xte4qko.xte4qko",
+          "@layer priority5 > @container (width >= 640px) > .x83f9ye.x83f9ye"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .xm5moh1",
+          "@layer priority3 > @container (width >= 640px) > .x1j11rt.x1j11rt"
+        ],
+        "properties": [
+          "grid-column-end",
+          "grid-column-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .x15daork",
+          "@layer priority3 > @container (width >= 640px) > .x1ela3y.x1ela3y"
+        ],
+        "properties": [
+          "grid-row-end",
+          "grid-row-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority3 > .xm5moh1",
+          "@layer priority3 > @container (width >= 640px) > .x1ya39ey.x1ya39ey"
+        ],
+        "properties": [
+          "grid-column-end",
+          "grid-column-start"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1fw7m8y",
+          "@layer priority6 > .x1ixhxo6[data-hovered], .xu3h8ob[data-focused]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x1fw7m8y",
+          "@layer priority4 > .x4ztpia:hover"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .x4ztpia:hover",
+          "@layer priority6 > .x1ixhxo6[data-hovered], .xu3h8ob[data-focused]"
+        ],
+        "properties": [
+          "background-color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer priority4 > .xx6bhzk",
+          "@layer priority4 > @media (prefers-reduced-motion: reduce) > .x12w9bfk.x12w9bfk"
+        ],
+        "properties": [
+          "transition-duration"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"field\\\"]\"}"
+      }
+    ]
+  }
+}

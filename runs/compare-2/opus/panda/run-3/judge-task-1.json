@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 3,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "bd9116d72224e7a90caa234cd11e3a192f448bb4",
+  "inputHash": "b434904dcb16059ae14ddd60c4332af348a1be0bf2aa77fd73d0f5620a8cbce7",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:36-52 css/labelCss…optionLabelCss; each applied e.g. :112 `cx(classes.field, css(fieldCss))`; recipe slots combo-box.recipe.ts:43-57",
+      "reason": "The root and all 12 parts have a matching recipe slot and a per-instance *Css prop. All of them can also be changed for every ComboBox by extending the slot recipe in the config, without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "combo-box.recipe.ts:96-106 state selectors on data attributes; summary: `fieldCss={{ '&[data-hovered]': { borderColor: 'brand' } }}`",
+      "reason": "States are keyed on React Aria data attributes. A user can target them in fieldCss or in a recipe extension, and the override applies because utilities sit in a later layer than recipes. The user may need to exclude the disabled state in the selector."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "ComboBox.tsx:44-48 popoverCss doc: set token overrides (`'--colors-accent'`) here as well as in `css`; :95 css(rootCss) on root",
+      "reason": "Setting token CSS variables through one instance's css prop scopes them to that instance. Repeating the override in popoverCss covers the popover, which renders outside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:25-53 only size plus *Css style-object props",
+      "reason": "There are no boolean or variant props that only switch a look on or off. The *Css props carry styles, not looks."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "panda.config.ts:31 `slotRecipes: { comboBox: comboBoxRecipe }`; ComboBox.tsx:94 `comboBox({ size })`",
+      "reason": "Customization goes through Panda's own tools: config slot recipes, recipe extension, and css/*Css props extracted at the call site. It does not rely on inline styles or a separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "combo-box.recipe.ts:11-13 `Those styles land in the utilities layer, which always beats this recipe's recipes layer.`",
+      "reason": "Overrides win through cascade layer order, with no !important or extra-specific selectors. The gallery page's own CSS still blocks inputCss font and color changes, but that comes from the page, not the component."
+    }
+  ],
+  "cost": {
+    "usd": 0.1541114,
+    "turns": 2,
+    "durationMs": 16736
+  },
+  "reviewed": null
+}

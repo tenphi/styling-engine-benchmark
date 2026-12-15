@@ -1,0 +1,110 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..8449eda 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,84 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import { brandTheme } from './customized.stylex';
++import { colors } from './tokens.stylex';
++
++const narrow = '@container (min-width: 480px)';
++const wide = '@container (min-width: 640px)';
++
++const s = stylex.create({
++  container: {
++    boxSizing: 'border-box',
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: { default: null, [wide]: 12 },
++    display: 'grid',
++    gridTemplateColumns: {
++      default: 'minmax(0, 1fr)',
++      [wide]: 'auto 320px',
++    },
++    justifyContent: { default: null, [wide]: 'start' },
++    width: {
++      default: '100%',
++      [narrow]: 320,
++      [wide]: '100%',
++    },
++  },
++  label: {
++    gridColumn: { default: null, [wide]: '1' },
++    gridRow: { default: null, [wide]: '1' },
++    alignSelf: { default: null, [wide]: 'center' },
++  },
++  // Help text and error stay under the field.
++  below: {
++    gridColumn: { default: null, [wide]: '2' },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { default: null, [wide]: '2' },
++    gridRow: { default: null, [wide]: '1' },
++  },
++  fieldHovered: { borderColor: colors.accent },
++  button: { borderRadius: 9999 },
++  popover: { borderRadius: 14 },
++  optionSelected: { backgroundColor: colors.accentSoft },
++  optionLabel: { fontWeight: 400 },
++});
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox
++        {...props}
++        theme={brandTheme}
++        styles={{
++          root: s.root,
++          label: s.label,
++          field: ({ isHovered, isInvalid, isDisabled }) => [
++            s.field,
++            isHovered && !isInvalid && !isDisabled && s.fieldHovered,
++          ],
++          button: s.button,
++          description: s.below,
++          error: s.below,
++          popover: s.popover,
++          option: ({
++            isSelected,
++            isHovered,
++            isFocusedOption,
++            isOptionDisabled,
++          }) =>
++            isSelected && !isHovered && !isFocusedOption && !isOptionDisabled
++              ? s.optionSelected
++              : null,
++          optionLabel: s.optionLabel,
++        }}
++      />
++    </div>
++  );
+ }
+diff --git a/src/customized.stylex.ts b/src/customized.stylex.ts
+new file mode 100644
+index 0000000..919c4e6
+--- /dev/null
++++ b/src/customized.stylex.ts
+@@ -0,0 +1,10 @@
++import * as stylex from '@stylexjs/stylex';
++
++import { colors } from './tokens.stylex';
++
++/** The brand colors in place of the accent ones. */
++export const brandTheme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});

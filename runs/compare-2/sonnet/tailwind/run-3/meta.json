@@ -1,0 +1,32 @@
+{
+  "engine": "tailwind",
+  "run": 3,
+  "label": "compare-2",
+  "model": "sonnet",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "bd9116d72224e7a90caa234cd11e3a192f448bb4",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-sonnet-tailwind-3/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T15:51:48.501Z",
+      "durationMs": 109624,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "146a0d843a399988bb17fac4197484a2bb8ca494"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T15:53:38.130Z",
+      "durationMs": 37762,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "3ae8568fd0265b08d9e3553853c53f476d6af01a"
+    }
+  ]
+}

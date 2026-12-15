@@ -1,0 +1,496 @@
+diff --git a/panda.config.ts b/panda.config.ts
+index 1803ad2..14ab91f 100644
+--- a/panda.config.ts
++++ b/panda.config.ts
+@@ -1,31 +1,34 @@
+ import { defineConfig } from '@pandacss/dev';
+ 
++import { comboBoxKeyframes, comboBoxRecipe } from './src/combo-box.recipe';
+ import { colors, conditions } from './tokens';
+ 
+ export default defineConfig({
+   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
+   // Whether to use css reset
+   preflight: true,
+ 
+   // Where to look for your css declarations
+   include: ['./src/**/*.{js,jsx,ts,tsx}'],
+ 
+   // Files to exclude
+   exclude: [],
+ 
+   // Generates JSX utilities with options of React, Preact, Solid, Vue
+   jsxFramework: 'react',
+ 
+   // The output directory for your css system
+   outdir: 'styled-system',
+ 
+   conditions: {
+     extend: conditions,
+   },
+ 
+   theme: {
+     extend: {
+       semanticTokens: { colors },
++      keyframes: comboBoxKeyframes,
++      slotRecipes: { comboBox: comboBoxRecipe },
+     },
+   },
+ });
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..c3e9352 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,180 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { css, cx } from '../styled-system/css';
++import { comboBox } from '../styled-system/recipes';
++import type { SystemStyleObject } from '../styled-system/types';
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /** Styles for the root, merged over the `comboBox` recipe. */
++  css?: SystemStyleObject;
++  labelCss?: SystemStyleObject;
++  fieldCss?: SystemStyleObject;
++  inputCss?: SystemStyleObject;
++  buttonCss?: SystemStyleObject;
++  iconCss?: SystemStyleObject;
++  descriptionCss?: SystemStyleObject;
++  errorCss?: SystemStyleObject;
++  /**
++   * The popover renders in a portal, outside the root: set token overrides
++   * (`'--colors-accent'`, …) here as well as in `css`.
++   */
++  popoverCss?: SystemStyleObject;
++  listboxCss?: SystemStyleObject;
++  optionCss?: SystemStyleObject;
++  checkCss?: SystemStyleObject;
++  optionLabelCss?: SystemStyleObject;
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled by the `comboBox` slot
++ * recipe (`src/combo-box.recipe.ts`).
++ *
++ * Customize every ComboBox by extending the recipe in `panda.config.ts`, or
++ * one ComboBox with `css` (root) and the `<slot>Css` props.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
++  css: rootCss,
++  labelCss,
++  fieldCss,
++  inputCss,
++  buttonCss,
++  iconCss,
++  descriptionCss,
++  errorCss,
++  popoverCss,
++  listboxCss,
++  optionCss,
++  checkCss,
++  optionLabelCss,
+   ...props
+ }: ComboBoxProps) {
++  /*
++   * The `css` and `<slot>Css` props are read where <ComboBox> is used: Panda
++   * extracts `css` and every `*Css` prop at the call site, and css() here only
++   * turns them into class names. See "Passing styles to custom components".
++   */
++  /* eslint-disable @pandacss/no-dynamic-styling */
++  const classes = comboBox({ size });
++  const rootClass = cx(classes.root, css(rootCss));
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={
++        typeof className === 'function'
++          ? (values) => cx(rootClass, className(values))
++          : cx(rootClass, className)
++      }
++    >
++      <Label data-part="label" className={cx(classes.label, css(labelCss))}>
++        {label}
++      </Label>
++      <Group data-part="field" className={cx(classes.field, css(fieldCss))}>
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className={cx(classes.input, css(inputCss))}
++        />
++        <Button
++          data-part="button"
++          className={cx(classes.button, css(buttonCss))}
++        >
++          <ChevronIcon
++            data-part="icon"
++            className={cx(classes.icon, css(iconCss))}
++          />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={cx(classes.description, css(descriptionCss))}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className={cx(classes.error, css(errorCss))}
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={cx(classes.popover, css(popoverCss))}
++      >
++        <ListBox
++          data-part="listbox"
++          className={cx(classes.listbox, css(listboxCss))}
++        >
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={cx(classes.option, css(optionCss))}
++            >
++              <CheckIcon
++                data-part="check"
++                className={cx(classes.check, css(checkCss))}
++              />
++              <span
++                data-part="option-label"
++                className={cx(classes.optionLabel, css(optionLabelCss))}
++              >
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
++  /* eslint-enable @pandacss/no-dynamic-styling */
+ }
+diff --git a/src/combo-box.recipe.ts b/src/combo-box.recipe.ts
+new file mode 100644
+index 0000000..a0a5f35
+--- /dev/null
++++ b/src/combo-box.recipe.ts
+@@ -0,0 +1,252 @@
++import { defineKeyframes, defineSlotRecipe } from '@pandacss/dev';
++
++/**
++ * The ComboBox's styles, as a config slot recipe (`comboBox` in
++ * `styled-system/recipes`). Each slot is one `data-part` of `SPEC.md`.
++ *
++ * Customize it without touching `src/ComboBox.tsx`:
++ *
++ * - For every ComboBox: extend `theme.extend.slotRecipes.comboBox` in
++ *   `panda.config.ts`. Panda deep-merges it into this recipe.
++ * - For one ComboBox: pass `css` (root) or `<slot>Css` (`fieldCss`,
++ *   `optionLabelCss`, …) to `<ComboBox>`. Those styles land in the
++ *   `utilities` layer, which always beats this recipe's `recipes` layer.
++ *
++ * State selectors use React Aria's data attributes (`data-hovered`,
++ * `data-focus-within`, …), so an override of one state uses the same key,
++ * for example `fieldCss={{ '&[data-hovered]': { borderColor: 'brand' } }}`.
++ */
++
++/** Selectors for a part whose ComboBox (the root) is in a state. */
++const rootDisabled = '[data-part=root][data-disabled] &';
++const rootOpen = '[data-part=root][data-open] &';
++
++const transition = (property: string) => ({
++  transitionProperty: property,
++  transitionDuration: '150ms',
++  transitionTimingFunction: 'ease-out',
++  _motionReduce: { transition: 'none' },
++});
++
++export const comboBoxKeyframes = defineKeyframes({
++  comboBoxEnter: {
++    from: { opacity: 0, transform: 'translateY(var(--combo-box-slide))' },
++  },
++  comboBoxExit: {
++    to: { opacity: 0, transform: 'translateY(var(--combo-box-slide))' },
++  },
++});
++
++export const comboBoxRecipe = defineSlotRecipe({
++  className: 'combo-box',
++  description: 'A ComboBox built on React Aria Components',
++  slots: [
++    'root',
++    'label',
++    'field',
++    'input',
++    'button',
++    'icon',
++    'description',
++    'error',
++    'popover',
++    'listbox',
++    'option',
++    'check',
++    'optionLabel',
++  ],
++  base: {
++    root: {
++      display: 'flex',
++      flexDirection: 'column',
++      gap: '6px',
++      width: '240px',
++    },
++    label: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '600',
++      color: 'text',
++      [rootDisabled]: { color: 'text-disabled' },
++    },
++    field: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '4px',
++      paddingInlineStart: '12px',
++      paddingInlineEnd: '4px',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      background: 'field',
++      // The input's text, also set here: a page's unlayered reset such as
++      // `input { font: inherit; color: inherit }` beats any layered style, so
++      // the input inherits these from the field.
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      outlineWidth: '2px',
++      outlineStyle: 'solid',
++      outlineColor: 'transparent',
++      outlineOffset: '0',
++      ...transition('border-color, outline-color'),
++      // One rule per state, guarded so the strongest state wins:
++      // disabled, then invalid, then focused, then hovered.
++      '&[data-hovered]:not([data-disabled], [data-invalid], [data-focus-within])':
++        { borderColor: 'border-strong' },
++      '&[data-focus-within]:not([data-disabled], [data-invalid])': {
++        borderColor: 'accent',
++        outlineColor: 'focus',
++      },
++      '&[data-invalid]:not([data-disabled])': { borderColor: 'danger' },
++      '&[data-invalid][data-focus-within]:not([data-disabled])': {
++        outlineColor: 'danger-focus',
++      },
++      '&[data-disabled]': {
++        background: 'field-disabled',
++        color: 'text-disabled',
++      },
++    },
++    input: {
++      flex: '1',
++      minWidth: '0',
++      height: '100%',
++      padding: '0',
++      border: 'none',
++      background: 'transparent',
++      outline: 'none',
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      _placeholder: { color: 'text-soft' },
++      _disabled: {
++        color: 'text-disabled',
++        _placeholder: { color: 'text-disabled' },
++      },
++    },
++    button: {
++      display: 'flex',
++      alignItems: 'center',
++      justifyContent: 'center',
++      flexShrink: '0',
++      padding: '0',
++      border: 'none',
++      background: 'transparent',
++      color: 'text-soft',
++      cursor: 'default',
++      ...transition('background-color'),
++      '&[data-hovered]:not([data-disabled], [data-pressed])': {
++        background: 'hover',
++      },
++      '&[data-pressed]:not([data-disabled])': { background: 'pressed' },
++      '&[data-disabled]': { color: 'text-disabled' },
++    },
++    icon: {
++      display: 'block',
++      flexShrink: '0',
++      color: 'text-soft',
++      [rootDisabled]: { color: 'text-disabled' },
++      ...transition('transform'),
++      [rootOpen]: { transform: 'rotate(180deg)' },
++    },
++    description: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'text-soft',
++    },
++    error: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'danger-text',
++    },
++    popover: {
++      '--combo-box-slide': '-4px',
++      display: 'flex',
++      flexDirection: 'column',
++      width: 'var(--trigger-width)',
++      padding: '4px',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      background: 'popover',
++      boxShadow: '0 8px 24px 0 {colors.shadow}',
++      outline: 'none',
++      '&[data-placement=top]': { '--combo-box-slide': '4px' },
++      '&[data-entering]': {
++        animation: 'comboBoxEnter 150ms ease-out',
++      },
++      '&[data-exiting]': {
++        animation: 'comboBoxExit 100ms ease-in forwards',
++      },
++      _motionReduce: {
++        '&[data-entering], &[data-exiting]': { animation: 'none' },
++      },
++    },
++    listbox: {
++      display: 'flex',
++      flexDirection: 'column',
++      flex: '1',
++      minHeight: '0',
++      overflowY: 'auto',
++      outline: 'none',
++    },
++    option: {
++      display: 'flex',
++      alignItems: 'center',
++      flexShrink: '0',
++      gap: '8px',
++      paddingInline: '8px',
++      background: 'transparent',
++      color: 'text',
++      cursor: 'default',
++      outline: 'none',
++      '&:is([data-hovered], [data-focused]):not([data-disabled])': {
++        background: 'hover',
++      },
++      '&[data-disabled]': { color: 'text-disabled' },
++    },
++    check: {
++      flexShrink: '0',
++      visibility: 'hidden',
++      color: 'accent',
++      '[data-selected]:not([data-disabled]) > &': { visibility: 'visible' },
++    },
++    optionLabel: {
++      minWidth: '0',
++      overflow: 'hidden',
++      textOverflow: 'ellipsis',
++      whiteSpace: 'nowrap',
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      '[data-selected] > &': { fontWeight: '600' },
++    },
++  },
++  variants: {
++    size: {
++      medium: {
++        field: { height: '40px', borderRadius: '8px' },
++        button: { width: '32px', height: '32px', borderRadius: '6px' },
++        popover: { borderRadius: '10px' },
++        option: { height: '32px', borderRadius: '6px' },
++      },
++      small: {
++        field: {
++          height: '32px',
++          borderRadius: '6px',
++          paddingInlineStart: '10px',
++        },
++        button: { width: '24px', height: '24px', borderRadius: '4px' },
++        popover: { borderRadius: '8px' },
++        option: { height: '28px', borderRadius: '4px' },
++      },
++    },
++  },
++  defaultVariants: { size: 'medium' },
++  // `size` reaches the recipe as a runtime value: emit both sizes.
++  staticCss: [{ size: ['*'] }],
++});

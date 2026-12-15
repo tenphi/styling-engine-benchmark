@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 1,
+  "label": "compare-1/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "00db324ecad401dabf069e233252a5e4cdf2eeaf",
+  "inputHash": "f87a18b8c240a445c13a09210792a094c7ec9f3e04f456ea0035f26e9ef114d8",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:241-254 and 292-351, e.g. `<Field data-part=\"field\" mods={mods} styles={fieldStyles}>`",
+      "reason": "The root and all 12 parts are separate tasty() components. Each one gets its own Styles prop from ComboBox, so a user can restyle any part without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:53-59 `hovered: '1bw #border-strong'` plus line 303 `styles={fieldStyles}`",
+      "reason": "Part styles are Tasty state maps, and the per-part Styles prop is merged into them. A user can pass e.g. `fieldStyles: { border: { hovered: ... } }` to restyle the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:296 `tokens={tokens}` on Root and 331 `tokens={tokens}` on the portaled Popover",
+      "reason": "The `tokens` prop scopes token values to one instance. It is also forwarded to the portaled popover, so other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:235-256",
+      "reason": "The only props added are Styles/Tokens props and the spec's `size`. There are no props that switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:233 omits 'className' | 'style'; parts use `styles={...Styles}`",
+      "reason": "Customization goes through Tasty's `styles` and `tokens` API. It does not use inline style or a separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:295 `styles={styles}`; no `!important` anywhere",
+      "reason": "Tasty merges the override Styles into the component's own generated styles, so overrides apply without `!important` or selector-specificity tricks."
+    }
+  ],
+  "cost": {
+    "usd": 0.128224,
+    "turns": 2,
+    "durationMs": 10915
+  },
+  "reviewed": null
+}

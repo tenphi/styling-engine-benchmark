@@ -1,0 +1,99 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..005242e 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,89 @@
++import { tasty } from '@tenphi/tasty';
++import type { Styles, Tokens } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const Container = tasty({
++  as: 'div',
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++const tokens: Tokens = {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++};
++
++const styles: Styles = {
++  '@wide': '@(w >= 640px)',
++  display: 'grid',
++  flow: 'row',
++  gridColumns: { '': '1fr', '@wide': 'auto 40x' },
++  gap: { '': '.75x', '@wide': '.75x 1.5x' },
++  width: {
++    '': '100%',
++    '@(w >= 480px)': '40x',
++    '@wide': 'max-content',
++  },
++};
++
++const labelStyles: Styles = {
++  '@wide': '@(w >= 640px)',
++  alignSelf: { '': 'auto', '@wide': 'center' },
++};
++
++const messageStyles: Styles = {
++  '@wide': '@(w >= 640px)',
++  gridColumn: { '': 'auto', '@wide': '2' },
++};
++
++const fieldStyles: Styles = {
++  radius: 'round',
++  border: {
++    '': '2bw #border',
++    hovered: '2bw #accent',
++    'focus-within': '2bw #accent',
++    invalid: '2bw #danger',
++    disabled: '2bw #border',
++  },
++};
++
++const buttonStyles: Styles = { radius: 'round' };
++
++const popoverStyles: Styles = { radius: '1.75x' };
++
++const optionStyles: Styles = {
++  fill: {
++    '': '#clear',
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++};
++
++const optionLabelStyles: Styles = { preset: 'body' };
++
++/** The customized ComboBox: a pill field, round button and brand accents. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <ComboBox
++        {...props}
++        tokens={tokens}
++        styles={styles}
++        labelStyles={labelStyles}
++        fieldStyles={fieldStyles}
++        buttonStyles={buttonStyles}
++        descriptionStyles={messageStyles}
++        errorStyles={messageStyles}
++        popoverStyles={popoverStyles}
++        optionStyles={optionStyles}
++        optionLabelStyles={optionLabelStyles}
++      />
++    </Container>
++  );
+ }

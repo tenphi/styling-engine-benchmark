@@ -1,0 +1,332 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..dfeae78 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,285 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
++import { clsx } from 'clsx';
++import { extendTailwindMerge } from 'tailwind-merge';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
++const twMerge = extendTailwindMerge({
++  extend: {
++    theme: {
++      color: [
++        'surface',
++        'field',
++        'field-disabled',
++        'popover',
++        'text',
++        'text-soft',
++        'text-disabled',
++        'border',
++        'border-strong',
++        'accent',
++        'accent-soft',
++        'focus',
++        'danger',
++        'danger-text',
++        'danger-focus',
++        'brand',
++        'brand-soft',
++        'brand-focus',
++        'hover',
++        'pressed',
++        'shadow',
++      ],
++    },
++  },
++});
++
++export type ComboBoxPart =
++  | 'root'
++  | 'label'
++  | 'field'
++  | 'input'
++  | 'button'
++  | 'icon'
++  | 'description'
++  | 'error'
++  | 'popover'
++  | 'listbox'
++  | 'option'
++  | 'check'
++  | 'option-label';
++
++const SIZES = {
++  medium: {
++    field: 'h-10 rounded-lg pl-3',
++    button: 'size-8 rounded-md',
++    popover: 'rounded-[10px]',
++    option: 'h-8 rounded-md',
++  },
++  small: {
++    field: 'h-8 rounded-md pl-2.5',
++    button: 'size-6 rounded-sm',
++    popover: 'rounded-lg',
++    option: 'h-7 rounded-sm',
++  },
++};
++
++const BASE: Record<ComboBoxPart, string> = {
++  root: 'group/combobox flex w-60 flex-col gap-1.5',
++  label:
++    'text-xs/4 font-semibold text-text group-disabled/combobox:text-text-disabled',
++  field: clsx(
++    'flex items-center gap-1 pr-1',
++    'border border-solid border-border bg-field',
++    'outline-2 outline-offset-0 outline-transparent outline-solid',
++    `
++      transition-[border-color,outline-color] duration-150 ease-out
++      motion-reduce:transition-none
++    `,
++    'hover:border-border-strong',
++    'focus-within:border-accent focus-within:outline-focus',
++    `
++      invalid:border-danger
++      invalid:focus-within:border-danger
++      invalid:focus-within:outline-danger-focus
++    `,
++    `
++      disabled:border-border disabled:bg-field-disabled
++      disabled:outline-transparent
++    `,
++  ),
++  input:
++    'min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm/5 font-normal text-text outline-none placeholder:text-text-soft disabled:text-text-disabled disabled:placeholder:text-text-disabled',
++  button: clsx(
++    `
++      flex shrink-0 items-center justify-center border-0 bg-transparent p-0
++      outline-none
++    `,
++    `
++      transition-colors duration-150 ease-out
++      motion-reduce:transition-none
++    `,
++    `
++      hover:bg-hover
++      pressed:bg-pressed
++    `,
++    'disabled:bg-transparent',
++  ),
++  icon: clsx(
++    `
++      text-text-soft transition-transform duration-150 ease-out
++      motion-reduce:transition-none
++    `,
++    'group-data-open/combobox:rotate-180',
++    'group-data-disabled/combobox:text-text-disabled',
++  ),
++  description: 'text-xs/4 font-normal text-text-soft',
++  error: 'text-xs/4 font-normal text-danger-text',
++  popover: clsx(
++    `
++      box-border flex w-(--trigger-width) flex-col border border-solid
++      border-border bg-popover p-1
++    `,
++    'shadow-[0_8px_24px_0_var(--color-shadow)]',
++    'placement-top:[--popover-slide:4px]',
++    `
++      motion-reduce:animate-none
++      entering:animate-popover-in
++      exiting:animate-popover-out
++    `,
++  ),
++  listbox: 'min-h-0 flex-1 overflow-auto outline-none',
++  option: clsx(
++    'group/option flex cursor-default items-center gap-2 px-2 outline-none',
++    `
++      bg-transparent
++      hover:bg-hover
++      focus:bg-hover
++    `,
++    `
++      disabled:bg-transparent
++      disabled:hover:bg-transparent
++    `,
++  ),
++  check: clsx(
++    `
++      invisible shrink-0 text-accent
++      group-selected/option:visible
++    `,
++    'group-disabled/option:invisible',
++  ),
++  'option-label': clsx(
++    `
++      text-sm/5 font-normal text-text
++      group-selected/option:font-semibold
++    `,
++    'group-disabled/option:text-text-disabled',
++  ),
++};
++
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /**
++   * Tailwind classes per part. They are merged after the defaults with
++   * tailwind-merge, so a class replaces the default one for the same
++   * property and variant (e.g. `hover:border-danger` on `field`).
++   */
++  classNames?: Partial<Record<ComboBoxPart, string>>;
+ }
+ 
+ /**
+  * A ComboBox built on React Aria Components, with no styles yet.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  classNames,
++  className,
+   ...props
+ }: ComboBoxProps) {
++  const s = SIZES[size];
++  const partClass = (part: ComboBoxPart, sized?: string) =>
++    twMerge(BASE[part], sized, classNames?.[part]);
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(values) =>
++        twMerge(
++          partClass('root'),
++          typeof className === 'function'
++            ? className({ ...values, defaultClassName: undefined })
++            : className,
++        )
++      }
++    >
++      <Label data-part="label" className={partClass('label')}>
++        {label}
++      </Label>
++      <Group data-part="field" className={partClass('field', s.field)}>
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className={partClass('input')}
++        />
++        <Button data-part="button" className={partClass('button', s.button)}>
++          <ChevronIcon data-part="icon" className={partClass('icon')} />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={partClass('description')}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError data-part="error" className={partClass('error')}>
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={partClass('popover', s.popover)}
++      >
++        <ListBox data-part="listbox" className={partClass('listbox')}>
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={partClass('option', s.option)}
++            >
++              <CheckIcon data-part="check" className={partClass('check')} />
++              <span
++                data-part="option-label"
++                className={partClass('option-label')}
++              >
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }
+diff --git a/src/index.css b/src/index.css
+index fdc3864..2bdb44d 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,5 +1,24 @@
+ /* Classes come from the app's source only, not from the saved docs or the spec. */
+ @import 'tailwindcss' source('../src');
+ @import './tokens.css';
+ 
+ @plugin 'tailwindcss-react-aria-components';
++
++@theme {
++  --animate-popover-in: popover-in 150ms ease-out;
++  --animate-popover-out: popover-out 100ms ease-in forwards;
++
++  @keyframes popover-in {
++    from {
++      opacity: 0;
++      transform: translateY(var(--popover-slide, -4px));
++    }
++  }
++
++  @keyframes popover-out {
++    to {
++      opacity: 0;
++      transform: translateY(var(--popover-slide, -4px));
++    }
++  }
++}

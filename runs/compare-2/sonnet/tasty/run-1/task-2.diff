@@ -1,0 +1,97 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..c82a137 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,87 @@
++import { tasty } from '@tenphi/tasty';
++import type { Styles, Tokens } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++/** The outermost element: fills its parent and is a size container. */
++const Container = tasty({
++  as: 'div',
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++const brandTokens: Tokens = {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++};
++
++const rootStyles: Styles = {
++  '@medium': '@(w >= 480px)',
++  '@wide': '@(w >= 640px)',
++  width: { '': '100%', '@medium': '40x' },
++  display: { '': 'flex', '@wide': 'grid' },
++  gridColumns: { '': 'auto', '@wide': 'auto 40x' },
++  gap: { '': '.75x', '@wide': '.75x 1.5x' },
++  Label: {
++    gridColumn: { '': 'auto', '@wide': '1' },
++    gridRow: { '': 'auto', '@wide': '1' },
++    alignSelf: { '': 'auto', '@wide': 'center' },
++  },
++  Description: { gridColumn: { '': 'auto', '@wide': '2' } },
++  Error: { gridColumn: { '': 'auto', '@wide': '2' } },
++};
++
++const fieldStyles: Styles = {
++  '@wide': '@(w >= 640px)',
++  radius: '5x',
++  gridColumn: { '': 'auto', '@wide': '2' },
++  gridRow: { '': 'auto', '@wide': '1' },
++  border: {
++    '': '2bw #border',
++    hovered: '2bw #accent',
++    'focus-within': '2bw #accent',
++    invalid: '2bw #danger',
++    disabled: '2bw #border',
++  },
++};
++
++const buttonStyles: Styles = {
++  radius: '5x',
++};
++
++const popoverStyles: Styles = {
++  radius: '1.75x',
++};
++
++const optionStyles: Styles = {
++  fill: {
++    '': '#clear',
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#clear',
++  },
++  OptionLabel: {
++    preset: 'body',
++  },
++};
++
++/** The customized ComboBox. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <ComboBox
++        {...props}
++        styles={rootStyles}
++        fieldStyles={fieldStyles}
++        buttonStyles={buttonStyles}
++        popoverStyles={popoverStyles}
++        optionStyles={optionStyles}
++        tokens={brandTokens}
++      />
++    </Container>
++  );
+ }

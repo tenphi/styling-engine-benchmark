@@ -1,0 +1,32 @@
+{
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-2",
+  "model": "opus",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-opus-tailwind-2/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T14:57:38.490Z",
+      "durationMs": 400137,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "cd66373782e3e687596685af3bba5b0e63ec53f7"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T15:04:18.632Z",
+      "durationMs": 100923,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-opus-5-5",
+      "commit": "6542f02a8faafb8810dc6087e545acc3e9261179"
+    }
+  ]
+}

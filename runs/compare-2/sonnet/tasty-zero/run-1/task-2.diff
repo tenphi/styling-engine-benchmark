@@ -1,0 +1,100 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..16c5b85 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,92 @@
++import { tastyStatic } from '@tenphi/tasty/static';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import { comboBoxStyles, popoverStyles } from './comboBoxStyles';
++
++/** The size container: its width, not the viewport's, drives the layout. */
++const container = tastyStatic({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const customRoot = tastyStatic(comboBoxStyles, {
++  '@narrow': '@(w < 480px)',
++  '@wide': '@(w >= 640px)',
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++
++  display: { '': 'flex', '@wide': 'grid' },
++  gridColumns: { '': 'auto', '@wide': 'max-content 40x' },
++  columnGap: { '': 0, '@wide': '1.5x' },
++  width: { '': '40x', '@narrow': '100%', '@wide': 'max-content' },
++
++  Label: {
++    alignSelf: { '': 'auto', '@wide': 'center' },
++    gridColumn: { '': 'auto', '@wide': '1' },
++    gridRow: { '': 'auto', '@wide': '1' },
++  },
++
++  Field: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++    gridRow: { '': 'auto', '@wide': '1' },
++    radius: '10x',
++    border: {
++      '': '2bw #border',
++      '@own(hovered)': '2bw #accent',
++      focused: '2bw #accent',
++      invalid: '2bw #danger',
++      disabled: '2bw #border',
++    },
++  },
++
++  Description: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++  },
++
++  Error: {
++    gridColumn: { '': 'auto', '@wide': '2' },
++  },
++
++  Button: {
++    radius: '10x',
++  },
++});
++
++const customPopover = tastyStatic(popoverStyles, {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++
++  radius: '1.75x',
++
++  Option: {
++    fill: {
++      '': '#clear',
++      '@own(selected)': '#accent-soft',
++      '@own(hovered)': '#hover',
++      '@own(focused)': '#hover',
++      '@own(disabled)': '#clear',
++    },
++  },
++
++  OptionLabel: {
++    preset: { '': 'default' },
++  },
++});
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: sizes follow the width of its container.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container.className}>
++      <ComboBox
++        {...props}
++        className={customRoot.className}
++        popoverClassName={customPopover.className}
++      />
++    </div>
++  );
+ }

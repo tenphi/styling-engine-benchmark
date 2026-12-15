@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "7413c72c2e7bbbc6c06cf804d1e56897053335281195129cf9c93a45b4086f9d",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:55 `classNames?: Partial<Record<ComboBoxPart, string>>`; root via `composeRenderProps(className, ...)` at :83-85; each part merges `classNames.<part>` (:92, :120, :131, :144, :155, :166, :177, :200, :207, :222, :231, :240)",
+      "reason": "The root takes `className`, and every part in the spec's table takes a key in `classNames` that is merged into its classes, so no edit to ComboBox.tsx is needed."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:109 `'hover:border-border-strong'` followed by `classNames.field` at :120, merged with twMerge",
+      "reason": "A user's `hover:border-brand` in `classNames.field` replaces the built-in hovered border through tailwind-merge. Other parts accept state variants such as `pressed:`, `focus:` and `group-selected/option:` in the same way."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "Utilities use token colors (`border-accent`, `outline-focus`, `text-accent` at :110, :101, :228); summary: `className=\"[--color-accent:var(--color-brand)]\"`, plus `classNames.popover` for the portaled popover",
+      "reason": "Assuming the fixture's theme makes utilities read `var(--color-…)` at runtime (theme file not shown; `@theme inline` would break this), an arbitrary-property class sets the token variables on one instance's root, and on its popover through `classNames.popover`, without affecting other instances."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:39-56 adds only `classNames`; `size` is the spec's own",
+      "reason": "No prop exists only to switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:15 `import { twMerge } from 'tailwind-merge'`; all styling is Tailwind utility classes",
+      "reason": "Customization goes through Tailwind class strings, with no inline style and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:89-93 `twMerge(..., classNames.label)`; root :84 `twMerge('group/combobox ...', className)`",
+      "reason": "tailwind-merge drops the built-in class that conflicts with the user's class, so overrides apply without `!important` or extra selector specificity. The one exception is the input's font and color, blocked by the fixture's unlayered gallery.css rule; it has a clean workaround through `classNames.field`."
+    }
+  ],
+  "cost": {
+    "usd": 0.1215474,
+    "turns": 2,
+    "durationMs": 21054
+  },
+  "reviewed": null
+}

@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 1,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "24da02cfdcdd5e023bf2a0de50999d98e78badd5351eadcd5bc62fcf1d5fb9b6",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:29-47 (ComboBoxStyleProps: css/rootCss, labelCss … optionLabelCss) applied via withCss at lines 107-181",
+      "reason": "There is a `css` or `<part>Css` prop for the root and for each of the 13 parts. Each one is merged into that part's recipe slot class, so every part can be restyled without editing the component."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "panda.config.ts:27-36 conditions (_hovered, _optionSelected…); summary example `fieldCss={{ _hovered: { borderColor: 'brand' } }}`",
+      "reason": "The `*Css` props take full Panda style objects, conditions included. The named conditions follow React Aria's data attributes, so a state such as a hovered field can be restyled from outside."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "summary: `css={{ '--colors-accent': '{colors.brand}' }}`; ComboBox.tsx:41 popoverCss note for the portal",
+      "reason": "Setting a color token's CSS variable in one instance's root `css` prop changes it only for that ComboBox. The same values in `popoverCss` reach the list, which renders in a portal."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:49-59 — only items, label, placeholder, description, errorMessage, size plus style-object props",
+      "reason": "There are no props that switch a look on or off. `size` is the spec's own prop, and the other added props pass style objects through."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:65-73 `cx(slotClass, css(...styles))`; recipe in theme.extend.slotRecipes",
+      "reason": "Customization goes through Panda's slot recipe, its `css()` function and conditions, and its config. There are no inline styles and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:62-63 \"The `utilities` layer outranks the `recipes` layer, so the overrides win.\"",
+      "reason": "Panda's cascade layers make the atomic override classes beat the recipe classes. No `!important` and no selector made to win is involved."
+    }
+  ],
+  "cost": {
+    "usd": 0.1626834,
+    "turns": 2,
+    "durationMs": 20271
+  },
+  "reviewed": null
+}

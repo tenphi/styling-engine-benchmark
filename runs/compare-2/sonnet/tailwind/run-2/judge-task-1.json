@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-2/sonnet",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "9b1bdbb360b0ef17d9d337529fcbaa97e9e3a2899c0c2546b037e9a15a308408",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:192 `classNames?: Partial<Record<ComboBoxPart, string>>`; :213-214 `twMerge(BASE[part], sized, classNames?.[part])`; root className merged at :221-228",
+      "reason": "The root takes `className` and every one of the 13 spec parts takes a `classNames` key. Both are merged after the defaults, so each part can be restyled from outside."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:91 `hover:border-border-strong` merged with user `classNames.field` via twMerge (:214)",
+      "reason": "Defaults use Tailwind variants (hover:, focus-within:, invalid:, pressed:, selected:). tailwind-merge drops the default class when the user passes the same variant, so `hover:border-danger` on field replaces the hovered border."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:221-228 root className merged; :262 popover gets `classNames.popover`; utilities like `text-accent`, `bg-hover` read theme vars",
+      "reason": "A user can set `[--color-accent:…]` arbitrary properties on one instance's root and, because the popover is outside the root, also on `classNames.popover`. This scopes the token values to that instance. The summary overstates that the root alone covers everything."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:181-192 props are items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "Only the spec's `size` and the generic `classNames`/`className` hooks were added. There are no look toggles."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:213-214 Tailwind classes merged with tailwind-merge; index.css only adds @theme keyframes",
+      "reason": "Customization goes through Tailwind utility classes and theme variables, not inline style or a separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:19-47 `extendTailwindMerge` with the custom color names; :214 user classes last",
+      "reason": "tailwind-merge knows the custom color tokens, so a conflicting default class is removed rather than fought over. Overrides apply without `!important` or extra-specific selectors."
+    }
+  ],
+  "cost": {
+    "usd": 0.1146434,
+    "turns": 2,
+    "durationMs": 18128
+  },
+  "reviewed": null
+}

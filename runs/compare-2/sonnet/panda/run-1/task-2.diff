@@ -1,0 +1,70 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..a4da463 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,60 @@
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import { css } from '../styled-system/css';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const container = css({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const classNames: NonNullable<ComboBoxProps['classNames']> = {
++  theme: css({
++    '--colors-accent': 'var(--colors-brand)',
++    '--colors-accent-soft': 'var(--colors-brand-soft)',
++    '--colors-focus': 'var(--colors-brand-focus)',
++  }),
++  root: css({
++    width: '100%',
++    '@container (min-width: 480px)': { width: '320px' },
++    '@container (min-width: 640px)': {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      alignItems: 'center',
++      width: 'fit-content',
++    },
++  }),
++  label: css({
++    '@container (min-width: 640px)': { gridColumn: '1', gridRow: '1' },
++  }),
++  field: css({
++    borderWidth: '2px',
++    borderRadius: '9999px',
++    '@container (min-width: 640px)': { gridColumn: '2', gridRow: '1' },
++    '&[data-hovered]:not([data-invalid], [data-disabled], [data-invalid] > *, [data-disabled] > *)':
++      { borderColor: 'accent' },
++  }),
++  description: css({
++    '@container (min-width: 640px)': { gridColumn: '2', gridRow: '2' },
++  }),
++  error: css({
++    '@container (min-width: 640px)': { gridColumn: '2', gridRow: '2' },
++  }),
++  button: css({ borderRadius: '9999px' }),
++  popover: css({ borderRadius: '14px' }),
++  option: css({
++    '&[data-selected]:not([data-disabled])': { backgroundColor: 'accent-soft' },
++    '&[data-selected]:not([data-disabled])[data-hovered], &[data-selected]:not([data-disabled])[data-focused]':
++      { backgroundColor: 'hover' },
++  }),
++  optionLabel: css({ fontWeight: '400' }),
++};
++
++/** The ComboBox customized through its `classNames`. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox {...props} classNames={classNames} />
++    </div>
++  );
+ }

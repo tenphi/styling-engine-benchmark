@@ -1,0 +1,71 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..0cb403d 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,62 @@
++import { clsx } from 'clsx';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * Points the accent tokens at the brand tokens. Set on the wrapper (for the
++ * field) and on the popover, which React Aria renders in a portal outside it.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++const BRAND_ACCENT = clsx(
++  '[--color-accent:var(--color-brand)]',
++  '[--color-accent-soft:var(--color-brand-soft)]',
++  '[--color-focus:var(--color-brand-focus)]',
++);
++
++/** The customized ComboBox: a size container with a pill-shaped field. */
++export function CustomizedDemo({
++  className,
++  classNames = {},
++  ...props
++}: ComboBoxProps) {
++  return (
++    <div className={clsx('@container w-full', BRAND_ACCENT)}>
++      <ComboBox
++        {...props}
++        className={clsx(
++          'w-full',
++          '@min-[480px]:w-80',
++          // Label to the left of the field, centered on its row; the field
++          // stays 320px and the description or error goes under it.
++          '@min-[640px]:grid @min-[640px]:w-max',
++          '@min-[640px]:grid-cols-[auto_--spacing(80)]',
++          '@min-[640px]:items-center @min-[640px]:gap-x-3',
++          '@min-[640px]:gap-y-1.5',
++          '@min-[640px]:*:data-[part=description]:col-start-2',
++          '@min-[640px]:*:data-[part=error]:col-start-2',
++          typeof className === 'string' && className,
++        )}
++        classNames={{
++          ...classNames,
++          field: clsx(
++            'rounded-full border-2',
++            'hover:border-accent',
++            classNames.field,
++          ),
++          button: clsx('rounded-full', classNames.button),
++          popover: clsx('rounded-[14px]', BRAND_ACCENT, classNames.popover),
++          option: clsx(
++            'selected:bg-accent-soft',
++            'selected:hover:bg-hover',
++            'selected:focus:bg-hover',
++            classNames.option,
++          ),
++          'option-label': clsx(
++            'group-selected/option:font-normal',
++            classNames['option-label'],
++          ),
++        }}
++      />
++    </div>
++  );
+ }

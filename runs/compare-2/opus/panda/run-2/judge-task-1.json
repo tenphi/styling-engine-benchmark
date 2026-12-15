@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 2,
+  "label": "compare-2/opus",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "62ab352cf5ed31bb52873a6019eb67f450c79738",
+  "inputHash": "ef32234d520db114a647e1a024c71822e72bd706445e7dceb863d03610872c30",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:44 `classNames?: Partial<Record<ComboBoxSlot, string>>`; :66 `cx(styles[name], classNames[name])` applied to every part (lines 74-121)",
+      "reason": "Each of the 13 slots, including root (also via `className` at :74), accepts an outside class. The slot recipe can also be extended in panda.config.ts without editing the component."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "recipes/combo-box.ts:65 hovered-field selector in the recipe; summary example `field: css({ '&[data-hovered]': { borderColor: 'brand' } })` passed through classNames.field",
+      "reason": "A user can target React Aria's data-* state attributes with css() on any slot. That css() class lands in the utilities layer, which beats the recipes layer."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "recipes/combo-box.ts:68 `borderColor: 'accent'` resolves to var(--colors-accent); ComboBox.tsx:41-42 `put token overrides ... on both root and popover`",
+      "reason": "Semantic tokens are CSS variables, so a css() class that sets `--colors-*` on classNames.root/popover changes the colors for that one instance only. The portaled popover is covered because it has its own slot class."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:28-45 props are items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "There are no boolean or variant props that only switch a look on or off. `classNames` is a general style hook, and `size` comes from the spec."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "panda.config.ts:31 `slotRecipes: { comboBox: comboBoxRecipe }`; ComboBox.tsx:65 `comboBox({ size })`",
+      "reason": "Styling goes through a Panda config slot recipe plus css()/cx(). There are no inline styles and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "recipe styles are emitted in Panda's `recipes` layer and css() styles in the `utilities` layer; no `!important` in any file",
+      "reason": "Cascade-layer order makes user css() classes beat the recipe, even its higher-specificity :not() state selectors, without !important or extra-specific selectors."
+    }
+  ],
+  "cost": {
+    "usd": 0.1377034,
+    "turns": 2,
+    "durationMs": 14332
+  },
+  "reviewed": null
+}

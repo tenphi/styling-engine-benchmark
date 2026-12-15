@@ -1,0 +1,59 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..938b206 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,51 @@
++import { clsx } from 'clsx';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The accent tokens take the brand values. The popover is rendered in a
++ * portal, so it gets them too, not only the root.
++ */
++const brandTokens = clsx(
++  '[--color-accent:var(--color-brand)]',
++  '[--color-accent-soft:var(--color-brand-soft)]',
++  '[--color-focus:var(--color-brand-focus)]',
++);
++
++/**
++ * The customized ComboBox: a pill field with the brand accent, sized by its
++ * container rather than the viewport.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className="@container w-full">
++      <ComboBox
++        {...props}
++        className={clsx(
++          'w-full',
++          '@min-[480px]:w-80',
++          // Label left of the field; description and error under the field.
++          '@min-[640px]:grid @min-[640px]:w-fit',
++          '@min-[640px]:grid-cols-[auto_--spacing(80)] @min-[640px]:gap-x-3',
++          brandTokens,
++        )}
++        classNames={{
++          label: '@min-[640px]:self-center',
++          field: 'rounded-full border-2 hover:border-accent',
++          button: 'rounded-full',
++          description: '@min-[640px]:col-start-2',
++          error: '@min-[640px]:col-start-2',
++          popover: clsx('rounded-[14px]', brandTokens),
++          option: clsx(
++            'selected:bg-accent-soft',
++            'selected:hover:bg-hover',
++            'selected:focus:bg-hover',
++            'selected:disabled:bg-transparent',
++          ),
++          optionLabel: 'group-selected/option:font-normal',
++        }}
++      />
++    </div>
++  );
+ }

@@ -1,0 +1,76 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..d4eb8cc 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,66 @@
++import { tasty } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
++const Container = tasty({
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++/** The customized ComboBox: a pill field, brand accents, round button. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Container>
++      <ComboBox
++        {...props}
++        tokens={{
++          '#accent': '#brand',
++          '#accent-soft': '#brand-soft',
++          '#focus': '#brand-focus',
++        }}
++        styles={{
++          width: { '': '100%', '@(w >= 480px)': '40x' },
++          display: { '': 'flex', '@(w >= 640px)': 'grid' },
++          gridColumns: { '': 'none', '@(w >= 640px)': 'auto 40x' },
++          gap: { '': '.75x', '@(w >= 640px)': '.75x 1.5x' },
++          align: { '': 'stretch', '@(w >= 640px)': 'center' },
++        }}
++        labelStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '1' },
++        }}
++        fieldStyles={{
++          radius: '5x',
++          padding: { '': '0 .25x 0 1.25x', 'size=small': '0 .25x 0 1x' },
++          border: {
++            '': '2bw solid #border',
++            hovered: '2bw solid #accent',
++            'focus-within': '2bw solid #accent',
++            invalid: '2bw solid #danger',
++            disabled: '2bw solid #border',
++          },
++          gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++        }}
++        descriptionStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++        }}
++        errorStyles={{
++          gridColumn: { '': 'auto', '@(w >= 640px)': '2' },
++        }}
++        buttonStyles={{ radius: 'round' }}
++        popoverStyles={{ radius: '1.75x' }}
++        optionStyles={{
++          fill: {
++            '': '#clear',
++            selected: '#accent-soft',
++            'hovered | focused': '#hover',
++            disabled: '#clear',
++          },
++        }}
++        optionLabelStyles={{ preset: 'default' }}
++      />
++    </Container>
++  );
+ }

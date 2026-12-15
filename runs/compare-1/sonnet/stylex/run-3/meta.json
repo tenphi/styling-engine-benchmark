@@ -1,0 +1,32 @@
+{
+  "engine": "stylex",
+  "run": 3,
+  "label": "compare-1",
+  "model": "sonnet",
+  "claudeCode": "2.1.347 (Claude Code)",
+  "benchmarkCommit": "6333d05a855f75eccff6a9f1d15399741f40e95e",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-1-sonnet-stylex-3/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-15T13:05:05.810Z",
+      "durationMs": 146319,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "d51e9a887f84fbd0b1a11e8f0651e01f6c933319"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-15T13:07:32.133Z",
+      "durationMs": 52528,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-sonnet-5-5",
+      "commit": "5460b8344e25eacf069a2a2e58f4706e8f3aaf6d"
+    }
+  ]
+}

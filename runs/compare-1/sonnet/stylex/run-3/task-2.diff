@@ -1,0 +1,93 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..4fc6635 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,82 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const NARROW = '@container (min-width: 480px)';
++const WIDE = '@container (min-width: 640px)';
++
++const theme = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const s = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: 12,
++    display: 'grid',
++    gridTemplateColumns: {
++      [WIDE]: 'auto 320px',
++      default: 'minmax(0, 1fr)',
++    },
++    width: {
++      [NARROW]: 320,
++      default: '100%',
++    },
++  },
++  label: {
++    gridColumn: '1',
++    gridRow: '1',
++    alignSelf: 'center',
++  },
++  below: {
++    gridColumn: { [WIDE]: '2', default: '1' },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDE]: '2', default: '1' },
++    gridRow: { [WIDE]: '1', default: '2' },
++    paddingRight: 2,
++  },
++  fieldMedium: { paddingLeft: 10 },
++  fieldSmall: { paddingLeft: 8 },
++  fieldHovered: { borderColor: colors.accent },
++  button: { borderRadius: 9999 },
++  popover: { borderRadius: 14 },
++  optionSelected: {
++    backgroundColor: {
++      default: colors.accentSoft,
++      ':is([data-focused])': colors.hover,
++      ':hover': colors.hover,
++    },
++  },
++  optionLabelSelected: { fontWeight: 400 },
++});
+ 
+-/**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
+- */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  const styles: ComboBoxStyles = {
++    root: s.root,
++    label: s.label,
++    field: [s.field, props.size === 'small' ? s.fieldSmall : s.fieldMedium],
++    fieldHovered: s.fieldHovered,
++    button: s.button,
++    description: s.below,
++    error: s.below,
++    popover: s.popover,
++    optionSelected: s.optionSelected,
++    optionLabelSelected: s.optionLabelSelected,
++    ...props.styles,
++  };
++  return (
++    <div {...stylex.props(s.container)}>
++      <ComboBox {...props} theme={theme} styles={styles} />
++    </div>
++  );
+ }

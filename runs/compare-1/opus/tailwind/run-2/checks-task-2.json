@@ -1,7 +1,7 @@
 {
   "task": 2,
   "dist": "/tmp/bench/compare-1-opus-tailwind-2/measure/task-2/dist",
-  "durationMs": 14051,
+  "durationMs": 13420,
   "checks": {
     "total": 61,
     "passed": 61,
@@ -9,8 +9,8 @@
   },
   "regressions": {
     "total": 206,
-    "passed": 196,
-    "score": 95.1
+    "passed": 198,
+    "score": 96.1
   },
   "results": [
     {
@@ -1115,7 +1115,7 @@
     },
     {
       "id": "t1.medium.popover.shadow",
-      "pass": false,
+      "pass": true,
       "expected": "0 8px 24px 0 shadow",
       "actual": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.160784) 0px 8px 24px 0px"
     },
@@ -1283,7 +1283,7 @@
     },
     {
       "id": "t1.small.popover.shadow",
-      "pass": false,
+      "pass": true,
       "expected": "0 8px 24px 0 shadow",
       "actual": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0 0 0 / 0.160784) 0px 8px 24px 0px"
     },

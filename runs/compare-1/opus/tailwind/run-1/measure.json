@@ -2,8 +2,8 @@
   "engine": "tailwind",
   "run": 1,
   "label": "compare-1/opus",
-  "measuredAt": "2026-12-15T12:22:13.841Z",
-  "benchmarkCommit": "07e9fa58f8739ac1b666e75d7c0247cfef3b2506",
+  "measuredAt": "2026-12-15T13:17:24.335Z",
+  "benchmarkCommit": "ae1beb8471da159f10f1cbc6e142fc5fb48ca445",
   "baseline": {
     "build": true,
     "typecheck": true,
@@ -14,8 +14,8 @@
       "timedOut": false,
       "wallMs": 513959,
       "conformance": {
-        "score": 94.7,
-        "passed": 196,
+        "score": 95.7,
+        "passed": 198,
         "total": 207,
         "regressions": null
       },

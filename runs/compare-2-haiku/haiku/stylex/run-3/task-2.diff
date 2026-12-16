@@ -1,0 +1,116 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..bf62b3b 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,106 @@
++import * as stylex from '@stylexjs/stylex';
++import type { ReactNode } from 'react';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxSlot, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++const WIDE = '@container (min-width: 480px)';
++const WIDER = '@container (min-width: 640px)';
++
++/** The container: the demo fills its parent, and the ComboBox sizes follow its width. */
++const container = stylex.create({
++  root: {
++    boxSizing: 'border-box',
++    containerType: 'inline-size',
++    width: '100%',
++  },
++});
++
++const custom = stylex.create({
++  // Narrower than 480px: as wide as the container. From 480px: 320px. From
++  // 640px: the label sits to the left of the field, so the root is as wide
++  // as its two columns.
++  root: {
++    columnGap: { [WIDER]: 12, default: null, },
++    display: { [WIDER]: 'grid', default: 'flex', },
++    gridTemplateColumns: { [WIDER]: 'auto 320px', default: null, },
++    width: { [WIDE]: 320, [WIDER]: 'fit-content', default: '100%', },
++  },
++  label: {
++    gridColumn: { [WIDER]: '1', default: null, },
++    gridRow: { [WIDER]: '1', default: null, },
++    alignSelf: { [WIDER]: 'center', default: null, },
++  },
++  // A pill: 40px tall with a 2px border, so the radius is at least 20px.
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: { [WIDER]: '2', default: null, },
++    gridRow: { [WIDER]: '1', default: null, },
++  },
++  // The accent tokens, in the field: `accent` is `brand`, and so is the focus
++  // ring (`focus` is `brand-focus`). The border of an invalid or disabled
++  // field is set after these in the ComboBox, so it still wins.
++  fieldHovered: { borderColor: colors.brand },
++  fieldFocused: { borderColor: colors.brand, outlineColor: colors.brandFocus },
++  description: {
++    gridColumn: { [WIDER]: '2', default: null, },
++  },
++  error: {
++    gridColumn: { [WIDER]: '2', default: null, },
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  // The accent tokens, in the popover: the checkmark of the selected option.
++  check: {
++    color: colors.brand,
++  },
++  optionSelected: {
++    backgroundColor: {
++      default: colors.brandSoft,
++      ':is([data-focused], [data-hovered]):not([data-disabled])': colors.hover,
++    },
++  },
++  optionLabelSelected: {
++    fontWeight: 400,
++  },
++});
++
++const customStyles: ComboBoxStyles = {
++  root: custom.root,
++  label: custom.label,
++  field: custom.field,
++  fieldHovered: custom.fieldHovered,
++  fieldFocused: custom.fieldFocused,
++  description: custom.description,
++  error: custom.error,
++  button: custom.button,
++  popover: custom.popover,
++  check: custom.check,
++  optionSelected: custom.optionSelected,
++  optionLabelSelected: custom.optionLabelSelected,
++};
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: the ComboBox with its props, in a container that
++ * sizes it by its width. The user's own `styles` win over these.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++export function CustomizedDemo(props: ComboBoxProps): ReactNode {
++  const styles: ComboBoxStyles = { ...customStyles };
++  for (const slot of Object.keys(props.styles ?? {}) as ComboBoxSlot[]) {
++    const own = props.styles?.[slot];
++    const base = customStyles[slot];
++    styles[slot] = base ? [base, own] : own;
++  }
++
++  return (
++    <div {...stylex.props(container.root)}>
++      <ComboBox {...props} styles={styles} />
++    </div>
++  );
+ }

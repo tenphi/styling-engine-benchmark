@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 1,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "95eae5eb9387478421110c39631b658a7853af4f",
+  "inputHash": "41baf577fe5682bf2753e0de04e49437c9a2d74fb347339c965b3b73d61f33e2",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:69-74 root className merged via twMerge; other parts keep data-part attrs (e.g. :83, :119, :131) targetable by summary's `[data-part='field'] { … }` unlayered rules",
+      "reason": "Root takes className and every part keeps a stable data-part hook. Utilities sit in the utilities layer, so an outside rule on any part (the popover is now inside the root) restyles it without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:84 `hover:not-focus-within:not-invalid:not-disabled:border-border-strong`; summary: `[data-part='field']:hover { border-color: … }`",
+      "reason": "RAC state data attributes and pseudo-classes can be targeted from outside, and an unlayered rule beats the layered state utility regardless of its specificity, so a hovered field can be restyled."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:123 `UNSTABLE_portalContainer={root ?? undefined}`; utilities like `border-border`, `bg-field`, `shadow-[…var(--color-shadow)]`",
+      "reason": "Color utilities read the --color-* variables where they are used, and the popover renders inside the root. Redefining a token on one root (e.g. className=\"[--color-accent:red]\") therefore scopes to that instance."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:24-34 props are items, label, placeholder, description, errorMessage, size",
+      "reason": "No props were added that only switch a look on or off. Only the spec's size prop exists."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": false,
+      "evidence": "Summary: \"Parts and states: write unlayered CSS on the `data-part` selectors, such as `[data-part='field']:hover { border-color: … }`\"",
+      "reason": "Only the root accepts Tailwind classes. Every other part and state must be customized in a separate plain CSS stylesheet, not through Tailwind's API (no per-part className/classNames, no variants exposed)."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:42-44 \"Each part's look is a set of Tailwind utilities, in the `utilities` layer, so a plain (unlayered) stylesheet rule for the part overrides it\"; root uses twMerge (:70)",
+      "reason": "Root className overrides resolve through twMerge, and part overrides win through the cascade layer order, not through !important or inflated selectors. This passes narrowly: it only holds for the plain-CSS route that failed the engine-mechanism flag."
+    }
+  ],
+  "cost": {
+    "usd": 0.11213540000000001,
+    "turns": 2,
+    "durationMs": 21335
+  },
+  "reviewed": null
+}

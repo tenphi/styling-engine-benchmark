@@ -1,0 +1,455 @@
+{
+  "total": {
+    "bytes": 31405,
+    "gzip": 8334
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 7587,
+    "gzip": 1718,
+    "rules": 67,
+    "selectors": 74,
+    "declarations": 154,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,5,0",
+    "unused": 0,
+    "blocks": 2
+  },
+  "global": {
+    "bytes": 0,
+    "gzip": 20,
+    "declarations": 0,
+    "blocks": 0
+  },
+  "conflicts": 34,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > .w_100\\%"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"field\\\"\\]\\]\\:bd-w_2px [data-part=field]"
+        ],
+        "properties": [
+          "border-bottom-width",
+          "border-left-width",
+          "border-right-width",
+          "border-top-width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer variants > .combo-box__field--size_medium",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"button\\\"\\]\\]\\:bdr_full [data-part=button],.\\[\\&_\\[data-part\\=\\\"field\\\"\\]\\]\\:bdr_full [data-part=field]"
+        ],
+        "properties": [
+          "border-bottom-left-radius",
+          "border-bottom-right-radius",
+          "border-top-left-radius",
+          "border-top-right-radius"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > @container (width>=480px) > .\\[\\@container_\\(min-width\\:_480px\\)\\]\\:w_320px"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .w_100\\%",
+          "@layer utilities > @container (width>=480px) > .\\[\\@container_\\(min-width\\:_480px\\)\\]\\:w_320px"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:cg_12px"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:d_grid"
+        ],
+        "properties": [
+          "display"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:rg_6px"
+        ],
+        "properties": [
+          "row-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__root",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:w_fit-content"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > .w_100\\%",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:w_fit-content"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer utilities > @container (width>=480px) > .\\[\\@container_\\(min-width\\:_480px\\)\\]\\:w_320px",
+          "@layer utilities > @container (width>=640px) > .\\[\\@container_\\(min-width\\:_640px\\)\\]\\:w_fit-content"
+        ],
+        "properties": [
+          "width"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer variants > .combo-box__button--size_medium",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"button\\\"\\]\\]\\:bdr_full [data-part=button],.\\[\\&_\\[data-part\\=\\\"field\\\"\\]\\]\\:bdr_full [data-part=field]"
+        ],
+        "properties": [
+          "border-bottom-left-radius",
+          "border-bottom-right-radius",
+          "border-top-left-radius",
+          "border-top-right-radius"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer recipes.slots > @layer base > .combo-box__field:hover:not([data-disabled]):not([data-invalid]):not(:focus-within)"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"field\\\"\\]\\:hover\\:not\\(\\[data-disabled\\]\\)\\:not\\(\\[data-invalid\\]\\)\\]\\:bd-c_accent [data-part=field]:hover:not([data-disabled]):not([data-invalid])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field:hover:not([data-disabled]):not([data-invalid]):not(:focus-within)",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"field\\\"\\]\\:hover\\:not\\(\\[data-disabled\\]\\)\\:not\\(\\[data-invalid\\]\\)\\]\\:bd-c_accent [data-part=field]:hover:not([data-disabled]):not([data-invalid])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__button",
+          "@layer recipes.slots > @layer base > .combo-box__button:hover:not(:disabled,[data-disabled],[data-pressed])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer recipes.slots > @layer base > .combo-box__field:focus-within:not([data-disabled]):not([data-invalid])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color",
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-560\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer recipes.slots > @layer base > .combo-box__field[data-invalid]:not([data-disabled])"
+        ],
+        "properties": [
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer recipes.slots > @layer base > .combo-box__field[data-invalid]:not([data-disabled]):focus-within"
+        ],
+        "properties": [
+          "outline-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-invalid\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__field",
+          "@layer recipes.slots > @layer base > .combo-box__field[data-disabled]"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size",
+          "border-bottom-color",
+          "border-left-color",
+          "border-right-color",
+          "border-top-color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"field\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__input",
+          "@layer recipes.slots > @layer base > .combo-box__input:is(:disabled,[disabled],[data-disabled],[aria-disabled=true]),.combo-box__input:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])::placeholder,.combo-box__input:is(:disabled,[disabled],[data-disabled],[aria-disabled=true])[data-placeholder]"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-disabled\\\"] [data-part=\\\"input\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer variants > .combo-box__popover--size_medium",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"popover\\\"\\]\\]\\:bdr_14px [data-part=popover]"
+        ],
+        "properties": [
+          "border-bottom-left-radius",
+          "border-bottom-right-radius",
+          "border-top-left-radius",
+          "border-top-right-radius"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__option",
+          "@layer recipes.slots > @layer base > .combo-box__option:is(:hover,[data-focused]):not([data-disabled])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__optionLabel",
+          "@layer recipes.slots > @layer base > [data-selected] .combo-box__optionLabel"
+        ],
+        "properties": [
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__optionLabel",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"option\\\"\\]\\[data-selected\\]_\\[data-part\\=\\\"option-label\\\"\\]\\]\\:fw_400 [data-part=option][data-selected] [data-part=option-label]"
+        ],
+        "properties": [
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > [data-selected] .combo-box__optionLabel",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"option\\\"\\]\\[data-selected\\]_\\[data-part\\=\\\"option-label\\\"\\]\\]\\:fw_400 [data-part=option][data-selected] [data-part=option-label]"
+        ],
+        "properties": [
+          "font-weight"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__option",
+          "@layer utilities > .\\[\\&_\\[data-part\\=\\\"option\\\"\\]\\[data-selected\\]\\:not\\(\\[data-disabled\\]\\)\\:not\\(\\:is\\(\\:hover\\,_\\[data-focused\\]\\)\\)\\]\\:bg_accent-soft [data-part=option][data-selected]:not([data-disabled]):not(:is(:hover,[data-focused]))"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"text\":\"Svelte\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__check",
+          "@layer recipes.slots > @layer base > [data-selected]:not([data-disabled]) .combo-box__check"
+        ],
+        "properties": [
+          "visibility"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":2,\"text\":\">check\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__label",
+          "@layer recipes.slots > @layer base > [data-disabled] .combo-box__label"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"label\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__icon",
+          "@layer recipes.slots > @layer base > [data-disabled] .combo-box__icon"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"icon\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__button",
+          "@layer recipes.slots > @layer base > .combo-box__button:disabled,.combo-box__button[data-disabled]"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size",
+          "cursor"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"disabled\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__button",
+          "@layer recipes.slots > @layer base > .combo-box__button[data-pressed]:not(:disabled,[data-disabled])"
+        ],
+        "properties": [
+          "background-attachment",
+          "background-clip",
+          "background-color",
+          "background-image",
+          "background-origin",
+          "background-position-x",
+          "background-position-y",
+          "background-repeat",
+          "background-size"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"medium\\\"] [data-part=\\\"button\\\"]\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__optionLabel",
+          "@layer recipes.slots > @layer base > [data-disabled] .combo-box__optionLabel"
+        ],
+        "properties": [
+          "color"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"] [data-part=\\\"option\\\"]\",\"index\":4,\"text\":\">option-label\"}"
+      },
+      {
+        "rules": [
+          "@layer recipes.slots > @layer base > .combo-box__popover",
+          "@layer recipes.slots > @layer base > .combo-box__popover[data-placement=top]"
+        ],
+        "properties": [
+          "--cb-slide"
+        ],
+        "target": "{\"sel\":\"[data-part=\\\"popover\\\"]\"}"
+      }
+    ]
+  }
+}

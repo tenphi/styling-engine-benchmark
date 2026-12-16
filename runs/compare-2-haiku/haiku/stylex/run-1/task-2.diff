@@ -1,0 +1,122 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..56c881c 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,113 @@
++import * as stylex from '@stylexjs/stylex';
++import type { StyleXStyles } from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxXStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
++
++/** The accent tokens take the brand values, in the field and in the popover. */
++const brandColors = stylex.createTheme(colors, {
++  accent: colors.brand,
++  accentSoft: colors.brandSoft,
++  focus: colors.brandFocus,
++});
++
++const wide = '@container (min-width: 480px)';
++const side = '@container (min-width: 640px)';
++
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: { default: 6, [side]: 12 },
++    display: { default: 'flex', [side]: 'grid' },
++    gridTemplateColumns: { default: 'none', [side]: 'auto 320px' },
++    rowGap: 6,
++    width: { default: '100%', [side]: 'fit-content', [wide]: 320 },
++  },
++  label: {
++    gridColumn: '1',
++    alignSelf: { default: 'stretch', [side]: 'center' },
++  },
++  field: {
++    borderRadius: 9999,
++    borderWidth: 2,
++    gridColumn: '2',
++  },
++  fieldDefault: {
++    borderColor: {
++      default: colors.border,
++      ':focus-within': colors.accent,
++      ':hover:not(:focus-within)': colors.accent,
++    },
++  },
++  fieldInvalid: {
++    borderColor: {
++      default: colors.danger,
++      ':focus-within': colors.danger,
++      ':hover:not(:focus-within)': colors.danger,
++    },
++  },
++  fieldDisabled: {
++    borderColor: {
++      default: colors.border,
++      ':focus-within': colors.border,
++      ':hover:not(:focus-within)': colors.border,
++    },
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  description: {
++    gridColumn: '2',
++  },
++  error: {
++    gridColumn: '2',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  optionLabel: {
++    fontWeight: 400,
++  },
++});
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: sized by its container, a pill field, a round
++ * button, brand accents, a 14px popover and weight 400 option labels.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  const field = [
++    styles.field,
++    props.isDisabled
++      ? styles.fieldDisabled
++      : props.isInvalid
++        ? styles.fieldInvalid
++        : styles.fieldDefault,
++  ];
++
++  const xstyles: ComboBoxXStyles = {
++    root: styles.root,
++    label: styles.label,
++    field,
++    button: styles.button,
++    description: styles.description,
++    error: styles.error,
++    // The popover renders in a portal, outside this element, so it takes the
++    // theme itself. ComboBox types a part as either a theme or styles, so the
++    // theme and the radius are merged here.
++    popover: [styles.popover, brandColors] as unknown as StyleXStyles,
++    optionLabel: styles.optionLabel,
++    ...props.xstyles,
++  };
++
++  // The theme goes on this element, so the root and the field get the brand
++  // accents from it.
++  return (
++    <div {...stylex.props(styles.container, brandColors)}>
++      <ComboBox {...props} xstyles={xstyles} />
++    </div>
++  );
+ }

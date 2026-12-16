@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 1,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "95eae5eb9387478421110c39631b658a7853af4f",
+  "inputHash": "43ca62263db30fe69fbd6152e78898620bc3c2a014f7011b77cbdd03afe61812",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:66-71 `cx(classes.root, ... className)`; :100-107 popover portals into a div inside the root; every part keeps its data-part",
+      "reason": "A user can pass a Panda css() class to the root and target any part with nested [data-part=…] selectors, including the popover parts now rendered inside the root. The recipe can also be extended in panda.config, so ComboBox.tsx never needs editing."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "comboBox.recipe.ts:54-56 field hover selector; ComboBox.tsx:66-71 root className passthrough",
+      "reason": "A css() class on the root can target a part in one state, such as `& [data-part=field]:hover`. The recipe's state rules can also be extended through Panda config."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:55-58,100,107 `UNSTABLE_portalContainer={portal ?? undefined}` inside root",
+      "reason": "Semantic color tokens are CSS variables, so setting them on one root via its className changes only that instance. The popover is portaled inside the root and inherits them."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:25-35 props unchanged apart from className passthrough",
+      "reason": "No prop was added only for looks. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "comboBox.recipe.ts:6 `defineSlotRecipe`; panda.config.ts:38 `slotRecipes: { comboBox: comboBoxRecipe }`",
+      "reason": "Styling and customization go through a Panda slot recipe, css() and cx(), with no inline style and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "Recipe styles are emitted in Panda's recipes layer; user css() classes go in the utilities layer; no `!important` anywhere",
+      "reason": "Panda's layer order lets user overrides beat recipe styles without !important or extra-specific selectors."
+    }
+  ],
+  "cost": {
+    "usd": 0.1391554,
+    "turns": 2,
+    "durationMs": 19090
+  },
+  "reviewed": null
+}

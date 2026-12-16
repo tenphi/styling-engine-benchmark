@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 1,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "ef82b3fd428f8ee53c30649c4bf9bdbc3f5d41b4",
+  "inputHash": "11470f19911a9a19321e08e031c2826b77fc67e447a370a6703599c7c2f57c63",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:39,45,242,278 — `className={rootStyles.className}` / `className={popoverStyles.className}`; sub-elements Label…OptionLabel at 63-216 with data-element attrs 246-298",
+      "reason": "A user can pass `tastyStatic(comboBoxStyles, {...})` or `tastyStatic(comboBoxPopoverStyles, {...})` as a prop. Between them, the two objects cover the root, every part named in the spec and the popover."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:81 `'@own(hovered)': '1bw solid #border-strong'`",
+      "reason": "The states are keys in the exported style maps. An extension can override the same state key, such as Field's `@own(hovered)`, and pass the result through `rootStyles`."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:234-235 `rootStyles = comboBoxStyles, popoverStyles = comboBoxPopoverStyles`",
+      "reason": "Each instance takes its own extended style objects. A `#token` key in those objects sets the token for that ComboBox and its popover only, and other instances keep the defaults."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:33-45 — only `size`, `rootStyles`, `popoverStyles` added/kept",
+      "reason": "The only new props pass in style objects. None of them switches a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:14,53,151 `tastyStatic(...)`",
+      "reason": "Customization goes through Tasty's `tastyStatic` extension API. There is no inline `style` and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:242 `className={rootStyles.className}`",
+      "reason": "An extended `tastyStatic` object produces a single class that replaces the base class. Overrides merge at the style level, with no `!important` and no selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.11878340000000001,
+    "turns": 2,
+    "durationMs": 12176
+  },
+  "reviewed": null
+}

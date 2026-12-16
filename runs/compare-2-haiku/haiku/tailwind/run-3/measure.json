@@ -1,0 +1,329 @@
+{
+  "engine": "tailwind",
+  "run": 3,
+  "label": "compare-2-haiku/haiku",
+  "measuredAt": "2026-12-16T13:06:44.090Z",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "baseline": {
+    "build": true,
+    "typecheck": true,
+    "lint": true
+  },
+  "tasks": {
+    "1": {
+      "timedOut": false,
+      "wallMs": 313724,
+      "conformance": {
+        "score": 92.3,
+        "passed": 191,
+        "total": 207,
+        "regressions": null
+      },
+      "codeSize": {
+        "code": 4459,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/ComboBox.tsx",
+            "status": "M",
+            "before": 1542,
+            "after": 5466,
+            "delta": 3924,
+            "kind": "code"
+          },
+          {
+            "path": "src/index.css",
+            "status": "M",
+            "before": 169,
+            "after": 704,
+            "delta": 535,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 16115,
+          "gzip": 4103
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2233,
+          "gzip": 590,
+          "declarations": 28,
+          "blocks": 20
+        },
+        "bytes": 7383,
+        "gzip": 1821,
+        "rules": 84,
+        "selectors": 89,
+        "declarations": 122,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,3,0",
+        "unused": 2,
+        "blocks": 4,
+        "conflicts": 20
+      },
+      "cssChange": {
+        "bytes": 7383,
+        "gzip": 1821,
+        "rules": 84,
+        "selectors": 89,
+        "declarations": 122,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 2,
+        "blocks": 4,
+        "conflicts": 20,
+        "globalBytes": 2233
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 20,
+        "toolCalls": 24,
+        "toolErrors": 1,
+        "byTool": {
+          "Bash": 18,
+          "Write": 1,
+          "Edit": 3,
+          "Read": 2
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [
+          "docs/tailwind",
+          "docs/tailwind/index.md"
+        ],
+        "docsReadChars": 14231,
+        "docsPageChars": 953,
+        "docsPages": {
+          "docs/tailwind/index.md": 914,
+          "docs/tailwind/installation.md": 15,
+          "docs/tailwind/functions-and-directives.md": 13,
+          "docs/tailwind/responsive-design.md": 11
+        },
+        "docsSearches": 2,
+        "skillFilesRead": [],
+        "screenshotsViewed": 2,
+        "commands": {
+          "build": 3,
+          "typecheck": 3,
+          "lint": 4,
+          "format": 2,
+          "screenshot": 2
+        },
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
+      },
+      "cost": {
+        "ok": true,
+        "usd": 0.14102204000000002,
+        "turns": 26,
+        "durationMs": 312910,
+        "apiMs": 297318,
+        "usage": {
+          "input_tokens": 42,
+          "cache_creation_input_tokens": 102459,
+          "cache_read_input_tokens": 1729460,
+          "output_tokens": 67544,
+          "output_tokens_details": {
+            "thinking_tokens": 55806
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 102459,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 794,
+              "cache_read_input_tokens": 114199,
+              "cache_creation_input_tokens": 710,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 710
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    },
+    "2": {
+      "timedOut": false,
+      "wallMs": 118617,
+      "conformance": {
+        "score": 96.7,
+        "passed": 59,
+        "total": 61,
+        "regressions": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "codeSize": {
+        "code": 1820,
+        "other": 0,
+        "files": [
+          {
+            "path": "src/CustomizedDemo.tsx",
+            "status": "M",
+            "before": 227,
+            "after": 2047,
+            "delta": 1820,
+            "kind": "code"
+          }
+        ]
+      },
+      "forbiddenEdits": [],
+      "css": {
+        "total": {
+          "bytes": 18822,
+          "gzip": 4530
+        },
+        "runtime": {
+          "bytes": 0
+        },
+        "global": {
+          "bytes": 2340,
+          "gzip": 620,
+          "declarations": 32,
+          "blocks": 20
+        },
+        "bytes": 9983,
+        "gzip": 2254,
+        "rules": 114,
+        "selectors": 119,
+        "declarations": 154,
+        "duplicates": 0,
+        "important": 0,
+        "maxSpecificity": "0,5,0",
+        "unused": 13,
+        "blocks": 4,
+        "conflicts": 27
+      },
+      "cssChange": {
+        "bytes": 2600,
+        "gzip": 433,
+        "rules": 30,
+        "selectors": 30,
+        "declarations": 32,
+        "duplicates": 0,
+        "important": 0,
+        "unused": 11,
+        "blocks": 0,
+        "conflicts": 7,
+        "globalBytes": 107
+      },
+      "final": {
+        "install": true,
+        "frozenLockfile": true,
+        "build": true,
+        "typecheck": true,
+        "lint": true,
+        "lintErrors": 0,
+        "lintWarnings": 0
+      },
+      "harness": {
+        "mcpServers": [],
+        "skillsAvailable": 21,
+        "toolCalls": 14,
+        "toolErrors": 0,
+        "byTool": {
+          "Bash": 9,
+          "Write": 1,
+          "Edit": 2,
+          "Read": 2
+        },
+        "mcpCalls": [],
+        "skills": [],
+        "docsRead": [
+          "docs/tailwind"
+        ],
+        "docsReadChars": 8409,
+        "docsPageChars": 0,
+        "docsPages": {},
+        "docsSearches": 2,
+        "skillFilesRead": [],
+        "screenshotsViewed": 2,
+        "commands": {
+          "build": 0,
+          "typecheck": 1,
+          "lint": 1,
+          "format": 1,
+          "screenshot": 2
+        },
+        "hookEvents": 0,
+        "cliRuns": {},
+        "cliHelp": 0,
+        "hookRuns": 0,
+        "hookReports": 0
+      },
+      "cost": {
+        "ok": true,
+        "usd": 0.028251540000000002,
+        "turns": 16,
+        "durationMs": 118187,
+        "apiMs": 106683,
+        "usage": {
+          "input_tokens": 24,
+          "cache_creation_input_tokens": 50842,
+          "cache_read_input_tokens": 584024,
+          "output_tokens": 24481,
+          "output_tokens_details": {
+            "thinking_tokens": 18819
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 50842,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 627,
+              "cache_read_input_tokens": 65309,
+              "cache_creation_input_tokens": 574,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 574
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "total": {
+    "bytes": 22547,
+    "gzip": 3595
+  },
+  "runtime": {
+    "bytes": 21968
+  },
+  "component": {
+    "bytes": 12571,
+    "gzip": 1700,
+    "rules": 74,
+    "selectors": 74,
+    "declarations": 185,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 0,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 8133,
+    "gzip": 1648,
+    "declarations": 88,
+    "blocks": 46
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

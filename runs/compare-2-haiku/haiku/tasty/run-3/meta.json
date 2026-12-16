@@ -1,0 +1,32 @@
+{
+  "engine": "tasty",
+  "run": 3,
+  "label": "compare-2-haiku",
+  "model": "haiku",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-haiku-haiku-tasty-3/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-16T12:43:36.667Z",
+      "durationMs": 307065,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-haiku-5-5",
+      "commit": "c9e1a6b2a27d19fdf9ec9896b3f217e1da3ab2ba"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-16T12:48:43.740Z",
+      "durationMs": 132236,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-haiku-5-5",
+      "commit": "e9f403d1bb25f244aa0e7dce68da2f282fe7770c"
+    }
+  ]
+}

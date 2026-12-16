@@ -1,0 +1,576 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..c2a3e68 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,557 @@
++import { useContext } from 'react';
++import * as stylex from '@stylexjs/stylex';
++import type { StyleXStyles } from '@stylexjs/stylex';
+ import {
+   Button,
+   ComboBox as AriaComboBox,
++  ComboBoxStateContext,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
++import { colors } from './tokens.stylex';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
++/** The parts of the ComboBox that take styles, named as in `SPEC.md`. */
++export type ComboBoxPart =
++  | 'root'
++  | 'label'
++  | 'field'
++  | 'input'
++  | 'button'
++  | 'icon'
++  | 'description'
++  | 'error'
++  | 'popover'
++  | 'listbox'
++  | 'option'
++  | 'check'
++  | 'optionLabel';
++
++/**
++ * StyleX styles for each part, by part name (`optionLabel` is the option's
++ * `option-label`). Each one is applied after the ComboBox's own styles, so it
++ * wins the properties it sets. A color token can be changed for one ComboBox
++ * with `stylex.createTheme(colors, {...})`, passed to both `root` and `popover`
++ * because the popover is rendered outside the root.
++ */
++export type ComboBoxStyles = Partial<Record<ComboBoxPart, StyleXStyles>>;
++
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  styles?: ComboBoxStyles;
++}
++
++const popoverFadeInDown = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(-4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++
++const popoverFadeInUp = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++
++const popoverFadeOutUp = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(-4px)' },
++});
++
++const popoverFadeOutDown = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(4px)' },
++});
++
++const styles = stylex.create({
++  root: {
++    gap: 6,
++    display: 'flex',
++    flexDirection: 'column',
++    width: 240,
++  },
++  label: {
++    color: colors.text,
++    fontSize: 12,
++    fontWeight: 600,
++    lineHeight: '16px',
++  },
++  labelDisabled: {
++    color: colors.textDisabled,
++  },
++  field: {
++    borderColor: {
++      default: colors.border,
++      ':hover': colors.borderStrong,
++    },
++    borderStyle: 'solid',
++    borderWidth: 1,
++    gap: 4,
++    alignItems: 'center',
++    backgroundColor: colors.field,
++    boxSizing: 'border-box',
++    display: 'flex',
++    outlineStyle: 'none',
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'border-color, outline-color',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++    paddingRight: 4,
++    width: '100%',
++  },
++  // Focused, invalid and disabled replace the hover border of the field.
++  fieldFocused: {
++    borderColor: colors.accent,
++    outlineColor: colors.focus,
++    outlineOffset: 0,
++    outlineStyle: 'solid',
++    outlineWidth: 2,
++  },
++  fieldInvalid: {
++    borderColor: colors.danger,
++  },
++  fieldInvalidFocused: {
++    borderColor: colors.danger,
++    outlineColor: colors.dangerFocus,
++    outlineOffset: 0,
++    outlineStyle: 'solid',
++    outlineWidth: 2,
++  },
++  fieldDisabled: {
++    borderColor: colors.border,
++    backgroundColor: colors.fieldDisabled,
++    outlineStyle: 'none',
++  },
++  input: {
++    margin: 0,
++    padding: 0,
++    borderStyle: 'none',
++    backgroundColor: 'transparent',
++    color: colors.text,
++    flexGrow: 1,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++    outlineStyle: 'none',
++    minWidth: 0,
++    '::placeholder': {
++      color: colors.textSoft,
++    },
++  },
++  inputDisabled: {
++    color: colors.textDisabled,
++    '::placeholder': {
++      color: colors.textDisabled,
++    },
++  },
++  button: {
++    padding: 0,
++    borderStyle: 'none',
++    alignItems: 'center',
++    backgroundColor: {
++      default: 'transparent',
++      ':hover': colors.hover,
++    },
++    display: 'flex',
++    flexShrink: 0,
++    justifyContent: 'center',
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'background-color',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++  },
++  buttonPressed: {
++    backgroundColor: colors.pressed,
++  },
++  buttonDisabled: {
++    backgroundColor: 'transparent',
++  },
++  icon: {
++    color: colors.textSoft,
++    flexShrink: 0,
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'transform',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++  },
++  iconOpen: {
++    transform: 'rotate(180deg)',
++  },
++  iconDisabled: {
++    color: colors.textDisabled,
++  },
++  description: {
++    color: colors.textSoft,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++  error: {
++    color: colors.dangerText,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++  popover: {
++    padding: 4,
++    borderColor: colors.border,
++    borderStyle: 'solid',
++    borderWidth: 1,
++    backgroundColor: colors.popover,
++    boxShadow: `0px 8px 24px 0px ${colors.shadow}`,
++    boxSizing: 'border-box',
++    overflowY: 'auto',
++    width: 'var(--trigger-width)',
++  },
++  popoverEnterDown: {
++    animationDuration: '150ms',
++    animationName: {
++      default: popoverFadeInDown,
++      '@media (prefers-reduced-motion: reduce)': null,
++    },
++    animationTimingFunction: 'ease-out',
++  },
++  popoverEnterUp: {
++    animationDuration: '150ms',
++    animationName: {
++      default: popoverFadeInUp,
++      '@media (prefers-reduced-motion: reduce)': null,
++    },
++    animationTimingFunction: 'ease-out',
++  },
++  popoverExitUp: {
++    animationDuration: '100ms',
++    animationName: {
++      default: popoverFadeOutUp,
++      '@media (prefers-reduced-motion: reduce)': null,
++    },
++    animationTimingFunction: 'ease-in',
++  },
++  popoverExitDown: {
++    animationDuration: '100ms',
++    animationName: {
++      default: popoverFadeOutDown,
++      '@media (prefers-reduced-motion: reduce)': null,
++    },
++    animationTimingFunction: 'ease-in',
++  },
++  listbox: {
++    outlineStyle: 'none',
++  },
++  option: {
++    gap: 8,
++    alignItems: 'center',
++    backgroundColor: {
++      default: 'transparent',
++      ':hover': colors.hover,
++    },
++    display: 'flex',
++    paddingLeft: 8,
++    width: '100%',
++  },
++  optionFocused: {
++    backgroundColor: colors.hover,
++  },
++  optionDisabled: {
++    backgroundColor: 'transparent',
++  },
++  check: {
++    color: colors.textSoft,
++    flexShrink: 0,
++  },
++  checkSelected: {
++    color: colors.accent,
++  },
++  checkHidden: {
++    visibility: 'hidden',
++  },
++  optionLabel: {
++    color: colors.text,
++    flexGrow: 1,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++    minWidth: 0,
++  },
++  optionLabelSelected: {
++    fontWeight: 600,
++  },
++  optionLabelDisabled: {
++    color: colors.textDisabled,
++  },
++  // The sizes: `medium` is the default, `small` the other.
++  fieldMedium: {
++    borderRadius: 8,
++    height: 40,
++    paddingLeft: 12,
++  },
++  fieldSmall: {
++    borderRadius: 6,
++    height: 32,
++    paddingLeft: 10,
++  },
++  buttonMedium: {
++    borderRadius: 6,
++    height: 32,
++    width: 32,
++  },
++  buttonSmall: {
++    borderRadius: 4,
++    height: 24,
++    width: 24,
++  },
++  popoverMedium: {
++    borderRadius: 10,
++  },
++  popoverSmall: {
++    borderRadius: 8,
++  },
++  optionMedium: {
++    borderRadius: 6,
++    height: 32,
++  },
++  optionSmall: {
++    borderRadius: 4,
++    height: 28,
++  },
++});
++
++function cx(...list: Array<StyleXStyles | false | null | undefined>): string {
++  return stylex.props(...list).className ?? '';
++}
++
++function fieldState(
++  isDisabled: boolean,
++  isInvalid: boolean,
++  isFocused: boolean,
++): StyleXStyles | null {
++  if (isDisabled) return styles.fieldDisabled;
++  if (isInvalid && isFocused) return styles.fieldInvalidFocused;
++  if (isInvalid) return styles.fieldInvalid;
++  if (isFocused) return styles.fieldFocused;
++  return null;
++}
++
++function popoverMotion(
++  placement: string | null,
++  isEntering: boolean,
++  isExiting: boolean,
++): StyleXStyles | null {
++  const top = placement === 'top';
++  if (isExiting) {
++    return top ? styles.popoverExitDown : styles.popoverExitUp;
++  }
++  if (isEntering) {
++    return top ? styles.popoverEnterUp : styles.popoverEnterDown;
++  }
++  return null;
++}
++
++/** The chevron: turned while the list is open, muted when disabled. */
++function ChevronButtonIcon({
++  isDisabled,
++  icon,
++}: {
++  isDisabled: boolean;
++  icon?: StyleXStyles;
++}) {
++  const state = useContext(ComboBoxStateContext);
++  return (
++    <ChevronIcon
++      data-part="icon"
++      {...stylex.props(
++        styles.icon,
++        state?.isOpen && styles.iconOpen,
++        isDisabled && styles.iconDisabled,
++        icon,
++      )}
++    />
++  );
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components and styled with StyleX.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  styles: customStyles,
+   ...props
+ }: ComboBoxProps) {
++  const isSmall = size === 'small';
++  const isDisabled = props.isDisabled ?? false;
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={cx(styles.root, customStyles?.root)}
++    >
++      <Label
++        data-part="label"
++        className={cx(
++          styles.label,
++          isDisabled && styles.labelDisabled,
++          customStyles?.label,
++        )}
++      >
++        {label}
++      </Label>
++      <Group
++        data-part="field"
++        className={({ isDisabled, isInvalid, isFocusWithin }) =>
++          cx(
++            styles.field,
++            isSmall ? styles.fieldSmall : styles.fieldMedium,
++            fieldState(isDisabled, isInvalid, isFocusWithin),
++            customStyles?.field,
++          )
++        }
++      >
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className={({ isDisabled }) =>
++            cx(
++              styles.input,
++              isDisabled && styles.inputDisabled,
++              customStyles?.input,
++            )
++          }
++        />
++        <Button
++          data-part="button"
++          className={({ isDisabled, isPressed }) =>
++            cx(
++              styles.button,
++              isSmall ? styles.buttonSmall : styles.buttonMedium,
++              isDisabled
++                ? styles.buttonDisabled
++                : isPressed && styles.buttonPressed,
++              customStyles?.button,
++            )
++          }
++        >
++          {({ isDisabled }) => (
++            <ChevronButtonIcon
++              isDisabled={isDisabled}
++              icon={customStyles?.icon}
++            />
++          )}
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={cx(styles.description, customStyles?.description)}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className={cx(styles.error, customStyles?.error)}
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={({ placement, isEntering, isExiting }) =>
++          cx(
++            styles.popover,
++            isSmall ? styles.popoverSmall : styles.popoverMedium,
++            popoverMotion(placement, isEntering, isExiting),
++            customStyles?.popover,
++          )
++        }
++      >
++        <ListBox
++          data-part="listbox"
++          className={cx(styles.listbox, customStyles?.listbox)}
++        >
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={({ isFocused, isDisabled }) =>
++                cx(
++                  styles.option,
++                  isSmall ? styles.optionSmall : styles.optionMedium,
++                  isFocused && styles.optionFocused,
++                  isDisabled && styles.optionDisabled,
++                  customStyles?.option,
++                )
++              }
++            >
++              {({ isSelected, isDisabled }) => (
++                <>
++                  <CheckIcon
++                    data-part="check"
++                    className={cx(
++                      styles.check,
++                      isSelected && !isDisabled
++                        ? styles.checkSelected
++                        : styles.checkHidden,
++                      customStyles?.check,
++                    )}
++                  />
++                  <span
++                    data-part="option-label"
++                    className={cx(
++                      styles.optionLabel,
++                      isSelected && styles.optionLabelSelected,
++                      isDisabled && styles.optionLabelDisabled,
++                      customStyles?.optionLabel,
++                    )}
++                  >
++                    {item.name}
++                  </span>
++                </>
++              )}
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

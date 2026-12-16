@@ -1,0 +1,123 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..1888037 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,114 @@
++import * as stylex from '@stylexjs/stylex';
++
+ import { ComboBox } from './ComboBox';
+-import type { ComboBoxProps } from './ComboBox';
++import type { ComboBoxProps, ComboBoxStyles } from './ComboBox';
++import { colors } from './tokens.stylex';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox. Its styles use the brand tokens where the ComboBox
++ * uses `accent`, `accent-soft` and `focus`, in the field and in the popover.
++ * The field's border states and the option's background states are selectors
++ * that exclude each other, so the stronger state wins as `SPEC.md` orders them.
+  */
++const styles = stylex.create({
++  container: {
++    containerType: 'inline-size',
++    width: '100%',
++  },
++  root: {
++    columnGap: 12,
++    display: {
++      default: null,
++      '@container (min-width: 640px)': 'grid',
++    },
++    gridTemplateColumns: {
++      default: null,
++      '@container (min-width: 640px)': 'auto 320px',
++    },
++    width: {
++      default: '100%',
++      '@container (min-width: 480px)': 320,
++      '@container (min-width: 640px)': 'max-content',
++    },
++  },
++  // In the grid (640px and wider), the label is in column 1, beside the field
++  // in column 2. Outside the grid these placements do nothing.
++  label: {
++    gridColumn: '1',
++    gridRow: '1',
++    alignSelf: {
++      default: null,
++      '@container (min-width: 640px)': 'center',
++    },
++  },
++  field: {
++    borderColor: {
++      default: colors.border,
++      ':focus-within:not([data-invalid]):not([data-disabled])': colors.brand,
++      ':hover:not([data-invalid]):not([data-disabled])': colors.brand,
++      ':is([data-invalid]):not([data-disabled])': colors.danger,
++    },
++    borderRadius: 999,
++    borderWidth: 2,
++    gridColumn: '2',
++    gridRow: '1',
++    outlineColor: {
++      default: colors.brandFocus,
++      ':is([data-invalid]):not([data-disabled])': colors.dangerFocus,
++    },
++  },
++  button: {
++    borderRadius: '50%',
++  },
++  description: {
++    gridColumn: '2',
++  },
++  error: {
++    gridColumn: '2',
++  },
++  popover: {
++    borderRadius: 14,
++  },
++  option: {
++    backgroundColor: {
++      default: 'transparent',
++      ':hover:not([data-disabled])': colors.hover,
++      ':is([data-focused]):not([data-disabled])': colors.hover,
++      ':is([data-selected]):not([data-disabled]):not([data-focused]):not(:hover)':
++        colors.brandSoft,
++    },
++    // The checkmark inherits this color, so it is brand when the option is selected.
++    color: {
++      default: colors.textSoft,
++      ':is([data-selected]):not([data-disabled])': colors.brand,
++    },
++  },
++  check: {
++    color: 'inherit',
++  },
++  optionLabel: {
++    fontWeight: 400,
++  },
++});
++
++const customStyles: ComboBoxStyles = {
++  root: styles.root,
++  label: styles.label,
++  field: styles.field,
++  button: styles.button,
++  description: styles.description,
++  error: styles.error,
++  popover: styles.popover,
++  option: styles.option,
++  check: styles.check,
++  optionLabel: styles.optionLabel,
++};
++
++/** The ComboBox in a container that its sizes follow. */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div {...stylex.props(styles.container)}>
++      <ComboBox {...props} styles={customStyles} />
++    </div>
++  );
+ }

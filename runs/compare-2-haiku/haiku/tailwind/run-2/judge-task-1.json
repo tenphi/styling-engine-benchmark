@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "9d016beb66c6a2380b4e0389d42d77900250fee7",
+  "inputHash": "c74600447f9c07900e673229ca9fb7b254f669e56fe4cff3678011f6ba57f570",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:139-144 twMerge(root, className); data-part on every part; :178 UNSTABLE_portalContainer={rootElement}",
+      "reason": "Root className is merged with twMerge, and every part, including the popover rendered inside the root, can be targeted from the root's className with `[&_[data-part=…]]:` variants. That selector beats each part's single default class."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:113 `[&_[data-part=field]:hover]:!border-red-500`",
+      "reason": "A hovered field's border can be restyled from outside through the root className (with `!`) or plain CSS, so state restyling is possible."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:115 `[--color-border:#ccc]` on root; :178 popover portaled into root",
+      "reason": "Utilities read CSS variables, and setting them on one root scopes them to that instance, including its popover, which lives inside the root."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:24-34 props: items, label, placeholder, description, errorMessage, size",
+      "reason": "No look-only props were added; only the spec's `size` prop exists."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:139-144 className merged via twMerge; arbitrary variants documented at :110-115",
+      "reason": "Customization goes through Tailwind classes and arbitrary variants on className, not inline style or a separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": false,
+      "evidence": "src/ComboBox.tsx:112-113 'state styles are more specific than a plain class, so a state override needs `!`'; :45 'hover:not-focus-within:not-invalid:not-disabled:border-border-strong'",
+      "reason": "The default state rules stack several :not() pseudo-classes, so an outside state override loses unless it uses `!important`."
+    }
+  ],
+  "cost": {
+    "usd": 0.1003634,
+    "turns": 2,
+    "durationMs": 13887
+  },
+  "reviewed": null
+}

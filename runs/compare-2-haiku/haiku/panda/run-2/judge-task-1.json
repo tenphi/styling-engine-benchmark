@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 2,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "9d016beb66c6a2380b4e0389d42d77900250fee7",
+  "inputHash": "81ca716d8c8fc11a40c3a41c133564c20f7f98408faff612c162c2553f41a167",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:317 `className={cx(classes.root, className)}` and :349 `className={cx(classes.popover, className)}`; doc at :294-297",
+      "reason": "The user's css() class lands on the root and on the portaled popover. From there, nested selectors like `& [data-part=\"field\"]` or `&[data-part=\"root\"]` reach the root and all 13 parts without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:294 `& [data-part=\"field\"][data-hovered]`; React Aria sets data-hovered on the Group (:324)",
+      "reason": "State attributes sit on the part elements, so a nested selector in the user's class can target a state, such as the hovered field."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:298 `'--colors-accent': …`; the class also goes on the popover (:349)",
+      "reason": "The recipe uses semantic tokens, which resolve to --colors-* variables. Setting a variable in one instance's class changes that instance only, popover included."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:23-39 adds only `size` and `className`",
+      "reason": "No prop exists only for looks. `size` comes from the spec, and className is the customization hook."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:15 `import { cx, keyframes, sva }`; :291 `a class from Panda's css()`",
+      "reason": "Customization goes through a Panda css() class, not inline style or a plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": false,
+      "evidence": "src/ComboBox.tsx:317 `cx(classes.root, className)`; :133 `'&[data-invalid][data-focus-within]:not([data-disabled])'`",
+      "reason": "The recipe is an inline sva, so its atomic classes sit in the same utilities layer as the user's css() class. The summary's claim that the user's class wins over the recipe is wrong. cx only joins class names and does not merge them, so a plain root override like width ties at equal specificity and depends on rule order. State overrides also tie with or lose to the recipe's stacked :not() selectors (for example invalid+focused), so the user must write selectors built to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1390954,
+    "turns": 2,
+    "durationMs": 18746
+  },
+  "reviewed": null
+}

@@ -1,0 +1,393 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..47c1818 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,373 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { cx, keyframes, sva } from '../styled-system/css';
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+-  'children' | 'items'
++  'children' | 'items' | 'className'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /**
++   * A Panda CSS class (from `css()`), applied to the root and to the popover.
++   * The popover is portaled out of the root, so the same class reaches it.
++   * See the `ComboBox` doc comment for the selectors to use.
++   */
++  className?: string;
+ }
+ 
++const slideInBelow = keyframes({
++  from: { opacity: '0', transform: 'translateY(-4px)' },
++  to: { opacity: '1', transform: 'translateY(0)' },
++});
++const slideInAbove = keyframes({
++  from: { opacity: '0', transform: 'translateY(4px)' },
++  to: { opacity: '1', transform: 'translateY(0)' },
++});
++const slideOutUp = keyframes({
++  from: { opacity: '1', transform: 'translateY(0)' },
++  to: { opacity: '0', transform: 'translateY(-4px)' },
++});
++const slideOutDown = keyframes({
++  from: { opacity: '1', transform: 'translateY(0)' },
++  to: { opacity: '0', transform: 'translateY(4px)' },
++});
++
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * The look of the ComboBox, one slot per part of SPEC.md.
++ *
++ * States come from React Aria's `data-*` attributes on the same element. Where
++ * two states could apply together, the weaker one excludes the stronger one
++ * with `:not()`, as SPEC.md's precedence says, so no rule depends on the order
++ * of the others.
++ */
++const comboBox = sva({
++  slots: [
++    'root',
++    'label',
++    'field',
++    'input',
++    'button',
++    'icon',
++    'description',
++    'error',
++    'popover',
++    'listbox',
++    'option',
++    'check',
++    'optionLabel',
++  ],
++  base: {
++    root: {
++      display: 'flex',
++      flexDirection: 'column',
++      gap: '6px',
++      width: '240px',
++    },
++    label: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '600',
++      color: 'text',
++      '[data-disabled] &': { color: 'text-disabled' },
++    },
++    field: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '4px',
++      paddingRight: '4px',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      background: 'field',
++      // The input inherits its text style from here. The page's reset
++      // (`input { font: inherit }`) is unlayered, so it would beat the input's
++      // own layered styles.
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      outlineStyle: 'none',
++      outlineOffset: '0',
++      _motionSafe: {
++        transitionProperty: 'border-color, outline-color',
++        transitionDuration: '150ms',
++        transitionTimingFunction: 'ease-out',
++      },
++      // Each state rule excludes the states that outrank it, so at most one
++      // of them matches and the order of the rules does not matter. The hover
++      // guard sits in `:where()` so that hover has the lowest specificity.
++      '&[data-hovered]:where(:not([data-focus-within], [data-invalid], [data-disabled]))':
++        { borderColor: 'border-strong' },
++      '&[data-focus-within]:not([data-invalid], [data-disabled])': {
++        borderColor: 'accent',
++        outlineStyle: 'solid',
++        outlineWidth: '2px',
++        outlineColor: 'focus',
++      },
++      '&[data-invalid]:not([data-focus-within], [data-disabled])': {
++        borderColor: 'danger',
++      },
++      '&[data-invalid][data-focus-within]:not([data-disabled])': {
++        borderColor: 'danger',
++        outlineStyle: 'solid',
++        outlineWidth: '2px',
++        outlineColor: 'danger-focus',
++      },
++      '&[data-disabled]': {
++        borderColor: 'border',
++        background: 'field-disabled',
++        color: 'text-disabled',
++        outlineStyle: 'none',
++      },
++    },
++    input: {
++      flex: '1 1 auto',
++      minWidth: '0',
++      padding: '0',
++      border: 'none',
++      background: 'transparent',
++      outline: 'none',
++      font: 'inherit',
++      color: 'inherit',
++      '&::placeholder': { color: 'text-soft' },
++      '&[data-disabled]::placeholder': { color: 'text-disabled' },
++    },
++    button: {
++      display: 'inline-flex',
++      alignItems: 'center',
++      justifyContent: 'center',
++      flexShrink: '0',
++      padding: '0',
++      border: 'none',
++      backgroundColor: 'transparent',
++      _motionSafe: {
++        transitionProperty: 'background-color',
++        transitionDuration: '150ms',
++        transitionTimingFunction: 'ease-out',
++      },
++      '&[data-hovered]:not([data-disabled])': { backgroundColor: 'hover' },
++      '&[data-pressed]:not([data-disabled])': { backgroundColor: 'pressed' },
++    },
++    icon: {
++      display: 'block',
++      flexShrink: '0',
++      color: 'text-soft',
++      _motionSafe: {
++        transitionProperty: 'transform',
++        transitionDuration: '150ms',
++        transitionTimingFunction: 'ease-out',
++      },
++      '[data-open] &': { transform: 'rotate(180deg)' },
++      '[data-disabled] &': { color: 'text-disabled' },
++    },
++    description: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'text-soft',
++    },
++    error: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'danger-text',
++    },
++    popover: {
++      display: 'flex',
++      flexDirection: 'column',
++      width: 'var(--trigger-width)',
++      boxSizing: 'border-box',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      background: 'popover',
++      boxShadow: '0 8px 24px token(colors.shadow)',
++      _motionSafe: {
++        '&[data-entering]': {
++          animationName: slideInBelow,
++          animationDuration: '150ms',
++          animationTimingFunction: 'ease-out',
++        },
++        '&[data-entering][data-placement="top"]': {
++          animationName: slideInAbove,
++        },
++        '&[data-exiting]': {
++          animationName: slideOutUp,
++          animationDuration: '100ms',
++          animationTimingFunction: 'ease-in',
++          animationFillMode: 'forwards',
++        },
++        '&[data-exiting][data-placement="top"]': {
++          animationName: slideOutDown,
++        },
++      },
++    },
++    listbox: {
++      display: 'flex',
++      flexDirection: 'column',
++      flex: '1 1 auto',
++      minHeight: '0',
++      overflowY: 'auto',
++      padding: '4px',
++    },
++    option: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '8px',
++      paddingLeft: '8px',
++      paddingRight: '8px',
++      boxSizing: 'border-box',
++      backgroundColor: 'transparent',
++      '&[data-focused]:not([data-disabled])': { backgroundColor: 'hover' },
++      '&[data-hovered]:not([data-disabled])': { backgroundColor: 'hover' },
++    },
++    check: {
++      width: '16px',
++      height: '16px',
++      flexShrink: '0',
++      visibility: 'hidden',
++      color: 'accent',
++      '[data-selected]:not([data-disabled]) &': { visibility: 'visible' },
++    },
++    optionLabel: {
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      '[data-selected] &': { fontWeight: '600' },
++      '[data-disabled] &': { color: 'text-disabled' },
++    },
++  },
++  variants: {
++    size: {
++      medium: {
++        field: { height: '40px', borderRadius: '8px' },
++        input: { paddingLeft: '12px' },
++        button: { width: '32px', height: '32px', borderRadius: '6px' },
++        popover: { borderRadius: '10px' },
++        option: { height: '32px', borderRadius: '6px' },
++      },
++      small: {
++        field: { height: '32px', borderRadius: '6px' },
++        input: { paddingLeft: '10px' },
++        button: { width: '24px', height: '24px', borderRadius: '4px' },
++        popover: { borderRadius: '8px' },
++        option: { height: '28px', borderRadius: '4px' },
++      },
++    },
++  },
++  defaultVariants: { size: 'medium' },
++});
++
++/**
++ * A ComboBox built on React Aria Components, styled with a Panda slot recipe.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ *
++ * Customize it with `className`, a class from Panda's `css()`. The class goes
++ * on the root and on the popover (the popover is portaled, so it is outside the
++ * root in the DOM). Inside it, use nested selectors:
++ * - `& [data-part="field"]` for a part, `& [data-part="field"][data-hovered]`
++ *   for a state of it. The popover's parts are reached the same way.
++ * - `&[data-part="root"]` for the root's own box only, and
++ *   `&[data-part="popover"]` for the popover's own box only.
++ * - Color tokens: set the token's CSS variable, e.g. `'--colors-accent': …`.
++ *   It applies to the whole ComboBox, popover included.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
+   ...props
+ }: ComboBoxProps) {
++  const classes = comboBox({ size });
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      className={cx(classes.root, className)}
++      data-part="root"
++      data-size={size}
++    >
++      <Label className={classes.label} data-part="label">
++        {label}
++      </Label>
++      <Group className={classes.field} data-part="field">
++        <Input
++          className={classes.input}
++          data-part="input"
++          placeholder={placeholder}
++        />
++        <Button className={classes.button} data-part="button">
++          <ChevronIcon className={classes.icon} data-part="icon" />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          className={classes.description}
++          data-part="description"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError className={classes.error} data-part="error">
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        className={cx(classes.popover, className)}
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++      >
++        <ListBox className={classes.listbox} data-part="listbox">
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              className={classes.option}
++              data-part="option"
++            >
++              <CheckIcon className={classes.check} data-part="check" />
++              <span className={classes.optionLabel} data-part="option-label">
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

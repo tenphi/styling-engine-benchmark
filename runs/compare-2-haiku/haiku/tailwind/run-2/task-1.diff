@@ -1,0 +1,217 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..15484b0 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,198 @@
++import { useState } from 'react';
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
++import { twMerge } from 'tailwind-merge';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
+ }
+ 
++const root = 'flex w-60 flex-col gap-1.5';
++
++// The input inherits its font and color from the field: the app's reset
++// (`input { font: inherit; color: inherit }`) is unlayered and overrides
++// utilities set on the input itself.
++const field = [
++  'group/field flex h-10 items-center gap-1 rounded-lg border border-border bg-field pr-1 pl-3 text-sm/5 font-normal text-text disabled:text-text-disabled',
++  'transition-[border-color,outline-color] duration-150 ease-out motion-reduce:transition-none',
++  // The stronger state decides each column: disabled, invalid, focused, hovered.
++  'hover:not-focus-within:not-invalid:not-disabled:border-border-strong',
++  'focus-within:not-invalid:not-disabled:border-accent',
++  'focus-within:not-invalid:not-disabled:outline-2 focus-within:not-invalid:not-disabled:outline-focus',
++  'invalid:not-disabled:border-danger',
++  'invalid:focus-within:not-disabled:outline-2 invalid:focus-within:not-disabled:outline-danger-focus',
++  'disabled:bg-field-disabled',
++  'in-data-[size=small]:h-8 in-data-[size=small]:rounded-md in-data-[size=small]:pl-2.5',
++].join(' ');
++
++const input = [
++  'min-w-0 flex-1 bg-transparent outline-none',
++  'placeholder:text-text-soft',
++  'disabled:placeholder:text-text-disabled',
++].join(' ');
++
++const button = [
++  'flex size-8 shrink-0 items-center justify-center rounded-md bg-transparent',
++  'transition-colors duration-150 ease-out motion-reduce:transition-none',
++  'hover:not-pressed:not-disabled:bg-hover pressed:not-disabled:bg-pressed',
++  'in-data-[size=small]:size-6 in-data-[size=small]:rounded-sm',
++].join(' ');
++
++const icon = [
++  'size-4 text-text-soft',
++  'transition-transform duration-150 ease-out motion-reduce:transition-none',
++  'in-open:rotate-180 in-disabled:text-text-disabled',
++].join(' ');
++
++const popover = [
++  'w-(--trigger-width) overflow-auto rounded-[10px] border border-border bg-popover p-1',
++  'shadow-[0_8px_24px_0_var(--color-shadow)]',
++  'transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
++  // Opens 4px above its place, or 4px below when it opens above the field.
++  'entering:-translate-y-1 entering:opacity-0 placement-top:entering:translate-y-1',
++  // Closes in 100ms with ease-in, sliding 4px up, or 4px down when above.
++  'exiting:duration-100 exiting:ease-in exiting:-translate-y-1 exiting:opacity-0',
++  'placement-top:exiting:translate-y-1',
++  'in-data-[size=small]:rounded-lg',
++].join(' ');
++
++const option = [
++  'group/option flex h-8 cursor-default items-center gap-2 rounded-md px-2 text-text',
++  'focus:not-disabled:bg-hover hover:not-disabled:bg-hover',
++  'disabled:text-text-disabled',
++  'in-data-[size=small]:h-7 in-data-[size=small]:rounded-sm',
++].join(' ');
++
++const check = [
++  'invisible size-4 shrink-0 text-accent',
++  'group-selected/option:group-not-disabled/option:visible',
++].join(' ');
++
++const labelClass =
++  'text-xs/4 font-semibold text-text in-disabled:text-text-disabled';
++
++const optionLabel = 'text-sm/5 font-normal group-selected/option:font-semibold';
++
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with Tailwind CSS.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
++ *
++ * Customize it with Tailwind's own mechanisms, without editing this file:
++ * - The root takes a `className`, merged with the defaults by tailwind-merge.
++ * - A part is styled from the root's `className` with an arbitrary descendant
++ *   variant, e.g. `[&_[data-part=field]]:border-red-500`. The component's own
++ *   state styles are more specific than a plain class, so a state override
++ *   needs `!`: `[&_[data-part=field]:hover]:!border-red-500`. Plain CSS
++ *   (`[data-part=field]:hover { border-color: red }`) needs no `!`.
++ * - The color tokens are set on the root, e.g. `[--color-border:#ccc]`. The
++ *   popover is inside the root, so it takes the same values.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
+   ...props
+ }: ComboBoxProps) {
++  // The popover is portaled into the root, so that it inherits the root's
++  // color tokens and descendant styles.
++  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      ref={setRootElement}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(values) =>
++        twMerge(
++          root,
++          typeof className === 'function' ? className(values) : className,
++        )
++      }
++    >
++      <Label data-part="label" className={labelClass}>
++        {label}
++      </Label>
++      <Group data-part="field" className={field}>
++        <Input data-part="input" placeholder={placeholder} className={input} />
++        <Button data-part="button" className={button}>
++          <ChevronIcon data-part="icon" className={icon} />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className="text-xs/4 font-normal text-text-soft"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className="text-xs/4 font-normal text-danger-text"
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={popover}
++        UNSTABLE_portalContainer={rootElement ?? undefined}
++      >
++        <ListBox data-part="listbox" className="flex flex-col">
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={option}
++            >
++              <CheckIcon data-part="check" className={check} />
++              <span data-part="option-label" className={optionLabel}>
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

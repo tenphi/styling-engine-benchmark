@@ -1,0 +1,617 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..139673c 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,586 @@
++import * as stylex from '@stylexjs/stylex';
++import type { StyleXStyles, Theme } from '@stylexjs/stylex';
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
++import { colors } from './tokens.stylex';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
++/** The parts of the ComboBox that `xstyles` can style. */
++export type ComboBoxPart =
++  | 'root'
++  | 'label'
++  | 'field'
++  | 'input'
++  | 'button'
++  | 'icon'
++  | 'description'
++  | 'error'
++  | 'popover'
++  | 'listbox'
++  | 'option'
++  | 'check'
++  | 'optionLabel';
++
++/**
++ * Styles for each part, made with `stylex.create()`. They are merged last, so
++ * they win over the built-in styles. To change one state, give a property a
++ * value with that state's key, for example `borderColor: { default, ':hover' }`.
++ * To change the color tokens for one ComboBox, pass a `stylex.createTheme()`
++ * of `colors` to `root` and to `popover`, which renders in a portal.
++ */
++export type ComboBoxXStyles = {
++  [Part in ComboBoxPart]?: StyleXStyles | Theme<typeof colors>;
++};
++
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  xstyles?: ComboBoxXStyles;
++}
++
++const slideFromAbove = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(-4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++const slideFromBelow = stylex.keyframes({
++  from: { opacity: 0, transform: 'translateY(4px)' },
++  to: { opacity: 1, transform: 'translateY(0)' },
++});
++const slideAway = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(-4px)' },
++});
++const slideAwayBelow = stylex.keyframes({
++  from: { opacity: 1, transform: 'translateY(0)' },
++  to: { opacity: 0, transform: 'translateY(4px)' },
++});
++
++const styles = stylex.create({
++  root: {
++    gap: 6,
++    display: 'flex',
++    flexDirection: 'column',
++    width: 240,
++  },
++  label: {
++    color: colors.text,
++    fontSize: 12,
++    fontWeight: 600,
++    lineHeight: '16px',
++  },
++  labelDisabled: {
++    color: colors.textDisabled,
++  },
++  field: {
++    borderColor: {
++      default: colors.border,
++      ':focus-within': colors.accent,
++      ':hover:not(:focus-within)': colors.borderStrong,
++    },
++    borderStyle: 'solid',
++    borderWidth: 1,
++    gap: 4,
++    alignItems: 'center',
++    backgroundColor: colors.field,
++    boxSizing: 'border-box',
++    display: 'flex',
++    outlineColor: {
++      default: 'transparent',
++      ':focus-within': colors.focus,
++    },
++    outlineOffset: 0,
++    outlineStyle: 'solid',
++    outlineWidth: 2,
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'border-color, outline-color',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++    paddingRight: 4,
++  },
++  fieldMedium: {
++    borderRadius: 8,
++    height: 40,
++    paddingLeft: 12,
++  },
++  fieldSmall: {
++    borderRadius: 6,
++    height: 32,
++    paddingLeft: 10,
++  },
++  fieldInvalid: {
++    borderColor: colors.danger,
++    outlineColor: {
++      default: 'transparent',
++      ':focus-within': colors.dangerFocus,
++    },
++  },
++  fieldDisabled: {
++    borderColor: colors.border,
++    backgroundColor: colors.fieldDisabled,
++    outlineColor: 'transparent',
++  },
++  input: {
++    padding: 0,
++    borderStyle: 'none',
++    backgroundColor: 'transparent',
++    boxSizing: 'border-box',
++    color: colors.text,
++    flexBasis: 0,
++    flexGrow: 1,
++    flexShrink: 1,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++    outlineStyle: 'none',
++    minWidth: 0,
++    '::placeholder': {
++      color: colors.textSoft,
++      opacity: 1,
++    },
++  },
++  inputDisabled: {
++    color: colors.textDisabled,
++    '::placeholder': {
++      color: colors.textDisabled,
++      opacity: 1,
++    },
++  },
++  button: {
++    padding: 0,
++    borderStyle: 'none',
++    alignItems: 'center',
++    backgroundColor: {
++      default: 'transparent',
++      ':hover': colors.hover,
++      ':active': colors.pressed,
++    },
++    boxSizing: 'border-box',
++    display: 'flex',
++    flexShrink: 0,
++    justifyContent: 'center',
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'background-color',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++  },
++  buttonMedium: {
++    borderRadius: 6,
++    height: 32,
++    width: 32,
++  },
++  buttonSmall: {
++    borderRadius: 4,
++    height: 24,
++    width: 24,
++  },
++  buttonDisabled: {
++    backgroundColor: 'transparent',
++  },
++  icon: {
++    color: colors.textSoft,
++    display: 'block',
++    transform: 'rotate(0deg)',
++    transitionDuration: '150ms',
++    transitionProperty: {
++      default: 'transform',
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    transitionTimingFunction: 'ease-out',
++  },
++  iconOpen: {
++    transform: 'rotate(180deg)',
++  },
++  iconDisabled: {
++    color: colors.textDisabled,
++  },
++  description: {
++    color: colors.textSoft,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++  error: {
++    color: colors.dangerText,
++    fontSize: 12,
++    fontWeight: 400,
++    lineHeight: '16px',
++  },
++  popover: {
++    padding: 4,
++    borderColor: colors.border,
++    borderStyle: 'solid',
++    borderWidth: 1,
++    backgroundColor: colors.popover,
++    boxShadow: `0px 8px 24px 0px ${colors.shadow}`,
++    boxSizing: 'border-box',
++    overflowY: 'auto',
++    width: 'var(--trigger-width)',
++  },
++  popoverMedium: {
++    borderRadius: 10,
++  },
++  popoverSmall: {
++    borderRadius: 8,
++  },
++  popoverEnterBelow: {
++    animationDuration: '150ms',
++    animationName: {
++      default: slideFromAbove,
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    animationTimingFunction: 'ease-out',
++  },
++  popoverExitBelow: {
++    animationDuration: '100ms',
++    animationName: {
++      default: slideAway,
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    animationTimingFunction: 'ease-in',
++  },
++  popoverEnterAbove: {
++    animationDuration: '150ms',
++    animationName: {
++      default: slideFromBelow,
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    animationTimingFunction: 'ease-out',
++  },
++  popoverExitAbove: {
++    animationDuration: '100ms',
++    animationName: {
++      default: slideAwayBelow,
++      '@media (prefers-reduced-motion: reduce)': 'none',
++    },
++    animationTimingFunction: 'ease-in',
++  },
++  listbox: {
++    display: 'flex',
++    flexDirection: 'column',
++    outlineStyle: 'none',
++  },
++  option: {
++    gap: 8,
++    alignItems: 'center',
++    backgroundColor: 'transparent',
++    boxSizing: 'border-box',
++    cursor: 'default',
++    display: 'flex',
++    outlineStyle: 'none',
++    paddingLeft: 8,
++    paddingRight: 8,
++  },
++  optionMedium: {
++    borderRadius: 6,
++    height: 32,
++  },
++  optionSmall: {
++    borderRadius: 4,
++    height: 28,
++  },
++  optionHighlighted: {
++    backgroundColor: colors.hover,
++  },
++  optionDisabled: {
++    backgroundColor: 'transparent',
++  },
++  check: {
++    color: colors.accent,
++    flexShrink: 0,
++    visibility: 'hidden',
++    height: 16,
++    width: 16,
++  },
++  checkShown: {
++    visibility: 'visible',
++  },
++  optionLabel: {
++    color: colors.text,
++    fontSize: 14,
++    fontWeight: 400,
++    lineHeight: '20px',
++  },
++  optionLabelSelected: {
++    fontWeight: 600,
++  },
++  optionLabelDisabled: {
++    color: colors.textDisabled,
++  },
++});
++
++type Size = 'small' | 'medium';
++type XStyle = StyleXStyles | Theme<typeof colors> | undefined;
++
++/** Joins the class names that are set, skipping the empty ones. */
++function joinClassNames(...names: Array<string | undefined>): string {
++  return names.filter(Boolean).join(' ');
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with StyleX.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  xstyles,
+   ...props
+ }: ComboBoxProps) {
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
+-        </Button>
+-      </Group>
+-      {description && (
+-        <Text slot="description" data-part="description">
+-          {description}
+-        </Text>
+-      )}
+-      {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
+-      )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
+-          {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
+-            </ListBoxItem>
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(values) =>
++        joinClassNames(
++          stylex.props(styles.root, xstyles?.root).className,
++          typeof props.className === 'function'
++            ? props.className(values)
++            : props.className,
++        )
++      }
++      style={(values) => ({
++        ...stylex.props(styles.root, xstyles?.root).style,
++        ...(typeof props.style === 'function'
++          ? props.style(values)
++          : props.style),
++      })}
++    >
++      {({ isDisabled, isInvalid, isOpen }) => (
++        <>
++          <Label
++            data-part="label"
++            {...stylex.props(
++              styles.label,
++              isDisabled && styles.labelDisabled,
++              xstyles?.label,
++            )}
++          >
++            {label}
++          </Label>
++          <Group
++            data-part="field"
++            {...stylex.props(
++              styles.field,
++              size === 'small' ? styles.fieldSmall : styles.fieldMedium,
++              isInvalid && styles.fieldInvalid,
++              isDisabled && styles.fieldDisabled,
++              xstyles?.field,
++            )}
++          >
++            <Input
++              data-part="input"
++              placeholder={placeholder}
++              {...stylex.props(
++                styles.input,
++                isDisabled && styles.inputDisabled,
++                xstyles?.input,
++              )}
++            />
++            <Button
++              data-part="button"
++              {...stylex.props(
++                styles.button,
++                size === 'small' ? styles.buttonSmall : styles.buttonMedium,
++                isDisabled && styles.buttonDisabled,
++                xstyles?.button,
++              )}
++            >
++              <ChevronIcon
++                data-part="icon"
++                {...stylex.props(
++                  styles.icon,
++                  isOpen && styles.iconOpen,
++                  isDisabled && styles.iconDisabled,
++                  xstyles?.icon,
++                )}
++              />
++            </Button>
++          </Group>
++          {description && (
++            <Text
++              slot="description"
++              data-part="description"
++              {...stylex.props(styles.description, xstyles?.description)}
++            >
++              {description}
++            </Text>
++          )}
++          {errorMessage && (
++            <FieldError
++              data-part="error"
++              {...stylex.props(styles.error, xstyles?.error)}
++            >
++              {errorMessage}
++            </FieldError>
+           )}
+-        </ListBox>
+-      </Popover>
++          <Popover
++            data-part="popover"
++            data-size={size}
++            offset={4}
++            maxHeight={280}
++            className={({ placement, isEntering, isExiting }) =>
++              popoverClassName(
++                size,
++                xstyles?.popover,
++                placement,
++                isEntering,
++                isExiting,
++              )
++            }
++            style={({ placement, isEntering, isExiting }) =>
++              popoverStyle(
++                size,
++                xstyles?.popover,
++                placement,
++                isEntering,
++                isExiting,
++              )
++            }
++          >
++            <ListBox
++              data-part="listbox"
++              {...stylex.props(styles.listbox, xstyles?.listbox)}
++            >
++              {(item: ComboBoxItem) => (
++                <ListBoxItem
++                  id={item.id}
++                  textValue={item.name}
++                  data-part="option"
++                  className={(state) =>
++                    optionProps(size, xstyles?.option, state).className ?? ''
++                  }
++                  style={(state) =>
++                    optionProps(size, xstyles?.option, state).style
++                  }
++                >
++                  {({ isSelected, isDisabled: isOptionDisabled }) => (
++                    <>
++                      <CheckIcon
++                        data-part="check"
++                        {...stylex.props(
++                          styles.check,
++                          isSelected && !isOptionDisabled && styles.checkShown,
++                          xstyles?.check,
++                        )}
++                      />
++                      <span
++                        data-part="option-label"
++                        {...stylex.props(
++                          styles.optionLabel,
++                          isSelected && styles.optionLabelSelected,
++                          isOptionDisabled && styles.optionLabelDisabled,
++                          xstyles?.optionLabel,
++                        )}
++                      >
++                        {item.name}
++                      </span>
++                    </>
++                  )}
++                </ListBoxItem>
++              )}
++            </ListBox>
++          </Popover>
++        </>
++      )}
+     </AriaComboBox>
+   );
+ }
++
++function popoverProps(
++  size: Size,
++  xstyle: XStyle,
++  placement: string | null,
++  isEntering: boolean,
++  isExiting: boolean,
++) {
++  const above = placement === 'top';
++  let motion: XStyle;
++  if (isEntering) {
++    motion = above ? styles.popoverEnterAbove : styles.popoverEnterBelow;
++  } else if (isExiting) {
++    motion = above ? styles.popoverExitAbove : styles.popoverExitBelow;
++  }
++  return stylex.props(
++    styles.popover,
++    size === 'small' ? styles.popoverSmall : styles.popoverMedium,
++    motion,
++    xstyle,
++  );
++}
++
++function popoverClassName(
++  size: Size,
++  xstyle: XStyle,
++  placement: string | null,
++  isEntering: boolean,
++  isExiting: boolean,
++) {
++  return (
++    popoverProps(size, xstyle, placement, isEntering, isExiting).className ?? ''
++  );
++}
++
++function popoverStyle(
++  size: Size,
++  xstyle: XStyle,
++  placement: string | null,
++  isEntering: boolean,
++  isExiting: boolean,
++) {
++  return popoverProps(size, xstyle, placement, isEntering, isExiting).style;
++}
++
++function optionProps(
++  size: Size,
++  xstyle: XStyle,
++  {
++    isDisabled,
++    isFocused,
++    isHovered,
++  }: { isDisabled: boolean; isFocused: boolean; isHovered: boolean },
++) {
++  return stylex.props(
++    styles.option,
++    size === 'small' ? styles.optionSmall : styles.optionMedium,
++    isDisabled
++      ? styles.optionDisabled
++      : (isFocused || isHovered) && styles.optionHighlighted,
++    xstyle,
++  );
++}

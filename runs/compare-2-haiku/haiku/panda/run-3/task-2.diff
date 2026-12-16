@@ -1,0 +1,97 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5f1dafd 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,88 @@
++import { css, cx } from '../styled-system/css';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++/*
++ * The outermost element: it fills its parent's width, and it is the size
++ * container the ComboBox's container queries read.
++ */
++const container = css({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++/*
++ * The customization, passed to the ComboBox as its `className`. The ComboBox
++ * puts that class on its root and on its popover, which is portaled out of the
++ * root, so the rules reach both. Each rule scopes itself with `data-part`.
++ */
++const customized = css({
++  // The accent tokens take the brand values, in this ComboBox and its popover
++  // only. The field and the popover read them through `var(--colors-*)`.
++  '--colors-accent': '{colors.brand}',
++  '--colors-accent-soft': '{colors.brand-soft}',
++  '--colors-focus': '{colors.brand-focus}',
++
++  // Width: as wide as the container below 480px, 320px from 480px, and from
++  // 640px the label sits to the left of the field as a grid.
++  '&[data-part="root"]': {
++    width: '100%',
++    '@container (min-width: 480px) and (max-width: 639.98px)': {
++      width: '320px',
++    },
++    '@container (min-width: 640px)': {
++      width: 'max-content',
++      display: 'grid',
++      gridTemplateColumns: 'max-content 320px',
++      columnGap: '12px',
++      alignItems: 'center',
++      '& [data-part="description"], & [data-part="error"]': {
++        gridColumn: '2',
++      },
++    },
++  },
++
++  // The field is a pill with a 2px border. It keeps its 40px height. Hovered,
++  // its border is `accent`, unless it is invalid or disabled.
++  '& [data-part="field"]': {
++    borderWidth: '2px',
++    borderRadius: 'full',
++    '&[data-hovered]:not([data-invalid]):not([data-disabled])': {
++      borderColor: 'accent',
++    },
++    // The button is round.
++    '& [data-part="button"]': {
++      borderRadius: 'full',
++    },
++  },
++
++  // The popover's corner radius is 14px.
++  '&[data-part="popover"]': {
++    borderRadius: '14px',
++  },
++
++  // The selected option has the `accent-soft` background, unless it is
++  // focused or hovered (those keep the `hover` background), or disabled.
++  // Its label keeps weight 400.
++  '&[data-part="popover"] [data-part="option"][data-selected]:not([data-focused]):not([data-hovered]):not([data-disabled])':
++    {
++      backgroundColor: 'accent-soft',
++    },
++  '&[data-part="popover"] [data-part="option-label"]': {
++    fontWeight: '400',
++  },
++});
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: the ComboBox with the customization of
++ * `customized` and `container` above. It takes the ComboBox's props, and its
++ * own `className` is added to the customization.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className={container}>
++      <ComboBox {...props} className={cx(customized, className)} />
++    </div>
++  );
+ }

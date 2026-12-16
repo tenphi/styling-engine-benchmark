@@ -1,0 +1,66 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..9728fe2 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,57 @@
++import { twMerge } from 'tailwind-merge';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++// The root's classes, applied through the ComboBox's `className`. Parts are
++// styled with arbitrary descendant variants, and the state overrides use the
++// same variants as the component, so they win over its defaults.
++const customRoot = [
++  // Width: the container's width below 480px, 320px from 480px, and the label
++  // beside the field from 640px (the root then grows to fit the label).
++  'w-full @min-[480px]:w-80',
++  '@min-[640px]:w-fit @min-[640px]:grid @min-[640px]:grid-cols-[auto_320px] @min-[640px]:items-center @min-[640px]:gap-x-3',
++  '[&_[data-part=label]]:@min-[640px]:col-start-1 [&_[data-part=label]]:@min-[640px]:row-start-1',
++  '[&_[data-part=field]]:@min-[640px]:col-start-2 [&_[data-part=field]]:@min-[640px]:row-start-1',
++  '[&_[data-part=description]]:@min-[640px]:col-start-2 [&_[data-part=error]]:@min-[640px]:col-start-2',
++
++  // Field: a pill with a 2px border. Hovered, it takes the accent border,
++  // unless it is focused, invalid or disabled.
++  '[&_[data-part=field]]:rounded-full [&_[data-part=field]]:border-2',
++  '[&_[data-part=field]]:hover:not-focus-within:not-invalid:not-disabled:border-accent',
++
++  // Button: round.
++  '[&_[data-part=button]]:rounded-full',
++
++  // Accent colors: the brand tokens, for this ComboBox and its popover.
++  '[--color-accent:var(--color-brand)] [--color-accent-soft:var(--color-brand-soft)] [--color-focus:var(--color-brand-focus)]',
++
++  // Popover: 14px corner radius.
++  '[&_[data-part=popover]]:rounded-[14px]',
++
++  // Selected option: accent-soft background and weight 400. A focused or
++  // hovered option keeps the hover background.
++  '[&_[data-part=option][data-selected]:not([data-focused]):not(:hover):not([data-disabled])]:bg-accent-soft',
++  '[&_[data-part=option][data-focused]]:bg-hover',
++  '[&_[data-part=option][data-selected]_[data-part=option-label]]:font-normal',
++].join(' ');
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox of Task 2. It is wrapped in a size container, so
++ * that its width follows the container's width, not the viewport's.
+  */
+-export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++export function CustomizedDemo({ className, ...props }: ComboBoxProps) {
++  return (
++    <div className="@container w-full">
++      <ComboBox
++        {...props}
++        className={(values) =>
++          twMerge(
++            customRoot,
++            typeof className === 'function' ? className(values) : className,
++          )
++        }
++      />
++    </div>
++  );
+ }

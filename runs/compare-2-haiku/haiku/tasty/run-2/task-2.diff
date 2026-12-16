@@ -1,0 +1,98 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5bf7d44 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,90 @@
++import { tasty } from '@tenphi/tasty';
++import type { Styles, Tokens } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
++// The wrapper fills its parent's width and is a size container, so the
++// container queries below follow its width, not the viewport's.
++const Frame = tasty({
++  as: 'div',
++  styles: {
++    width: '100%',
++    containerType: 'inline-size',
++  },
++});
++
++// Narrower than 480px: as wide as the container. 480px and wider: 320px.
++// 640px and wider: the label sits to the left of the field, 12px from it.
++const rootStyles: Styles = {
++  '@narrow': '@(w < 480px)',
++  '@wide': '@(w >= 640px)',
++  width: { '': '40x', '@narrow': '100%', '@wide': 'max-content' },
++  display: { '': 'flex', '@wide': 'grid' },
++  gridColumns: 'auto 40x',
++  columnGap: { '': '.75x', '@wide': '1.5x' },
++  align: { '': 'stretch', '@wide': 'center' },
++  Description: { gridColumn: '2' },
++  Error: { gridColumn: '2' },
++};
++
++// A pill with a 2px border, still 40px tall. Hovered: the accent border.
++// Invalid and disabled keep their own borders, as SPEC.md says.
++const fieldStyles: Styles = {
++  radius: 'round',
++  border: {
++    '': '2bw solid #border',
++    hovered: '2bw solid #accent',
++    'focus-within': '2bw solid #accent',
++    invalid: '2bw solid #danger',
++    disabled: '2bw solid #border',
++  },
++};
++
++const buttonStyles: Styles = {
++  radius: 'round',
++};
++
++const popoverStyles: Styles = {
++  radius: '1.75x',
++};
++
++// A selected option has the accent-soft background. A focused or hovered
++// option keeps the hover background, selected or not, so it comes after.
++const optionStyles: Styles = {
++  fill: {
++    '': '#hover.0',
++    selected: '#accent-soft',
++    'hovered | focused': '#hover',
++    disabled: '#hover.0',
++  },
++  OptionLabel: {
++    preset: 'combo-text',
++  },
++};
++
++// The accent colors take the brand values, in this ComboBox and its popover.
++const tokens: Tokens = {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++};
++
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox: the ComboBox through its own styles props.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <Frame>
++      <ComboBox
++        {...props}
++        styles={rootStyles}
++        tokens={tokens}
++        fieldStyles={fieldStyles}
++        buttonStyles={buttonStyles}
++        popoverStyles={popoverStyles}
++        optionStyles={optionStyles}
++      />
++    </Frame>
++  );
+ }

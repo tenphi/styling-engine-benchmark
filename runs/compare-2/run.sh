@@ -6,10 +6,16 @@
 #
 #   runs/compare-2/run.sh
 #
+# LABEL and MODELS run the same setup under another label or with other
+# models, such as the Haiku runs:
+#
+#   LABEL=compare-2-haiku MODELS=haiku runs/compare-2/run.sh
+#
 # Done work is skipped, so the script can be run again after a failure.
 set -u
 cd "$(dirname "$0")/../.."
-export LABEL=compare-2
+export LABEL=${LABEL:-compare-2}
+MODELS=${MODELS:-opus sonnet}
 export LOGS=/tmp/bench/logs/$LABEL
 mkdir -p "$LOGS"
 node=(env -u NODE_OPTIONS node)
@@ -41,7 +47,7 @@ exec 3>"$queue"
 # same number of runs.
 for run in 1 2 3; do
   for engine in tasty tasty-zero tailwind panda stylex; do
-    for model in opus sonnet; do
+    for model in $MODELS; do
       records="runs/$LABEL/$model/$engine/run-$run"
       log="$LOGS/$model-$engine-$run.log"
       if [ ! -f "$records/meta.json" ] ||

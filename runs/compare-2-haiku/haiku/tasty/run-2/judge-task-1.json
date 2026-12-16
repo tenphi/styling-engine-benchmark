@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 2,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "95eae5eb9387478421110c39631b658a7853af4f",
+  "inputHash": "59b4db145541e249364b88d7ea71412a7b840716cebee3168993e071de6cb0be",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "ComboBox.tsx:38-48 (styles, fieldStyles, buttonStyles, popoverStyles, optionStyles); sub-elements Label/Input/Placeholder/Description/Error (61-80), Icon (136), Listbox (170), Check/OptionLabel (193-201); data-element at 236-281",
+      "reason": "The root and all 12 parts can be restyled from outside, either by a styles prop or by a sub-element key inside one, all passed through at lines 231-277."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "ComboBox.tsx:239 `<Field styles={fieldStyles} ...>`; state maps like `hovered: '1bw solid #border-strong'` (102)",
+      "reason": "The field, button, popover and option are Tasty components that take user styles. A user can key a value by state (for example `border: { hovered: ... }`), and React Aria sets the matching data attributes."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "ComboBox.tsx:232 `tokens={tokens}` on Root and 265 `tokens={tokens}` on the portaled Popover",
+      "reason": "Token values passed to one instance apply to that ComboBox and to its popover, which renders in a portal. Other instances are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "ComboBox.tsx:24-49 props are only items/label/placeholder/description/errorMessage/size plus styles/tokens slots",
+      "reason": "There are no look toggles: `size` comes from the spec, and the other added props are style and token slots."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "ComboBox.tsx:26 omits 'className' | 'style'; customization via Tasty `styles`/`tokens` props",
+      "reason": "Customization goes through Tasty's styles and tokens props and its sub-element keys. There is no inline style and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "ComboBox.tsx:231 `styles={styles}`, 239 `styles={fieldStyles}` merged into the tasty() component's own styles",
+      "reason": "Tasty merges user styles into the component's style set and generates one class from it, so an override needs no !important and no selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1422914,
+    "turns": 2,
+    "durationMs": 20706
+  },
+  "reviewed": null
+}

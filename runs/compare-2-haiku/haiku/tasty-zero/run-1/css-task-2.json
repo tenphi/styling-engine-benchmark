@@ -1,0 +1,42 @@
+{
+  "total": {
+    "bytes": 31128,
+    "gzip": 3623
+  },
+  "runtime": {
+    "bytes": 0
+  },
+  "component": {
+    "bytes": 26297,
+    "gzip": 2383,
+    "rules": 141,
+    "selectors": 155,
+    "declarations": 375,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,0",
+    "unused": 8,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 4237,
+    "gzip": 1066,
+    "declarations": 86,
+    "blocks": 18
+  },
+  "conflicts": 0,
+  "details": {
+    "unused": [
+      ".tsa47b75.tsa47b75 [data-element=Description]",
+      ".tsa47b75.tsa47b75 [data-element=Error]",
+      ".tsa47b75.tsa47b75:where([data-size=small]) [data-element=Button]",
+      ".tsa47b75.tsa47b75:where([data-size=small]) [data-element=Field]",
+      "@media (prefers-reduced-motion:reduce) > .tsda5a29.tsda5a29",
+      ".tsda5a29.tsda5a29:where([data-placement=top]:is([data-entering],[data-exiting]))",
+      ".tse9cad9.tse9cad9:where([data-size=small]) [data-element=Option]",
+      ".tse9cad9.tse9cad9 [data-element=OptionLabel]:where([data-disabled])"
+    ],
+    "duplicates": [],
+    "conflicts": []
+  }
+}

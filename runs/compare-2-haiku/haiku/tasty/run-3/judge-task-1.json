@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty",
+  "run": 3,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "inputHash": "cf8cfebf6b05ae9d0dbff43ed232c51851288ccc14e70795a56520f5b8d827fa",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:240-287 — styles={styles} on Root (Label/Description/Error keys, lines 65-70), fieldStyles, inputStyles, buttonStyles (Icon key, line 141), popoverStyles, listboxStyles, optionStyles (Check/OptionLabel keys, lines 195-206)",
+      "reason": "The root and all 13 parts can be reached from outside. Six parts get their own styles prop, and the rest are inner element keys addressed through matching data-element attributes."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:89-95 border state map with hovered; summary: fieldStyles={{ border: { hovered: '1bw #danger' } }}",
+      "reason": "Each part's styles prop takes Tasty state maps such as `hovered` or `focus-within`. A user can therefore restyle a state, like the hovered field, without editing the file."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:241 tokens={tokens} on Root and :278 tokens={tokens} on Popover",
+      "reason": "The tokens prop sets token values on this instance's root and on its portaled popover. Other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:24-50 props are items, label, placeholder, description, errorMessage, size, styles, tokens and the *Styles props",
+      "reason": "None of the props exists only to switch a look on or off. `size` is the spec's own prop."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:26 omits 'className' | 'style'; customization goes through Tasty `styles`/`tokens` props",
+      "reason": "All customization goes through Tasty's styles and tokens API. No inline style and no separate CSS file are used."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:240 styles={styles} passed to tasty components; no !important anywhere",
+      "reason": "Tasty merges the user's styles into the component's own generated styles. Overrides apply without `!important` or a selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1301714,
+    "turns": 2,
+    "durationMs": 16480
+  },
+  "reviewed": null
+}

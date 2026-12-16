@@ -1,0 +1,98 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..8e6ca38 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,90 @@
++import { css } from '../styled-system/css';
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox. It fills its parent's width and is a size
++ * container, so the ComboBox adapts to the width of its box, not the viewport.
++ *
++ * The `className` goes on the ComboBox's root and on its popover. Rules for
++ * the root are scoped to `[data-part="root"]`, and rules for the popover to
++ * `[data-part="popover"]`, so each one reaches only its own element.
+  */
++const container = css({
++  width: '100%',
++  containerType: 'inline-size',
++});
++
++const customized = css({
++  // The accent tokens take the brand values, here and in the popover only.
++  '--colors-accent': 'token(colors.brand)',
++  '--colors-accent-soft': 'token(colors.brand-soft)',
++  '--colors-focus': 'token(colors.brand-focus)',
++
++  '&[data-part="root"]': {
++    width: '100%',
++    '@container (min-width: 480px)': {
++      width: '320px',
++    },
++    '@container (min-width: 640px)': {
++      display: 'grid',
++      gridTemplateColumns: 'auto 320px',
++      columnGap: '12px',
++      width: 'max-content',
++    },
++  },
++
++  // A pill: 2px border, radius of at least half the height.
++  '& [data-part="field"], & [data-part="button"]': {
++    borderRadius: '9999px',
++  },
++  '& [data-part="field"]': {
++    borderWidth: '2px',
++  },
++
++  '& [data-part="field"][data-hovered]:not([data-invalid], [data-disabled])': {
++    borderColor: 'accent',
++  },
++
++  // At 640px and wider the label sits in the first column, the field in the
++  // second, and the field is placed by the grid's auto-placement.
++  '& [data-part="label"]': {
++    '@container (min-width: 640px)': {
++      alignSelf: 'center',
++    },
++  },
++  '& [data-part="description"], & [data-part="error"]': {
++    '@container (min-width: 640px)': {
++      gridColumn: '2',
++    },
++  },
++
++  '&[data-part="popover"]': {
++    borderRadius: '14px',
++  },
++
++  // The selected background excludes the focused and hovered states, which
++  // take the `hover` background below.
++  '& [data-part="option"]:where([data-selected]):not([data-disabled], [data-focused], [data-hovered])':
++    {
++      backgroundColor: 'accent-soft',
++    },
++
++  '& [data-part="option"][data-focused]:not([data-disabled]), & [data-part="option"][data-hovered]:not([data-disabled])':
++    {
++      backgroundColor: 'hover',
++    },
++
++  // Raises the specificity above the recipe's selected-label rule (weight 600).
++  '& [data-part="option"] [data-part="option-label"]': {
++    fontWeight: '400',
++  },
++});
++
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={container}>
++      <ComboBox {...props} className={customized} />
++    </div>
++  );
+ }

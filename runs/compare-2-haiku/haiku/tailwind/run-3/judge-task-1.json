@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tailwind",
+  "run": 3,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "inputHash": "a4f1d4594570b2cdb864c58390064c2734b4618c6d46e4f868d32b5077256349",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:56 `classNames?: Partial<Record<ComboBoxPart, string>>`; lines 142-219 twMerge(PART, classNames?.part) on all 13 parts",
+      "reason": "Every part in the spec, including root (through className or classNames.root), takes Tailwind classes from outside. They are merged with tailwind-merge, so the user's classes replace the conflicting built-in ones."
+    },
+    {
+      "id": "states",
+      "passed": false,
+      "evidence": "src/ComboBox.tsx:106-115 fieldState returns variant-less `border-danger` / `border-accent`, appended after classNames.field (line 158-159)",
+      "reason": "The built-in field states use classes with no variant, so a user's `hover:border-red-500` comes later in the CSS and also beats the invalid and focused borders whenever the field is hovered. The override is not limited to the hovered state, and the summary's claim that stronger states keep their color is not true."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:52-54 doc: set `[--color-border:…]` on root and on popover; classNames.popover at line 200",
+      "reason": "The utilities read the token variables, so setting a variable with an arbitrary property on this instance's root and its portaled popover changes only this ComboBox."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:43-56 props: items, label, placeholder, description, errorMessage, size, classNames",
+      "reason": "The only props added are classNames and the spec's own size. There are no props that switch a look on or off."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:14 `import { twMerge } from 'tailwind-merge'`; src/index.css:8 `@theme { --animate-combobox-in ... }`",
+      "reason": "All styling goes through Tailwind utility classes, the @theme block and the RAC plugin's variants, with no inline style and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:143-147 `twMerge(ROOT, ..., classNames?.root)` and the same pattern for each part",
+      "reason": "tailwind-merge drops the conflicting built-in class, so a user's class applies without !important or a selector made to win."
+    }
+  ],
+  "cost": {
+    "usd": 0.1421554,
+    "turns": 2,
+    "durationMs": 30416
+  },
+  "reviewed": null
+}

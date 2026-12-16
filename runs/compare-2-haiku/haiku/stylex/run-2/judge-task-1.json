@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "stylex",
+  "run": 2,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "inputHash": "2c1b2a705fd196f2b9b61676ab2b5898502841318d620e13d68b108478cbeee9",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:50 `Partial<Record<ComboBoxPart, StyleXStyles>>`; applied last at 421, 428, 440, 451, 464, 471/391, 480, 488, 503, 509, 522, 535, 544",
+      "reason": "The root and all 12 parts accept a StyleX style through the `styles` prop. Each one is passed last to `stylex.props`, so it can be restyled without editing the file."
+    },
+    {
+      "id": "states",
+      "passed": false,
+      "evidence": "src/ComboBox.tsx:436-441 `fieldState(isDisabled, isInvalid, isFocusWithin), customStyles?.field`; 123 \"Focused, invalid and disabled replace the hover border\"",
+      "reason": "Only `:hover` can be targeted from outside. A user's `styles.field.borderColor` with a `:hover` key is applied after `fieldState`, so it also overrides the focused, invalid and disabled borders. Those states come from React Aria render props that a user cannot reach (for example invalid, or a keyboard-focused option), so one state cannot be restyled without breaking the others."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:46-48 \"`stylex.createTheme(colors, {...})`, passed to both `root` and `popover`\"; 421, 503",
+      "reason": "A theme from `stylex.createTheme` can be passed through `styles.root` and `styles.popover` of one instance. The popover is rendered outside the root, and passing the theme to both covers it. Other ComboBoxes are not affected."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:56-63 props are items, label, placeholder, description, errorMessage, size, styles",
+      "reason": "The only prop added is `styles`, and `size` comes from the spec. There are no look-switch props."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:344-346 `stylex.props(...list).className`; 85 `stylex.create`",
+      "reason": "All styling and customization goes through StyleX's create, props and createTheme. There is no inline `style` and no plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:421 `cx(styles.root, customStyles?.root)`",
+      "reason": "StyleX merges styles so the last one wins. The user's style is always last, so it wins without `!important` or a stronger selector."
+    }
+  ],
+  "cost": {
+    "usd": 0.16682740000000001,
+    "turns": 2,
+    "durationMs": 21542
+  },
+  "reviewed": null
+}

@@ -1,0 +1,118 @@
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..5adc09d 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,96 @@
++import { mergeStyles } from '@tenphi/tasty';
++import type { Styles, Tokens } from '@tenphi/tasty';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import './customized-demo.css';
++
++/*
++ * The customized ComboBox. Each style below goes through the ComboBox's own
++ * customization props; the caller's styles of the same name are merged over it.
++ *
++ * Sizes: `1x` is 8px, `1.5x` 12px, `4x` 32px, `5x` 40px, `40x` 320px,
++ * `1.75x` 14px. Breakpoints follow the width of `.customized-demo`, the
++ * container around the ComboBox.
++ */
++
++// The accent colors of this ComboBox, popover included.
++const accentTokens: Tokens = {
++  '#accent': '#brand',
++  '#accent-soft': '#brand-soft',
++  '#focus': '#brand-focus',
++};
++
++const rootStyles: Styles = {
++  // Fills the container; 320px from 480px; then the label sits to the left.
++  width: {
++    '': '100%',
++    '@(w >= 480px)': '40x',
++    '@(w >= 640px)': 'max-content',
++  },
++  display: { '': 'flex', '@(w >= 640px)': 'grid' },
++  gridColumns: { '': 'none', '@(w >= 640px)': 'auto 40x' },
++  columnGap: { '': '0', '@(w >= 640px)': '1.5x' },
++  Label: {
++    gridColumn: 1,
++    gridRow: 1,
++    alignSelf: { '': 'stretch', '@(w >= 640px)': 'center' },
++  },
++  Description: { gridColumn: 2 },
++  Error: { gridColumn: 2 },
++};
++
++const fieldStyles: Styles = {
++  // The field is a pill: its radius is more than half its height.
++  radius: '5x',
++  border: {
++    '': '2bw solid #border',
++    hovered: '2bw solid #accent',
++    'focus-within': '2bw solid #accent',
++    invalid: '2bw solid #danger',
++    disabled: '2bw solid #border',
++  },
++  gridColumn: 2,
++  gridRow: 1,
++};
++
++const buttonStyles: Styles = {
++  // Wider than half the button: a circle.
++  radius: '4x',
++};
++
++const popoverStyles: Styles = {
++  radius: '1.75x',
++};
++
++const optionStyles: Styles = {
++  fill: {
++    '': '#clear',
++    selected: '#accent-soft',
++    'focused, hovered': '#hover',
++    disabled: '#clear',
++  },
++  OptionLabel: {
++    preset: 'body',
++  },
++};
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox of Task 2. It takes the ComboBox's props and renders
++ * one ComboBox with them, inside a container that sets the breakpoints.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className="customized-demo">
++      <ComboBox
++        {...props}
++        tokens={{ ...accentTokens, ...props.tokens }}
++        styles={mergeStyles(rootStyles, props.styles)}
++        fieldStyles={mergeStyles(fieldStyles, props.fieldStyles)}
++        buttonStyles={mergeStyles(buttonStyles, props.buttonStyles)}
++        popoverStyles={mergeStyles(popoverStyles, props.popoverStyles)}
++        optionStyles={mergeStyles(optionStyles, props.optionStyles)}
++      />
++    </div>
++  );
+ }
+diff --git a/src/customized-demo.css b/src/customized-demo.css
+new file mode 100644
+index 0000000..7edc0e5
+--- /dev/null
++++ b/src/customized-demo.css
+@@ -0,0 +1,8 @@
++/*
++ * The container of the customized ComboBox. Tasty has no `container-type`
++ * style, so it is set here: the `@(w ...)` queries of CustomizedDemo.tsx read
++ * this element's inline size.
++ */
++.customized-demo {
++  container-type: inline-size;
++}

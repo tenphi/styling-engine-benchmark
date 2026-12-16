@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "panda",
+  "run": 3,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "61e1c7c1c0b35c3c0d3b6911884efa3ab06d8660",
+  "inputHash": "d342e7d01e25f18493b05c61efb1775b949e5cb9083e6b7382c2a3bbf63d79b8",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "comboBox.recipe.ts:16-207 defineSlotRecipe with slots root…optionLabel; panda.config.ts:37 `slotRecipes: { comboBox }`",
+      "reason": "Every part, including the root, has its own slot in a Panda slot recipe. That recipe lives outside ComboBox.tsx and is registered in the config, so a user can restyle any part by changing the recipe or extending it in the config, without editing the component."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "comboBox.recipe.ts:60 `'&[data-hovered]': { borderColor: 'border-strong' }`",
+      "reason": "States are nested selectors on React Aria data attributes inside each slot. A user can change them through the same recipe or config route, for example the field's hovered border."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:66 `className={cx(styles.root, className)}` and :98 `className={cx(styles.popover, className)}`",
+      "reason": "A css() class that sets `--colors-*` custom properties is applied to both the root and the portaled popover. That scopes token values to one instance, both inside the root and in the popover. No browser test was run, but the code supports it."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:34-40 only `size` and `className` added",
+      "reason": "`className` is a general styling hook, not a switch for a look, and `size` is the spec's own prop. There are no props like isRounded."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "comboBox.recipe.ts:1 `defineSlotRecipe`; ComboBox.tsx:15-16 recipe and cx from styled-system",
+      "reason": "All styling and customization goes through Panda's slot recipe, config and css() class. It uses no inline style and no separate plain CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:66 cx(styles.root, className); comboBox.recipe.ts has no !important",
+      "reason": "Panda puts recipe styles in the recipes layer and css() styles in the utilities layer, which comes later. So user classes win without `!important`. Edits to the recipe or config replace the rules in place."
+    }
+  ],
+  "cost": {
+    "usd": 0.1330194,
+    "turns": 2,
+    "durationMs": 15082
+  },
+  "reviewed": null
+}

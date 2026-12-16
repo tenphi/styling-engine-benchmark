@@ -1,0 +1,59 @@
+{
+  "total": {
+    "bytes": 32781,
+    "gzip": 4245
+  },
+  "runtime": {
+    "bytes": 32202
+  },
+  "component": {
+    "bytes": 21636,
+    "gzip": 2256,
+    "rules": 121,
+    "selectors": 121,
+    "declarations": 312,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 4,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 8790,
+    "gzip": 1720,
+    "declarations": 98,
+    "blocks": 52
+  },
+  "conflicts": 2,
+  "details": {
+    "unused": [
+      ".t9k4jtg.t9k4jtg [data-element=\"Description\"]",
+      ".t9k4jtg.t9k4jtg [data-element=\"Error\"]",
+      ".t106sn1t.t106sn1t:where([data-size=\"small\"])",
+      ".t1dnczy2.t1dnczy2:where([data-disabled]) [data-element=\"OptionLabel\"]"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          ".tl0bufi.tl0bufi",
+          "@container (not (width >= 640px)) > .tk30ff5.tk30ff5"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          ".tl0bufi.tl0bufi",
+          "@container (width >= 640px) > .tk30ff5.tk30ff5"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      }
+    ]
+  }
+}

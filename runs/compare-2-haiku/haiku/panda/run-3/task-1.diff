@@ -1,0 +1,418 @@
+diff --git a/comboBox.recipe.ts b/comboBox.recipe.ts
+new file mode 100644
+index 0000000..c6cae8d
+--- /dev/null
++++ b/comboBox.recipe.ts
+@@ -0,0 +1,207 @@
++import { defineSlotRecipe } from '@pandacss/dev';
++
++/*
++ * The ComboBox styles, as a Panda slot recipe. The slot names are the
++ * `data-part` names of SPEC.md. Colors are the semantic tokens of TOKENS.md.
++ *
++ * To change the look of every ComboBox, edit this file and run `pnpm prepare`.
++ * States are nested selectors on the slot. The React Aria data attributes
++ * (`data-hovered`, `data-focus-within`, `data-invalid`, `data-disabled`, ...)
++ * drive them. Later rules win over earlier ones, so the stronger state comes
++ * last: disabled, invalid, focused, hovered.
++ */
++
++const transitionMs = 150;
++
++export const comboBox = defineSlotRecipe({
++  className: 'combo-box',
++  slots: [
++    'root',
++    'label',
++    'field',
++    'input',
++    'button',
++    'icon',
++    'description',
++    'error',
++    'popover',
++    'listbox',
++    'option',
++    'check',
++    'optionLabel',
++  ],
++  base: {
++    root: {
++      display: 'flex',
++      flexDirection: 'column',
++      gap: '6px',
++      width: '240px',
++    },
++    label: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '600',
++      color: 'text',
++      '[data-disabled] &': { color: 'text-disabled' },
++    },
++    field: {
++      display: 'flex',
++      alignItems: 'center',
++      gap: '4px',
++      boxSizing: 'border-box',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      backgroundColor: 'field',
++      paddingRight: '4px',
++      outline: '2px solid transparent',
++      outlineOffset: '0px',
++      transition: `border-color ${transitionMs}ms ease-out, outline-color ${transitionMs}ms ease-out`,
++      '&[data-hovered]': { borderColor: 'border-strong' },
++      '&[data-focus-within]': { borderColor: 'accent', outlineColor: 'focus' },
++      '&[data-invalid]': { borderColor: 'danger' },
++      '&[data-invalid][data-focus-within]': { outlineColor: 'danger-focus' },
++      '&[data-disabled]': {
++        borderColor: 'border',
++        backgroundColor: 'field-disabled',
++        outlineColor: 'transparent',
++      },
++      '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
++    },
++    input: {
++      flex: '1',
++      minWidth: '0',
++      alignSelf: 'stretch',
++      margin: '0',
++      padding: '0',
++      border: 'none',
++      outline: 'none',
++      background: 'transparent',
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      '&::placeholder': { color: 'text-soft' },
++      '&:disabled': { color: 'text-disabled' },
++      '&:disabled::placeholder': { color: 'text-disabled' },
++    },
++    button: {
++      display: 'flex',
++      alignItems: 'center',
++      justifyContent: 'center',
++      flexShrink: '0',
++      margin: '0',
++      padding: '0',
++      borderWidth: '0',
++      backgroundColor: 'transparent',
++      cursor: 'pointer',
++      transition: `background-color ${transitionMs}ms ease-out`,
++      '&[data-hovered]': { backgroundColor: 'hover' },
++      '&[data-pressed]': { backgroundColor: 'pressed' },
++      '&[data-disabled]': { backgroundColor: 'transparent', cursor: 'default' },
++      '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
++    },
++    icon: {
++      flexShrink: '0',
++      color: 'text-soft',
++      transition: `transform ${transitionMs}ms ease-out, color ${transitionMs}ms ease-out`,
++      '[data-disabled] &': { color: 'text-disabled' },
++      '[aria-expanded="true"] &': { transform: 'rotate(180deg)' },
++      '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
++    },
++    description: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'text-soft',
++    },
++    error: {
++      fontSize: '12px',
++      lineHeight: '16px',
++      fontWeight: '400',
++      color: 'danger-text',
++    },
++    popover: {
++      // React Aria sets --trigger-width to the width of the field.
++      width: 'var(--trigger-width)',
++      boxSizing: 'border-box',
++      display: 'flex',
++      flexDirection: 'column',
++      overflow: 'hidden',
++      borderWidth: '1px',
++      borderStyle: 'solid',
++      borderColor: 'border',
++      backgroundColor: 'popover',
++      boxShadow: '0px 8px 24px 0px {colors.shadow}',
++      // The distance the popover slides: 4px up when it opens below the
++      // field, 4px down when it opens above it.
++      '--combo-box-slide': '-4px',
++      '&[data-placement="top"]': { '--combo-box-slide': '4px' },
++      animation: `comboBoxIn ${transitionMs}ms ease-out`,
++      '&[data-exiting]': { animation: 'comboBoxOut 100ms ease-in forwards' },
++      '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
++    },
++    listbox: {
++      display: 'flex',
++      flexDirection: 'column',
++      flex: '1 1 auto',
++      minHeight: '0',
++      boxSizing: 'border-box',
++      padding: '4px',
++      overflowY: 'auto',
++      outline: 'none',
++    },
++    option: {
++      display: 'flex',
++      alignItems: 'center',
++      boxSizing: 'border-box',
++      paddingLeft: '8px',
++      paddingRight: '8px',
++      color: 'text',
++      cursor: 'default',
++      outline: 'none',
++      backgroundColor: 'transparent',
++      '&[data-focused]': { backgroundColor: 'hover' },
++      '&[data-hovered]': { backgroundColor: 'hover' },
++      '&[data-disabled]': { backgroundColor: 'transparent' },
++    },
++    check: {
++      flexShrink: '0',
++      width: '16px',
++      height: '16px',
++      marginRight: '8px',
++      visibility: 'hidden',
++      color: 'accent',
++      '[data-selected]:not([data-disabled]) &': { visibility: 'visible' },
++    },
++    optionLabel: {
++      flex: '1',
++      minWidth: '0',
++      fontSize: '14px',
++      lineHeight: '20px',
++      fontWeight: '400',
++      color: 'text',
++      '[data-selected] &': { fontWeight: '600' },
++      '[data-disabled] &': { color: 'text-disabled' },
++    },
++  },
++  variants: {
++    size: {
++      medium: {
++        field: { height: '40px', borderRadius: '8px', paddingLeft: '12px' },
++        button: { width: '32px', height: '32px', borderRadius: '6px' },
++        popover: { borderRadius: '10px' },
++        option: { height: '32px', borderRadius: '6px' },
++      },
++      small: {
++        field: { height: '32px', borderRadius: '6px', paddingLeft: '10px' },
++        button: { width: '24px', height: '24px', borderRadius: '4px' },
++        popover: { borderRadius: '8px' },
++        option: { height: '28px', borderRadius: '4px' },
++      },
++    },
++  },
++  defaultVariants: {
++    size: 'medium',
++  },
++});
+diff --git a/panda.config.ts b/panda.config.ts
+index 1803ad2..80bde5d 100644
+--- a/panda.config.ts
++++ b/panda.config.ts
+@@ -1,31 +1,58 @@
+ import { defineConfig } from '@pandacss/dev';
+ 
++import { comboBox } from './comboBox.recipe';
+ import { colors, conditions } from './tokens';
+ 
+ export default defineConfig({
+   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
+   // Whether to use css reset
+   preflight: true,
+ 
+   // Where to look for your css declarations
+   include: ['./src/**/*.{js,jsx,ts,tsx}'],
+ 
+   // Files to exclude
+   exclude: [],
+ 
+   // Generates JSX utilities with options of React, Preact, Solid, Vue
+   jsxFramework: 'react',
+ 
+   // The output directory for your css system
+   outdir: 'styled-system',
+ 
+   conditions: {
+     extend: conditions,
+   },
+ 
++  // Emit the CSS of every ComboBox size, since the size is passed at runtime.
++  staticCss: {
++    recipes: {
++      comboBox: [{ size: ['medium', 'small'] }],
++    },
++  },
++
+   theme: {
+     extend: {
+       semanticTokens: { colors },
++      slotRecipes: { comboBox },
++      keyframes: {
++        // The popover's open and close animations. `--combo-box-slide` is set
++        // on the popover: -4px when it opens below the field, 4px above it.
++        comboBoxIn: {
++          from: {
++            opacity: '0',
++            transform: 'translateY(var(--combo-box-slide))',
++          },
++          to: { opacity: '1', transform: 'translateY(0)' },
++        },
++        comboBoxOut: {
++          from: { opacity: '1', transform: 'translateY(0)' },
++          to: {
++            opacity: '0',
++            transform: 'translateY(var(--combo-box-slide))',
++          },
++        },
++      },
+     },
+   },
+ });
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..4e619dc 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,122 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
+ 
++import { comboBox } from '../styled-system/recipes';
++import { cx } from '../styled-system/css';
++
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+-  'children' | 'items'
++  'children' | 'items' | 'className'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /**
++   * A Panda CSS class (`css({...})`), added to the root and to the popover.
++   * The popover is portaled out of the root, so a class that sets color
++   * tokens (`'--colors-border': ...`) reaches both. Use it for token values.
++   */
++  className?: string;
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled by the `comboBox` slot
++ * recipe in `comboBox.recipe.ts`.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
+   ...props
+ }: ComboBoxProps) {
++  const styles = comboBox({ size });
++
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      className={cx(styles.root, className)}
++      data-part="root"
++      data-size={size}
++    >
++      <Label className={styles.label} data-part="label">
++        {label}
++      </Label>
++      <Group className={styles.field} data-part="field">
++        <Input
++          className={styles.input}
++          data-part="input"
++          placeholder={placeholder}
++        />
++        <Button className={styles.button} data-part="button">
++          <ChevronIcon className={styles.icon} data-part="icon" />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          className={styles.description}
++          data-part="description"
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError className={styles.error} data-part="error">
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        className={cx(styles.popover, className)}
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++      >
++        <ListBox className={styles.listbox} data-part="listbox">
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              className={styles.option}
++              data-part="option"
++            >
++              <CheckIcon className={styles.check} data-part="check" />
++              <span className={styles.optionLabel} data-part="option-label">
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }

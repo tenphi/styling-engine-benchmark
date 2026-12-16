@@ -1,0 +1,32 @@
+{
+  "engine": "tailwind",
+  "run": 2,
+  "label": "compare-2-haiku",
+  "model": "haiku",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "9d016beb66c6a2380b4e0389d42d77900250fee7",
+  "benchmarkDirty": false,
+  "project": "/tmp/bench/compare-2-haiku-haiku-tailwind-2/project",
+  "tasks": [
+    {
+      "task": 1,
+      "startedAt": "2026-12-16T12:10:14.843Z",
+      "durationMs": 465108,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-haiku-5-5",
+      "commit": "1708747c210e373fa3b46e4756048e727c74d06f"
+    },
+    {
+      "task": 2,
+      "startedAt": "2026-12-16T12:17:59.957Z",
+      "durationMs": 172821,
+      "exitCode": 0,
+      "timedOut": false,
+      "leftovers": 0,
+      "model": "claude-haiku-5-5",
+      "commit": "382cc0cd418d1fc84ea856fad30dc4e717400f6c"
+    }
+  ]
+}

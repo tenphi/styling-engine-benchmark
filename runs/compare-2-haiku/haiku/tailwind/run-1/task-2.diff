@@ -1,0 +1,113 @@
+diff --git a/src/CustomizedDemo.css b/src/CustomizedDemo.css
+new file mode 100644
+index 0000000..ca87b57
+--- /dev/null
++++ b/src/CustomizedDemo.css
+@@ -0,0 +1,54 @@
++/*
++ * The part rules of the customized ComboBox. They are unlayered, so they
++ * override the utilities that ComboBox.tsx puts on each part. Every rule is
++ * scoped to `.customized-combobox`, so other ComboBoxes keep their look.
++ */
++@reference "./index.css";
++
++/* Field: a pill with a 2px border, still 40px tall. */
++.customized-combobox [data-part='field'] {
++  @apply rounded-full border-2;
++}
++
++/* Hovered, its border is accent. An invalid or disabled field keeps its border. */
++.customized-combobox
++  [data-part='field']:hover:not(:focus-within):not([data-invalid]):not(
++    [data-disabled]
++  ) {
++  @apply border-accent;
++}
++
++/* The description and the error sit under the field in the two-column layout. */
++.customized-combobox [data-part='description'],
++.customized-combobox [data-part='error'] {
++  grid-column: 2;
++}
++
++/* Button: round. */
++.customized-combobox [data-part='button'] {
++  @apply rounded-full;
++}
++
++/* Popover: corner radius 14px. */
++.customized-combobox [data-part='popover'] {
++  border-radius: 14px;
++}
++
++/* Selected option: accent-soft background, weight 400. */
++.customized-combobox [data-part='option'][data-selected] {
++  @apply font-normal;
++}
++
++.customized-combobox
++  [data-part='option'][data-selected]:not([data-disabled]):not([data-focused]):not(
++    :hover
++  ) {
++  @apply bg-accent-soft;
++}
++
++/* A focused or hovered option has the hover background, selected or not. */
++.customized-combobox
++  [data-part='option'][data-selected]:not([data-disabled])[data-focused],
++.customized-combobox [data-part='option'][data-selected]:not([data-disabled]):hover {
++  @apply bg-hover;
++}
+diff --git a/src/CustomizedDemo.tsx b/src/CustomizedDemo.tsx
+index ba85e2b..b6d6631 100644
+--- a/src/CustomizedDemo.tsx
++++ b/src/CustomizedDemo.tsx
+@@ -1,10 +1,45 @@
++import { twMerge } from 'tailwind-merge';
++
+ import { ComboBox } from './ComboBox';
+ import type { ComboBoxProps } from './ComboBox';
++import './CustomizedDemo.css';
++
++/*
++ * The root's size and layout, by the width of the container around it:
++ * full width below 480px, 320px from 480px, and from 640px the label sits to
++ * the left of the 320px field (a two-column grid; the description and the
++ * error sit under the field, see CustomizedDemo.css).
++ */
++const ROOT =
++  'w-full @min-[480px]:w-80 @min-[640px]:w-fit @min-[640px]:grid @min-[640px]:grid-cols-[auto_320px] @min-[640px]:items-center @min-[640px]:gap-x-3 @min-[640px]:gap-y-1.5';
++
++/*
++ * The outer element is a size container. The accent tokens take the brand
++ * values here, so they change in this ComboBox alone (the field and the popover
++ * are inside it).
++ */
++const WRAPPER =
++  'customized-combobox @container w-full [--color-accent:var(--color-brand)] [--color-accent-soft:var(--color-brand-soft)] [--color-focus:var(--color-brand-focus)]';
+ 
+ /**
+- * The customized ComboBox of Task 2. Until then, it renders the ComboBox
+- * as it is.
++ * The customized ComboBox. It renders the ComboBox with the props it receives,
++ * and restyles it through its `className` and the part rules in
++ * CustomizedDemo.css.
+  */
+ export function CustomizedDemo(props: ComboBoxProps) {
+-  return <ComboBox {...props} />;
++  return (
++    <div className={WRAPPER}>
++      <ComboBox
++        {...props}
++        className={(values) =>
++          twMerge(
++            ROOT,
++            typeof props.className === 'function'
++              ? props.className(values)
++              : props.className,
++          )
++        }
++      />
++    </div>
++  );
+ }

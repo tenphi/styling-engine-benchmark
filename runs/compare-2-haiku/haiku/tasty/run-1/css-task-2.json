@@ -1,0 +1,59 @@
+{
+  "total": {
+    "bytes": 30326,
+    "gzip": 4160
+  },
+  "runtime": {
+    "bytes": 29703
+  },
+  "component": {
+    "bytes": 19672,
+    "gzip": 2207,
+    "rules": 119,
+    "selectors": 119,
+    "declarations": 287,
+    "duplicates": 0,
+    "important": 0,
+    "maxSpecificity": "0,3,1",
+    "unused": 4,
+    "blocks": 0
+  },
+  "global": {
+    "bytes": 8375,
+    "gzip": 1683,
+    "declarations": 95,
+    "blocks": 50
+  },
+  "conflicts": 2,
+  "details": {
+    "unused": [
+      ".t1qfxp5b.t1qfxp5b [data-element=\"Description\"]",
+      ".t1qfxp5b.t1qfxp5b [data-element=\"Error\"]",
+      ".tocomx7.tocomx7:where([data-size=\"small\"])",
+      ".t6xsph4.t6xsph4:where([data-disabled]) [data-element=\"OptionLabel\"]"
+    ],
+    "duplicates": [],
+    "conflicts": [
+      {
+        "rules": [
+          ".tt35dzt.tt35dzt",
+          "@container (not (width >= 640px)) > .txiv7un.txiv7un"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-400\\\"] [data-part=\\\"root\\\"]\"}"
+      },
+      {
+        "rules": [
+          ".tt35dzt.tt35dzt",
+          "@container (width >= 640px) > .txiv7un.txiv7un"
+        ],
+        "properties": [
+          "column-gap"
+        ],
+        "target": "{\"sel\":\"[data-case=\\\"custom-720\\\"] [data-part=\\\"root\\\"]\"}"
+      }
+    ]
+  }
+}

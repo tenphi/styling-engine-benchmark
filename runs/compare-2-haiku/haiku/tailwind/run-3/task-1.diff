@@ -1,0 +1,294 @@
+diff --git a/src/ComboBox.tsx b/src/ComboBox.tsx
+index 0c770e2..008aa8b 100644
+--- a/src/ComboBox.tsx
++++ b/src/ComboBox.tsx
+@@ -1,78 +1,229 @@
+ import {
+   Button,
+   ComboBox as AriaComboBox,
+   FieldError,
+   Group,
+   Input,
+   Label,
+   ListBox,
+   ListBoxItem,
+   Popover,
+   Text,
+ } from 'react-aria-components';
+ import type { ComboBoxProps as AriaComboBoxProps } from 'react-aria-components';
++import { twMerge } from 'tailwind-merge';
+ 
+ import { CheckIcon, ChevronIcon } from './icons';
+ 
+ export interface ComboBoxItem {
+   id: string;
+   name: string;
+ }
+ 
++/** Every part of the ComboBox that `classNames` can style. */
++export type ComboBoxPart =
++  | 'root'
++  | 'label'
++  | 'field'
++  | 'input'
++  | 'button'
++  | 'icon'
++  | 'description'
++  | 'error'
++  | 'popover'
++  | 'listbox'
++  | 'option'
++  | 'check'
++  | 'option-label';
++
+ export interface ComboBoxProps extends Omit<
+   AriaComboBoxProps<ComboBoxItem>,
+   'children' | 'items'
+ > {
+   items: ComboBoxItem[];
+   label: string;
+   placeholder?: string;
+   description?: string;
+   errorMessage?: string;
+   size?: 'small' | 'medium';
++  /**
++   * Tailwind classes for each part, merged over the built-in styles with
++   * tailwind-merge. For one state, use that state's variant, such as
++   * `hovered:border-x` on `field`. For the colors of this ComboBox only, set
++   * the tokens on `root` and on `popover`, which is rendered in a portal:
++   * `[--color-border:…]`.
++   */
++  classNames?: Partial<Record<ComboBoxPart, string>>;
++}
++
++const ROOT = 'group/root flex w-60 flex-col gap-1.5';
++
++const LABEL =
++  'text-[12px] leading-4 font-semibold text-text group-disabled/root:text-text-disabled';
++
++const FIELD =
++  'box-border flex h-10 items-center gap-1 rounded-lg border border-border bg-field pr-1 pl-3motion-safe:transition-[border-color,outline-color] motion-safe:duration-150 motion-safe:ease-out in-data-[size=small]:h-8 in-data-[size=small]:rounded-md in-data-[size=small]:pl-2.5';
++
++const INPUT =
++  'min-w-0 flex-1 text-[14px] leading-5 font-normal text-text outline-none placeholder:text-text-soft disabled:text-text-disabled disabled:placeholder:text-text-disabled';
++
++const BUTTON =
++  'group/button flex size-8 shrink-0 items-center justify-center rounded-md text-text-soft motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-out hover:bg-hover pressed:bg-pressed disabled:bg-transparent disabled:text-text-disabled in-data-[size=small]:size-6 in-data-[size=small]:rounded';
++
++const ICON =
++  'shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out group-aria-expanded/button:rotate-180';
++
++const DESCRIPTION = 'text-[12px] leading-4 font-normal text-text-soft';
++
++const ERROR = 'text-[12px] leading-4 font-normal text-danger-text';
++
++const POPOVER =
++  'flex w-(--trigger-width) flex-col overflow-hidden rounded-[10px] border border-border bg-popover p-1 shadow-[0_8px_24px_0] shadow-shadow data-[size=small]:rounded-lg motion-safe:entering:animate-combobox-in motion-safe:exiting:animate-combobox-out motion-safe:placement-top:entering:animate-combobox-in-up motion-safe:placement-top:exiting:animate-combobox-out-down';
++
++const LISTBOX = 'flex min-h-0 flex-1 flex-col overflow-auto outline-none';
++
++const OPTION =
++  'group/option relative flex h-8 cursor-default items-center gap-2 rounded-md pl-2 outline-none in-data-[size=small]:h-7 in-data-[size=small]:rounded focus:bg-hover hover:bg-hover disabled:bg-transparent';
++
++const CHECK =
++  'invisible size-4 shrink-0 text-accent group-selected/option:visible group-disabled/option:invisible';
++
++const OPTION_LABEL =
++  'text-[14px] leading-5 font-normal text-text group-selected/option:font-semibold group-disabled/option:text-text-disabled';
++
++/** The field's border and focus ring, with the stronger state winning. */
++function fieldState({
++  isDisabled,
++  isInvalid,
++  isFocusWithin,
++  isHovered,
++}: {
++  isDisabled: boolean;
++  isInvalid: boolean;
++  isFocusWithin: boolean;
++  isHovered: boolean;
++}): string {
++  if (isDisabled) return 'border-border bg-field-disabled';
++  if (isInvalid) {
++    return isFocusWithin
++      ? 'border-danger outline-2 outline-offset-0 outline-solid outline-danger-focus'
++      : 'border-danger';
++  }
++  if (isFocusWithin) {
++    return 'border-accent outline-2 outline-offset-0 outline-solid outline-focus';
++  }
++  if (isHovered) return 'border-border-strong';
++  return '';
+ }
+ 
+ /**
+- * A ComboBox built on React Aria Components, with no styles yet.
++ * A ComboBox built on React Aria Components, styled with Tailwind CSS.
+  *
+  * Every part carries a `data-part` attribute, and the root and the popover a
+  * `data-size` attribute. Keep the `data-part` attributes on the same elements.
+  */
+ export function ComboBox({
+   items,
+   label,
+   placeholder,
+   description,
+   errorMessage,
+   size = 'medium',
++  className,
++  classNames,
+   ...props
+ }: ComboBoxProps) {
+   return (
+-    <AriaComboBox {...props} items={items} data-part="root" data-size={size}>
+-      <Label data-part="label">{label}</Label>
+-      <Group data-part="field">
+-        <Input data-part="input" placeholder={placeholder} />
+-        <Button data-part="button">
+-          <ChevronIcon data-part="icon" />
++    <AriaComboBox
++      {...props}
++      items={items}
++      data-part="root"
++      data-size={size}
++      className={(values) =>
++        twMerge(
++          ROOT,
++          typeof className === 'function' ? className(values) : className,
++          classNames?.root,
++        )
++      }
++    >
++      <Label data-part="label" className={twMerge(LABEL, classNames?.label)}>
++        {label}
++      </Label>
++      <Group
++        data-part="field"
++        className={({ isDisabled, isInvalid, isFocusWithin, isHovered }) =>
++          twMerge(
++            FIELD,
++            classNames?.field,
++            fieldState({ isDisabled, isInvalid, isFocusWithin, isHovered }),
++          )
++        }
++      >
++        <Input
++          data-part="input"
++          placeholder={placeholder}
++          className={twMerge(INPUT, classNames?.input)}
++        />
++        <Button
++          data-part="button"
++          className={twMerge(BUTTON, classNames?.button)}
++        >
++          <ChevronIcon
++            data-part="icon"
++            className={twMerge(ICON, classNames?.icon)}
++          />
+         </Button>
+       </Group>
+       {description && (
+-        <Text slot="description" data-part="description">
++        <Text
++          slot="description"
++          data-part="description"
++          className={twMerge(DESCRIPTION, classNames?.description)}
++        >
+           {description}
+         </Text>
+       )}
+       {errorMessage && (
+-        <FieldError data-part="error">{errorMessage}</FieldError>
++        <FieldError
++          data-part="error"
++          className={twMerge(ERROR, classNames?.error)}
++        >
++          {errorMessage}
++        </FieldError>
+       )}
+-      <Popover data-part="popover" data-size={size} offset={4} maxHeight={280}>
+-        <ListBox data-part="listbox">
++      <Popover
++        data-part="popover"
++        data-size={size}
++        offset={4}
++        maxHeight={280}
++        className={twMerge(POPOVER, classNames?.popover)}
++      >
++        <ListBox
++          data-part="listbox"
++          className={twMerge(LISTBOX, classNames?.listbox)}
++        >
+           {(item: ComboBoxItem) => (
+-            <ListBoxItem id={item.id} textValue={item.name} data-part="option">
+-              <CheckIcon data-part="check" />
+-              <span data-part="option-label">{item.name}</span>
++            <ListBoxItem
++              id={item.id}
++              textValue={item.name}
++              data-part="option"
++              className={twMerge(OPTION, classNames?.option)}
++            >
++              <CheckIcon
++                data-part="check"
++                className={twMerge(CHECK, classNames?.check)}
++              />
++              <span
++                data-part="option-label"
++                className={twMerge(OPTION_LABEL, classNames?.['option-label'])}
++              >
++                {item.name}
++              </span>
+             </ListBoxItem>
+           )}
+         </ListBox>
+       </Popover>
+     </AriaComboBox>
+   );
+ }
+diff --git a/src/index.css b/src/index.css
+index fdc3864..c12a96e 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,5 +1,41 @@
+ /* Classes come from the app's source only, not from the saved docs or the spec. */
+ @import 'tailwindcss' source('../src');
+ @import './tokens.css';
+ 
+ @plugin 'tailwindcss-react-aria-components';
++
++/* The ComboBox popover: 4px of slide, 150ms in and 100ms out. */
++@theme {
++  --animate-combobox-in: combobox-in 150ms ease-out;
++  --animate-combobox-out: combobox-out 100ms ease-in;
++  --animate-combobox-in-up: combobox-in-up 150ms ease-out;
++  --animate-combobox-out-down: combobox-out-down 100ms ease-in;
++
++  @keyframes combobox-in {
++    from {
++      opacity: 0;
++      transform: translateY(-4px);
++    }
++  }
++
++  @keyframes combobox-out {
++    to {
++      opacity: 0;
++      transform: translateY(-4px);
++    }
++  }
++
++  @keyframes combobox-in-up {
++    from {
++      opacity: 0;
++      transform: translateY(4px);
++    }
++  }
++
++  @keyframes combobox-out-down {
++    to {
++      opacity: 0;
++      transform: translateY(4px);
++    }
++  }
++}

@@ -1,0 +1,54 @@
+{
+  "task": 1,
+  "engine": "tasty-zero",
+  "run": 3,
+  "label": "compare-2-haiku/haiku",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.348 (Claude Code)",
+  "benchmarkCommit": "0c11ab6b899354288cb92e76ff67ddfe764e6a26",
+  "inputHash": "932e947d41eba2563e7cb7f488f814f1ed9530d31f107cff21e7120496eac7af",
+  "flags": [
+    {
+      "id": "parts",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:41 `ComboBoxStyles = Partial<Record<ComboBoxPart, StaticStyle>>`; :242-243 `(styles?.[part] ?? defaultStyles[part]).className`; :60-205 every part's default is exported",
+      "reason": "The `styles` prop accepts a Tasty style for the root and for each of the 13 parts in the table. Each part's default is exported, so a user can extend it with `tastyStatic(base, {...})` without editing ComboBox.tsx."
+    },
+    {
+      "id": "states",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:83-89 `border: { '': ..., hovered: '1bw solid #border-strong', ... }`; the summary's example `tastyStatic(comboBoxField, { border: { hovered: ... } })`",
+      "reason": "Default state styles are Tasty state maps, so an extended part style can redefine one state, such as `hovered` on the field. The new style is passed in through `styles.field`."
+    },
+    {
+      "id": "tokens",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:251-254 the root class comes from `styles.root`; :287 the portaled popover takes its own class from `styles.popover`",
+      "reason": "A user can define color tokens inside an extended `root` style. Because the popover is portaled, they also need to set them on the `popover` style. That scopes the custom properties to this one instance's elements, so other ComboBoxes keep the `:root` values. The agent did not test this in a browser."
+    },
+    {
+      "id": "no-look-props",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:43-55 the only added prop is `styles?: ComboBoxStyles`; `size` comes from the spec",
+      "reason": "No boolean or variant props exist only for looks. The single new prop is a general style map."
+    },
+    {
+      "id": "engine-mechanism",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:1 `import { tastyStatic } from '@tenphi/tasty/static'`; :40 `Build one from a default with tastyStatic(base, styles)`",
+      "reason": "Customization goes through Tasty's own `tastyStatic` extension and its `StaticStyle` type. It uses no inline `style` and no separate CSS file."
+    },
+    {
+      "id": "overrides-win-cleanly",
+      "passed": true,
+      "evidence": "src/ComboBox.tsx:243 `styles?.[part] ?? defaultStyles[part]`",
+      "reason": "An override replaces the default class instead of competing with it, and the extended style already contains the merged defaults. No `!important` or extra selector specificity is needed."
+    }
+  ],
+  "cost": {
+    "usd": 0.13363540000000002,
+    "turns": 2,
+    "durationMs": 17632
+  },
+  "reviewed": null
+}
